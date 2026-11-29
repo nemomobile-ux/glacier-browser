@@ -81,7 +81,7 @@ Page {
             margins: Theme.itemSpacingLarge
         }
         onClicked: {
-            tabModel.addTab("https://nemomobile.net")
+            tabModel.addTab("https://duckduckgo.com")
             if (stackView) {
                 stackView.pop()
             }

@@ -140,11 +140,13 @@ void TabModel::loadState()
     settings.endArray();
 
     if (tabs.isEmpty()) {
-        return;
+        tabs.append(QStringLiteral("https://duckduckgo.com"));
     }
 
     beginResetModel();
     m_tabList = tabs;
-    m_currentIndex = qBound(-1, settings.value(QStringLiteral("currentTabIndex"), 0).toInt(), m_tabList.count() - 1);
+    m_currentIndex = qBound(0, settings.value(QStringLiteral("currentTabIndex"), 0).toInt(), m_tabList.count() - 1);
     endResetModel();
+
+    saveState();
 }

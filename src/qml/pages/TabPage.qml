@@ -1,9 +1,10 @@
 import QtQuick
+import Nemo
 import Nemo.Controls
 
 Page {
 
-    property variant repeaterObject;
+    property var repeaterObject: null
 
     headerTools: HeaderToolsLayout {
         id: tools
@@ -25,33 +26,41 @@ Page {
     }
 
 
-    ListView{
+    ListView {
         id: tabsView
         model: tabModel
+        clip: true
+        section.property: ""
+        section.delegate: Item { width: 0; height: 0 }
+        Component.onCompleted: section.property = ""
 
-        width: (parent != null) ? parent.width : 0
-        height: parent.height
+        anchors {
+            top: parent.top
+            left: parent.left
+            right: parent.right
+            bottom: newTabButton.top
+            bottomMargin: Theme.itemSpacingLarge
+        }
 
         delegate: ListViewItemWithActions {
-            label: ((repeaterObject !== null) && (repeaterObject.itemAt(index) !== null)) ? repeaterObject.itemAt(index).title : ""
-            description: url
-            showNext: true
+            label: ((repeaterObject !== null) && (repeaterObject.itemAt(index) !== null) && repeaterObject.itemAt(index).title.length > 0)
+                   ? repeaterObject.itemAt(index).title
+                   : url
+            showNext: false
             icon: ((repeaterObject !== null) && (repeaterObject.itemAt(index) !== null)) ? repeaterObject.itemAt(index).icon : ""
             iconVisible: true
-            iconColorized: false;
-            width: (parent != null) ? parent.width : 0;
+            iconColorized: false
+            width: (parent != null) ? parent.width : 0
             height: Theme.itemHeightLarge
 
             onClicked: {
                 tabModel.currentIndex = index
-
                 if (stackView) {
                     stackView.pop()
                 }
-
             }
 
-            actions:[
+            actions: [
                 ActionButton {
                     iconSource: "image://theme/times"
                     onClicked: {
@@ -59,18 +68,31 @@ Page {
                     }
                 }
             ]
+        }
+    }
 
+    Button {
+        id: newTabButton
+        text: qsTr("New tab")
+        anchors {
+            left: parent.left
+            right: parent.right
+            bottom: parent.bottom
+            margins: Theme.itemSpacingLarge
+        }
+        onClicked: {
+            tabModel.addTab("https://nemomobile.net")
+            if (stackView) {
+                stackView.pop()
+            }
         }
     }
 
     Connections {
-        target: tabModel;
-        onRowCountChanged: {
-            if (tabModel.rowCount === 0) {
-                if (stackView) {
-                    stackView.pop()
-                }
-
+        target: tabModel
+        function onRowCountChanged() {
+            if (tabModel.rowCount === 0 && stackView) {
+                stackView.pop()
             }
         }
     }

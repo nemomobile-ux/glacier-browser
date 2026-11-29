@@ -1,4 +1,5 @@
 import QtQuick
+import Nemo
 import Nemo.Controls
 
 Page {
@@ -6,7 +7,7 @@ Page {
     property string addUrl: ""
     property string addTitle: ""
     property string addIcon: ""
-    property variant bookmarksModel
+    property var bookmarksModel: null
 
     headerTools: HeaderToolsLayout {
         id: tools

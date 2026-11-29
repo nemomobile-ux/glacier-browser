@@ -17,21 +17,18 @@ Page {
                 showCounter: true
                 counterValue: tabModel.rowCount
                 onClicked: {
-                    mainPage.Stack.view.push(Qt.resolvedUrl("TabPage.qml"), {repeaterObject: tabRepeater})
-
+                    pageStack.push(Qt.resolvedUrl("TabPage.qml"), {repeaterObject: tabRepeater})
                 }
             },
             ToolButton {
                 iconSource: "image://theme/bookmark"
                 onClicked: {
-                    mainPage.Stack.view.push(
-                                Qt.resolvedUrl("Bookmarks.qml"),
-                                {
-                                    bookmarksModel: bookmarksModel,
-                                    addUrl: addressLine.addressLineText,
-                                    addTitle: tools.title,
-                                    addIcon: (tabRepeater.itemAt(tabModel.currentIndex) !== null) ? tabRepeater.itemAt(tabModel.currentIndex).icon : ''
-                                })
+                    pageStack.push(Qt.resolvedUrl("Bookmarks.qml"), {
+                        bookmarksModel: bookmarksModel,
+                        addUrl: addressLine.addressLineText,
+                        addTitle: tools.title,
+                        addIcon: (tabRepeater.itemAt(tabModel.currentIndex) !== null) ? tabRepeater.itemAt(tabModel.currentIndex).icon : ""
+                    })
                 }
             }
         ]
@@ -67,8 +64,7 @@ Page {
 
             onClicked: {
                 tabModel.addTab(url)
-                addressLine.addressLineText = url
-                historyModel.searchClear();
+                historyModel.searchClear()
             }
 
             actions:[
@@ -88,7 +84,7 @@ Page {
     }
 
 
-    Repeater{
+    Repeater {
         id: tabRepeater
         width: parent.width
         height: parent.height - addressLine.height
@@ -96,15 +92,15 @@ Page {
 
         model: tabModel
 
-        WebContentView{
+        delegate: WebContentView {
             id: webContent
-            width: parent.width
-            height: parent.height - addressLine.height
+            width: tabRepeater.width
+            height: tabRepeater.height
             anchors.top: addressLine.bottom
-            url: modelData
-            visible: (index === tabModel.currentIndex);
+            url: model.url
+            tabIndex: index
+            visible: index === tabModel.currentIndex
         }
-
     }
 
     Binding {
@@ -112,12 +108,7 @@ Page {
         value: (tabRepeater.itemAt(tabModel.currentIndex) !== null) ?  tabRepeater.itemAt(tabModel.currentIndex).url : '';
     }
 
-    Connections{
-        target: addressLine
-        function onUrlReady(url) {
-            webContent.url = url
-        }
-    }
+
 
 
 }

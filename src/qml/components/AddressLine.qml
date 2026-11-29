@@ -6,20 +6,18 @@ Item {
     id: addressLine
     width: parent.width
 
-    signal urlReady(string url)
     property alias addressLineText: urlLine.text
 
-    height: childrenRect.height+Theme.itemSpacingLarge*2
+    height: urlLine.height + Theme.itemSpacingLarge * 2
 
     TextField {
         id: urlLine
-        width: parent.width-Theme.itemSpacingLarge*2
-        height: Theme.itemHeightExtraLarge-Theme.itemSpacingLarge*2
-        anchors{
-            top: parent.top
-            topMargin: Theme.itemSpacingLarge
+        anchors {
             left: parent.left
+            right: parent.right
+            verticalCenter: parent.verticalCenter
             leftMargin: Theme.itemSpacingLarge
+            rightMargin: Theme.itemSpacingLarge
         }
         inputMethodHints: Qt.ImhNoAutoUppercase
         placeholderText: qsTr("Search")

@@ -1,52 +1,48 @@
-%{!?qtc_qmake:%define qtc_qmake %qmake}
-%{!?qtc_qmake5:%define qtc_qmake5 %qmake5}
-%{!?qtc_make:%define qtc_make make}
-%{?qtc_builddir:%define _builddir %qtc_builddir}
-
 Name:       glacier-browser
-Summary:    Web browser for glacier UX
-Version:    0.1
+Summary:    Web browser for Glacier UX
+Version:    0.1.2
 Release:    1
-Group:      Qt/Qt
-License:    LICENSE
+Group:      Applications/Internet
+License:    GPLv2
 URL:        https://github.com/nemomobile-ux/glacier-browser
 Source0:    %{name}-%{version}.tar.bz2
 
-Requires: qt5-qtquickcontrols-nemo
-Requires: libglacierapp
-Requires: qt5-qtqml-import-webkitplugin
-# TODO: migrate to webengineplugin when it will correct build
-#Requires: qt5-qtqml-import-webengineplugin
+Requires:   libglacierapp
+Requires:   qt6-qtquickcontrols-nemo
+Requires:   qt6-qtwebengine
 
-BuildRequires:  pkgconfig(Qt5Core)
-BuildRequires:  pkgconfig(Qt5Qml)
-BuildRequires:  pkgconfig(Qt5Quick)
+BuildRequires:  cmake
 BuildRequires:  desktop-file-utils
-BuildRequires:  qt5-qttools-linguist
 BuildRequires:  pkgconfig(glacierapp)
+BuildRequires:  pkgconfig(Qt6Core)
+BuildRequires:  pkgconfig(Qt6Gui)
+BuildRequires:  pkgconfig(Qt6Qml)
+BuildRequires:  pkgconfig(Qt6Quick)
+BuildRequires:  pkgconfig(Qt6Sql)
+BuildRequires:  pkgconfig(Qt6WebEngineQuick)
+BuildRequires:  qt6-linguist
 
 %description
-Default browser for glacier ux
+Default web browser for Glacier UX.
 
 %prep
 %setup -q -n %{name}-%{version}
 
 %build
-%qtc_qmake5
-%qtc_make %{?_smp_mflags}
+%cmake \
+    -DCMAKE_BUILD_TYPE=Release
+%cmake_build
 
 %install
-rm -rf %{buildroot}
-%qmake5_install
+%cmake_install
 
-lrelease %{buildroot}%{_datadir}/%{name}/translations/*.ts
-
-desktop-file-install --delete-original       \
-  --dir %{buildroot}%{_datadir}/applications             \
-   %{buildroot}%{_datadir}/applications/*.desktop
+desktop-file-install --delete-original \
+    --dir %{buildroot}%{_datadir}/applications \
+    %{buildroot}%{_datadir}/applications/%{name}.desktop
 
 %files
 %defattr(-,root,root,-)
+%license LICENSE
 %{_bindir}/%{name}
 %{_datadir}/%{name}
 %{_datadir}/applications/%{name}.desktop

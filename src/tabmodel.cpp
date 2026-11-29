@@ -1,10 +1,13 @@
 #include "tabmodel.h"
 
+#include <QSettings>
+
 TabModel::TabModel(QObject* parent)
     : QAbstractListModel(parent)
     , m_currentIndex(-1)
 {
     hash.insert(Qt::UserRole, QByteArray("url"));
+    loadState();
 }
 
 TabModel::~TabModel() = default;
@@ -22,6 +25,7 @@ void TabModel::addTab(QString url)
 
     emit rowCountChanged();
     setCurrentIndex(newIndex);
+    saveState();
 }
 
 void TabModel::removeTab(int idx)
@@ -40,6 +44,7 @@ void TabModel::removeTab(int idx)
             m_currentIndex = -1;
             emit currentIndexChanged(m_currentIndex);
         }
+        saveState();
         return;
     }
 
@@ -54,6 +59,8 @@ void TabModel::removeTab(int idx)
         m_currentIndex = newIndex;
         emit currentIndexChanged(m_currentIndex);
     }
+
+    saveState();
 }
 
 void TabModel::changeTab(int idx, QString url)
@@ -70,6 +77,7 @@ void TabModel::changeTab(int idx, QString url)
     const QModelIndex modelIndex = index(idx);
     emit dataChanged(modelIndex, modelIndex, { Qt::UserRole });
     emit tabChanged(idx, url);
+    saveState();
 }
 
 QVariant TabModel::data(const QModelIndex& index, int role) const
@@ -101,4 +109,42 @@ void TabModel::setCurrentIndex(int idx)
 
     m_currentIndex = idx;
     emit currentIndexChanged(m_currentIndex);
+    saveState();
+}
+
+void TabModel::saveState()
+{
+    QSettings settings;
+    settings.beginWriteArray(QStringLiteral("tabs"));
+    for (int i = 0; i < m_tabList.count(); ++i) {
+        settings.setArrayIndex(i);
+        settings.setValue(QStringLiteral("url"), m_tabList.at(i));
+    }
+    settings.endArray();
+    settings.setValue(QStringLiteral("currentTabIndex"), m_currentIndex);
+}
+
+void TabModel::loadState()
+{
+    QSettings settings;
+    const int size = settings.beginReadArray(QStringLiteral("tabs"));
+    QList<QString> tabs;
+    tabs.reserve(size);
+    for (int i = 0; i < size; ++i) {
+        settings.setArrayIndex(i);
+        const QString url = settings.value(QStringLiteral("url")).toString();
+        if (!url.isEmpty()) {
+            tabs.append(url);
+        }
+    }
+    settings.endArray();
+
+    if (tabs.isEmpty()) {
+        return;
+    }
+
+    beginResetModel();
+    m_tabList = tabs;
+    m_currentIndex = qBound(-1, settings.value(QStringLiteral("currentTabIndex"), 0).toInt(), m_tabList.count() - 1);
+    endResetModel();
 }

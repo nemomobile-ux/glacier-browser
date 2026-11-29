@@ -1,6 +1,11 @@
 #include "bookmarksmodel.h"
 #include "dbadapter.h"
 
+#include <QDateTime>
+#include <QDebug>
+#include <QSqlError>
+#include <QSqlQuery>
+
 BookmarksModel::BookmarksModel(QObject* parent)
     : QAbstractListModel(parent)
 {
@@ -10,12 +15,9 @@ BookmarksModel::BookmarksModel(QObject* parent)
 
     beginResetModel();
 
-    QSqlDatabase db = DbAdapter::instance().db;
-    QSqlQuery query(db);
-    QString weNeed = QString("SELECT DISTINCT title, url, favicon FROM bookmarks ORDER BY id ASC");
-
-    if (!query.exec(weNeed)) {
-        qDebug() << query.lastQuery() << query.lastError().text();
+    QSqlQuery query(DbAdapter::instance().database());
+    if (!query.exec(QStringLiteral("SELECT DISTINCT title, url, favicon FROM bookmarks ORDER BY id ASC"))) {
+        qWarning() << "Failed to load bookmarks:" << query.lastError().text();
     }
 
     m_bookmarksSearchResult.clear();
@@ -24,7 +26,6 @@ BookmarksModel::BookmarksModel(QObject* parent)
         item.title = query.value(0).toString();
         item.url = query.value(1).toString();
         item.favicon = query.value(2).toString();
-
         m_bookmarksSearchResult.append(item);
     }
 
@@ -33,17 +34,11 @@ BookmarksModel::BookmarksModel(QObject* parent)
 
 QVariant BookmarksModel::data(const QModelIndex& index, int role) const
 {
-    if (!index.isValid()) {
-        qDebug() << "noIndex";
+    if (!index.isValid() || index.row() >= m_bookmarksSearchResult.count()) {
         return QVariant();
     }
 
-    if (index.row() >= m_bookmarksSearchResult.count()) {
-        qDebug() << "bigSize";
-        return QVariant();
-    }
-
-    BookmarksItem item = m_bookmarksSearchResult.at(index.row());
+    const BookmarksItem& item = m_bookmarksSearchResult.at(index.row());
     switch (role) {
     case Qt::UserRole:
         return item.title;
@@ -58,58 +53,61 @@ QVariant BookmarksModel::data(const QModelIndex& index, int role) const
 
 int BookmarksModel::rowCount(const QModelIndex& parent) const
 {
-    Q_UNUSED(parent);
+    if (parent.isValid()) {
+        return 0;
+    }
     return m_bookmarksSearchResult.count();
 }
 
 void BookmarksModel::insertToBookmarks(QString url, QString title, QString favicon)
 {
-    if (!url.isEmpty() && !title.isEmpty()) {
-        beginResetModel();
-
-        QSqlDatabase db = DbAdapter::instance().db;
-        QSqlQuery query(db);
-        query.prepare("INSERT INTO bookmarks (`title`, `url`, `favicon`, `timestamp`) VALUES (:title, :url, :favicon, :timestamp)");
-        query.bindValue(":title", title);
-        query.bindValue(":url", url);
-        query.bindValue(":favicon", favicon);
-        query.bindValue(":timestamp", QDateTime::currentDateTime().toMSecsSinceEpoch());
-
-        if (!query.exec()) {
-            qDebug() << query.lastQuery() << query.lastError().text();
-        }
-        BookmarksItem item;
-        item.title = title;
-        item.url = url;
-        item.favicon = favicon;
-        m_bookmarksSearchResult.append(item);
-
-        endResetModel();
+    if (url.isEmpty() || title.isEmpty()) {
+        return;
     }
+
+    QSqlQuery query(DbAdapter::instance().database());
+    query.prepare(QStringLiteral("INSERT INTO bookmarks (`title`, `url`, `favicon`, `timestamp`) "
+                                 "VALUES (:title, :url, :favicon, :timestamp)"));
+    query.bindValue(QStringLiteral(":title"), title);
+    query.bindValue(QStringLiteral(":url"), url);
+    query.bindValue(QStringLiteral(":favicon"), favicon);
+    query.bindValue(QStringLiteral(":timestamp"), QDateTime::currentDateTime().toMSecsSinceEpoch());
+
+    if (!query.exec()) {
+        qWarning() << "Failed to insert bookmark:" << query.lastError().text();
+        return;
+    }
+
+    const int row = m_bookmarksSearchResult.count();
+    beginInsertRows(QModelIndex(), row, row);
+    BookmarksItem item;
+    item.title = title;
+    item.url = url;
+    item.favicon = favicon;
+    m_bookmarksSearchResult.append(item);
+    endInsertRows();
 }
 
 void BookmarksModel::removeFromBookmarks(QString url)
 {
-    if (!url.isEmpty()) {
-        beginResetModel();
-        qDebug() << "Bookmarks removed:" << url;
+    if (url.isEmpty()) {
+        return;
+    }
 
-        QList<BookmarksItem>::iterator it = m_bookmarksSearchResult.begin();
-        while (it != m_bookmarksSearchResult.end()) {
-            if (it->url == url) {
-                it = m_bookmarksSearchResult.erase(it);
-            } else {
-                it++;
-            }
+    QSqlQuery query(DbAdapter::instance().database());
+    query.prepare(QStringLiteral("DELETE FROM bookmarks WHERE `url` = :url"));
+    query.bindValue(QStringLiteral(":url"), url);
+
+    if (!query.exec()) {
+        qWarning() << "Failed to remove bookmark:" << query.lastError().text();
+        return;
+    }
+
+    for (int i = m_bookmarksSearchResult.count() - 1; i >= 0; --i) {
+        if (m_bookmarksSearchResult.at(i).url == url) {
+            beginRemoveRows(QModelIndex(), i, i);
+            m_bookmarksSearchResult.removeAt(i);
+            endRemoveRows();
         }
-
-        QSqlDatabase db = DbAdapter::instance().db;
-        QSqlQuery query(db);
-
-        if (!query.exec(QString("DELETE FROM bookmarks WHERE `url` LIKE '%1'").arg(url))) {
-            qDebug() << query.lastQuery() << query.lastError().text();
-        }
-
-        endResetModel();
     }
 }

@@ -1,90 +1,104 @@
 #include "tabmodel.h"
 
-#include <QDebug>
-
 TabModel::TabModel(QObject* parent)
     : QAbstractListModel(parent)
+    , m_currentIndex(-1)
 {
     hash.insert(Qt::UserRole, QByteArray("url"));
-    m_currentIndex = m_tabList.count() - 1;
 }
 
-TabModel::~TabModel()
-{
-}
+TabModel::~TabModel() = default;
 
 void TabModel::addTab(QString url)
 {
-    if (!m_tabList.contains(url)) {
-
-        beginInsertRows(QModelIndex(), rowCount(), rowCount());
-        m_tabList.append(url);
-        qDebug() << "addTab:" << url;
-        m_currentIndex = m_tabList.count() - 1;
-        endInsertRows();
-        emit rowCountChanged();
-        emit currentIndexChanged(m_currentIndex);
+    if (url.isEmpty()) {
+        return;
     }
+
+    const int newIndex = m_tabList.count();
+    beginInsertRows(QModelIndex(), newIndex, newIndex);
+    m_tabList.append(url);
+    endInsertRows();
+
+    emit rowCountChanged();
+    setCurrentIndex(newIndex);
 }
 
 void TabModel::removeTab(int idx)
 {
-    qDebug() << "void TabModel::removeTab(int idx) " << idx;
-    if (idx < m_tabList.count()) {
-        beginRemoveRows(QModelIndex(), idx, idx);
-        m_tabList.removeAt(idx);
-        dataChanged(index(idx), index(idx));
-        emit rowCountChanged();
-        endRemoveRows();
+    if (idx < 0 || idx >= m_tabList.count()) {
+        return;
     }
-    if (m_currentIndex >= m_tabList.count()) {
-        m_currentIndex = m_tabList.count() - 1;
-        qDebug() << "switch m_currentIndex" << m_currentIndex;
+
+    beginRemoveRows(QModelIndex(), idx, idx);
+    m_tabList.removeAt(idx);
+    endRemoveRows();
+    emit rowCountChanged();
+
+    if (m_tabList.isEmpty()) {
+        if (m_currentIndex != -1) {
+            m_currentIndex = -1;
+            emit currentIndexChanged(m_currentIndex);
+        }
+        return;
+    }
+
+    int newIndex = m_currentIndex;
+    if (idx < m_currentIndex) {
+        newIndex = m_currentIndex - 1;
+    } else if (idx == m_currentIndex) {
+        newIndex = qMin(idx, m_tabList.count() - 1);
+    }
+
+    if (newIndex != m_currentIndex) {
+        m_currentIndex = newIndex;
         emit currentIndexChanged(m_currentIndex);
     }
 }
 
 void TabModel::changeTab(int idx, QString url)
 {
-    if (idx < 0 || idx >= m_tabList.count()) {
+    if (idx < 0 || idx >= m_tabList.count() || url.isEmpty()) {
         return;
     }
 
-    if (idx < m_tabList.count() && m_tabList[idx] != url) {
-        m_tabList[idx] = url;
-        dataChanged(index(idx), index(idx));
-        emit tabChanged(idx, url);
+    if (m_tabList.at(idx) == url) {
+        return;
     }
+
+    m_tabList[idx] = url;
+    const QModelIndex modelIndex = index(idx);
+    emit dataChanged(modelIndex, modelIndex, { Qt::UserRole });
+    emit tabChanged(idx, url);
 }
 
 QVariant TabModel::data(const QModelIndex& index, int role) const
 {
-    if (!index.isValid()) {
+    if (!index.isValid() || index.row() < 0 || index.row() >= m_tabList.count()) {
         return QVariant();
     }
 
-    if (index.row() >= m_tabList.count()) {
-        return QVariant();
+    if (role == Qt::UserRole) {
+        return m_tabList.at(index.row());
     }
 
-    switch (role) {
-    case Qt::UserRole:
-        return m_tabList[index.row()];
-    default:
-        return QVariant();
-    }
+    return QVariant();
 }
 
 int TabModel::rowCount(const QModelIndex& parent) const
 {
-    Q_UNUSED(parent)
+    if (parent.isValid()) {
+        return 0;
+    }
     return m_tabList.count();
 }
 
 void TabModel::setCurrentIndex(int idx)
 {
-    if (idx < m_tabList.count() && idx != m_currentIndex) {
-        m_currentIndex = idx;
-        emit currentIndexChanged(m_currentIndex);
+    if (idx < -1 || idx >= m_tabList.count() || idx == m_currentIndex) {
+        return;
     }
+
+    m_currentIndex = idx;
+    emit currentIndexChanged(m_currentIndex);
 }

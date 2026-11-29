@@ -1,6 +1,11 @@
 #include "historymodel.h"
 #include "dbadapter.h"
 
+#include <QDateTime>
+#include <QDebug>
+#include <QSqlError>
+#include <QSqlQuery>
+
 HistoryModel::HistoryModel(QObject* parent)
     : QAbstractListModel(parent)
 {
@@ -10,17 +15,11 @@ HistoryModel::HistoryModel(QObject* parent)
 
 QVariant HistoryModel::data(const QModelIndex& index, int role) const
 {
-    if (!index.isValid()) {
-        qDebug() << "noIndex";
+    if (!index.isValid() || index.row() >= m_historySearchResult.count()) {
         return QVariant();
     }
 
-    if (index.row() >= m_historySearchResult.count()) {
-        qDebug() << "bigSize";
-        return QVariant();
-    }
-
-    historyItem item = m_historySearchResult.at(index.row());
+    const HistoryItem& item = m_historySearchResult.at(index.row());
     switch (role) {
     case Qt::UserRole:
         return item.title;
@@ -33,15 +32,25 @@ QVariant HistoryModel::data(const QModelIndex& index, int role) const
 
 int HistoryModel::rowCount(const QModelIndex& parent) const
 {
-    Q_UNUSED(parent);
+    if (parent.isValid()) {
+        return 0;
+    }
     return m_historySearchResult.count();
 }
 
 void HistoryModel::setHistorySearch(QString historySearch)
 {
-    if (historySearch != m_historySearch && historySearch.length() > 2) {
-        m_historySearch = historySearch;
-        p_setHistorySearch(historySearch);
+    if (historySearch == m_historySearch) {
+        return;
+    }
+
+    m_historySearch = historySearch;
+    emit historySearchChanged(m_historySearch);
+
+    if (m_historySearch.length() > 2) {
+        p_setHistorySearch(m_historySearch);
+    } else {
+        searchClear();
     }
 }
 
@@ -50,62 +59,77 @@ void HistoryModel::p_setHistorySearch(QString historySearch)
     beginResetModel();
     m_historySearchResult.clear();
 
-    QSqlDatabase db = DbAdapter::instance().db;
-    QSqlQuery query(db);
-    QString weNeed = QString("SELECT DISTINCT title, url FROM history WHERE `title` LIKE '%%1%' OR `url` LIKE '%%1%' ORDER BY id DESC").arg(historySearch);
+    QSqlQuery query(DbAdapter::instance().database());
+    query.prepare(QStringLiteral("SELECT DISTINCT title, url FROM history "
+                                 "WHERE `title` LIKE :pattern OR `url` LIKE :pattern "
+                                 "ORDER BY id DESC"));
+    query.bindValue(QStringLiteral(":pattern"), QStringLiteral("%") + historySearch + QStringLiteral("%"));
 
-    if (!query.exec(weNeed)) {
-        qDebug() << query.lastQuery() << query.lastError().text();
-    }
-
-    while (query.next()) {
-        historyItem item;
-        item.title = query.value(0).toString();
-        item.url = query.value(1).toString();
-
-        m_historySearchResult.append(item);
+    if (!query.exec()) {
+        qWarning() << "Failed to search history:" << query.lastError().text();
+    } else {
+        while (query.next()) {
+            HistoryItem item;
+            item.title = query.value(0).toString();
+            item.url = query.value(1).toString();
+            m_historySearchResult.append(item);
+        }
     }
 
     endResetModel();
 }
 
-void HistoryModel::insertToHistory(QString url = "", QString title = "")
+void HistoryModel::insertToHistory(QString url, QString title)
 {
-    if (!url.isEmpty() && !title.isEmpty()) {
-        beginResetModel();
+    if (url.isEmpty() || title.isEmpty()) {
+        return;
+    }
 
-        QSqlDatabase db = DbAdapter::instance().db;
-        QSqlQuery query(db);
-        query.prepare("INSERT INTO history (`title`, `url`, `timestamp`) VALUES (:title, :url, :timestamp)");
-        query.bindValue(":title", title);
-        query.bindValue(":url", url);
-        query.bindValue(":timestamp", QDateTime::currentDateTime().toMSecsSinceEpoch());
+    QSqlQuery query(DbAdapter::instance().database());
+    query.prepare(QStringLiteral("INSERT INTO history (`title`, `url`, `timestamp`) "
+                                 "VALUES (:title, :url, :timestamp)"));
+    query.bindValue(QStringLiteral(":title"), title);
+    query.bindValue(QStringLiteral(":url"), url);
+    query.bindValue(QStringLiteral(":timestamp"), QDateTime::currentDateTime().toMSecsSinceEpoch());
 
-        if (!query.exec()) {
-            qDebug() << query.lastQuery() << query.lastError().text();
-        }
-        endResetModel();
+    if (!query.exec()) {
+        qWarning() << "Failed to insert history entry:" << query.lastError().text();
     }
 }
 
-void HistoryModel::removeFromHistory(QString url = "")
+void HistoryModel::removeFromHistory(QString url)
 {
-    if (!url.isEmpty()) {
-        qDebug() << "History removed:" << url;
+    if (url.isEmpty()) {
+        return;
+    }
 
-        QSqlDatabase db = DbAdapter::instance().db;
-        QSqlQuery query(db);
+    QSqlQuery query(DbAdapter::instance().database());
+    query.prepare(QStringLiteral("DELETE FROM history WHERE `url` = :url"));
+    query.bindValue(QStringLiteral(":url"), url);
 
-        if (!query.exec(QString("DELETE FROM history WHERE `url` LIKE '%1'").arg(url))) {
-            qDebug() << query.lastQuery() << query.lastError().text();
-        } else {
-            p_setHistorySearch(m_historySearch);
+    if (!query.exec()) {
+        qWarning() << "Failed to remove history entry:" << query.lastError().text();
+        return;
+    }
+
+    if (m_historySearch.length() > 2) {
+        p_setHistorySearch(m_historySearch);
+    } else {
+        for (int i = m_historySearchResult.count() - 1; i >= 0; --i) {
+            if (m_historySearchResult.at(i).url == url) {
+                beginRemoveRows(QModelIndex(), i, i);
+                m_historySearchResult.removeAt(i);
+                endRemoveRows();
+            }
         }
     }
 }
 
 void HistoryModel::searchClear()
 {
+    if (m_historySearchResult.isEmpty()) {
+        return;
+    }
     beginResetModel();
     m_historySearchResult.clear();
     endResetModel();

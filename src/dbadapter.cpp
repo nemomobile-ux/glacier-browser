@@ -1,55 +1,74 @@
 #include "dbadapter.h"
 
+#include <QCoreApplication>
 #include <QDebug>
+#include <QDir>
+#include <QFileInfo>
+#include <QMutexLocker>
+#include <QSqlError>
+#include <QSqlQuery>
 #include <QStandardPaths>
-#include <QtSql>
-
-static DbAdapter* dbAdapterInstance = 0;
 
 DbAdapter::DbAdapter(QObject* parent)
     : QObject(parent)
 {
-    QMutexLocker locker(&lock);
-    QString dbPath = QStandardPaths::writableLocation(QStandardPaths::AppDataLocation) + "/db.sql";
+    QMutexLocker locker(&m_lock);
 
-    db = QSqlDatabase::addDatabase("QSQLITE");
-    db.setDatabaseName(dbPath);
+    const QString dataDir = QStandardPaths::writableLocation(QStandardPaths::AppDataLocation);
+    QDir().mkpath(dataDir);
+    const QString dbPath = dataDir + QStringLiteral("/db.sql");
 
-    if (!db.open()) {
-        qDebug() << db.lastError().text();
+    m_db = QSqlDatabase::addDatabase(QStringLiteral("QSQLITE"));
+    m_db.setDatabaseName(dbPath);
+
+    if (!m_db.open()) {
+        qWarning() << "Failed to open browser database:" << m_db.lastError().text();
+        return;
     }
 
-    if (QFile(dbPath).size() == 0) {
-        initDB();
-    }
-
-    qDebug() << "Db is" << dbPath;
+    initDB();
 }
 
 DbAdapter::~DbAdapter()
 {
-    db.close();
+    if (m_db.isOpen()) {
+        m_db.close();
+    }
 }
 
 DbAdapter& DbAdapter::instance()
 {
-    static QMutex mutex;
-    QMutexLocker locker(&mutex);
-
-    if (!dbAdapterInstance) {
-        dbAdapterInstance = new DbAdapter();
+    static DbAdapter* s_instance = nullptr;
+    if (!s_instance) {
+        s_instance = new DbAdapter(QCoreApplication::instance());
     }
-    return *dbAdapterInstance;
+    return *s_instance;
+}
+
+QSqlDatabase& DbAdapter::database()
+{
+    return m_db;
 }
 
 void DbAdapter::initDB()
 {
-    QSqlQuery query;
-    if (!query.exec("CREATE TABLE `history` (`id` INTEGER PRIMARY KEY AUTOINCREMENT, `title` TEXT, `url` TEXT, `timestamp` INTEGER)")) {
-        qDebug() << query.lastError();
+    QSqlQuery query(m_db);
+    if (!query.exec(QStringLiteral(
+            "CREATE TABLE IF NOT EXISTS `history` ("
+            "`id` INTEGER PRIMARY KEY AUTOINCREMENT, "
+            "`title` TEXT, "
+            "`url` TEXT, "
+            "`timestamp` INTEGER)"))) {
+        qWarning() << "Failed to create history table:" << query.lastError().text();
     }
 
-    if (!query.exec("CREATE TABLE `bookmarks` (`id` INTEGER PRIMARY KEY AUTOINCREMENT, `title` TEXT, `url` TEXT, `favicon` TEXT, `timestamp` INTEGER)")) {
-        qDebug() << query.lastError();
+    if (!query.exec(QStringLiteral(
+            "CREATE TABLE IF NOT EXISTS `bookmarks` ("
+            "`id` INTEGER PRIMARY KEY AUTOINCREMENT, "
+            "`title` TEXT, "
+            "`url` TEXT, "
+            "`favicon` TEXT, "
+            "`timestamp` INTEGER)"))) {
+        qWarning() << "Failed to create bookmarks table:" << query.lastError().text();
     }
 }

@@ -19,9 +19,9 @@ public:
     Q_INVOKABLE void insertToBookmarks(QString url = "", QString title = "", QString favicon = "");
     Q_INVOKABLE void removeFromBookmarks(QString url = "");
 
-    QVariant data(const QModelIndex& index, int role) const;
-    QHash<int, QByteArray> roleNames() const { return hash; }
-    int rowCount(const QModelIndex& parent = QModelIndex()) const;
+    QVariant data(const QModelIndex& index, int role = Qt::DisplayRole) const override;
+    QHash<int, QByteArray> roleNames() const override { return hash; }
+    int rowCount(const QModelIndex& parent = QModelIndex()) const override;
 
 private:
     QHash<int, QByteArray> hash;

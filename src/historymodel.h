@@ -8,7 +8,7 @@ class HistoryModel : public QAbstractListModel {
     Q_OBJECT
     Q_PROPERTY(QString historySearch READ historySearch WRITE setHistorySearch NOTIFY historySearchChanged)
 
-    struct historyItem {
+    struct HistoryItem {
         QString title;
         QString url;
     };
@@ -20,11 +20,11 @@ public:
     Q_INVOKABLE void removeFromHistory(QString url);
     Q_INVOKABLE void searchClear();
 
-    QVariant data(const QModelIndex& index, int role) const;
-    QHash<int, QByteArray> roleNames() const { return hash; }
+    QVariant data(const QModelIndex& index, int role = Qt::DisplayRole) const override;
+    QHash<int, QByteArray> roleNames() const override { return hash; }
 
     QString historySearch() const { return m_historySearch; }
-    int rowCount(const QModelIndex& parent = QModelIndex()) const;
+    int rowCount(const QModelIndex& parent = QModelIndex()) const override;
 
 public slots:
     void setHistorySearch(QString historySearch);
@@ -35,7 +35,7 @@ signals:
 private:
     QHash<int, QByteArray> hash;
     QString m_historySearch;
-    QList<historyItem> m_historySearchResult;
+    QList<HistoryItem> m_historySearchResult;
 
     void p_setHistorySearch(QString historySearch);
 };

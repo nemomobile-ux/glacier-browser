@@ -4,8 +4,7 @@
 <context>
     <name>AddressLine</name>
     <message>
-        <location filename="../src/qml/components/AddressLine.qml" line="26"/>
-        <location filename="../src/qml/components/AddressLine.qml" line="26"/>
+        <location filename="../src/qml/components/AddressLine.qml" line="24"/>
         <source>Search</source>
         <translation>Buscar</translation>
     </message>
@@ -13,8 +12,7 @@
 <context>
     <name>Bookmarks</name>
     <message>
-        <location filename="../src/qml/pages/Bookmarks.qml" line="15"/>
-        <location filename="../src/qml/pages/Bookmarks.qml" line="15"/>
+        <location filename="../src/qml/pages/Bookmarks.qml" line="13"/>
         <source>Bookmarks</source>
         <translation>Marcadores</translation>
     </message>
@@ -22,27 +20,31 @@
 <context>
     <name>MainPage</name>
     <message>
-        <location filename="../src/qml/pages/MainPage.qml" line="13"/>
-        <location filename="../src/qml/pages/MainPage.qml" line="13"/>
+        <location filename="../src/qml/pages/MainPage.qml" line="12"/>
         <source>Browser</source>
-        <translation>Explorador</translation>
+        <translation>Navegador</translation>
     </message>
 </context>
 <context>
     <name>QObject</name>
     <message>
-        <location filename="../src/main.cpp" line="35"/>
+        <location filename="../src/main.cpp" line="30"/>
         <source>Browser</source>
-        <translation type="unfinished">Explorador</translation>
+        <translation>Navegador</translation>
     </message>
 </context>
 <context>
     <name>TabPage</name>
     <message>
-        <location filename="../src/qml/pages/TabPage.qml" line="12"/>
-        <location filename="../src/qml/pages/TabPage.qml" line="12"/>
+        <location filename="../src/qml/pages/TabPage.qml" line="10"/>
         <source>Tabs</source>
         <translation>Pestañas</translation>
     </message>
+    <message>
+        <location filename="../src/qml/pages/TabPage.qml" line="72"/>
+        <source>New tab</source>
+        <translation>Nueva pestaña</translation>
+    </message>
+
 </context>
 </TS>

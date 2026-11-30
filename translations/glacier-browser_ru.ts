@@ -48,6 +48,112 @@
     </message>
 </context>
 <context>
+    <name>SearchEngines</name>
+    <message>
+        <location filename="../src/qml/pages/SearchEngines.qml" line="10"/>
+        <source>Search engines</source>
+        <translation>Поисковые системы</translation>
+    </message>
+    <message>
+        <location filename="../src/qml/pages/SearchEngines.qml" line="79"/>
+        <source>Add search engine</source>
+        <translation>Добавить поисковую систему</translation>
+    </message>
+    <message>
+        <location filename="../src/qml/pages/SearchEngines.qml" line="86"/>
+        <source>Name</source>
+        <translation>Название</translation>
+    </message>
+    <message>
+        <location filename="../src/qml/pages/SearchEngines.qml" line="92"/>
+        <source>Search URL (%s for query)</source>
+        <translation>URL поиска (%s для запроса)</translation>
+    </message>
+    <message>
+        <location filename="../src/qml/pages/SearchEngines.qml" line="99"/>
+        <source>Keyword (optional)</source>
+        <translation>Ключевое слово (необязательно)</translation>
+    </message>
+    <message>
+        <location filename="../src/qml/pages/SearchEngines.qml" line="107"/>
+        <source>For OpenSearch plugin XML, paste URL below and press Import.</source>
+        <translation>Чтобы импортировать OpenSearch plugin XML, вставьте URL ниже и нажмите Импорт.</translation>
+    </message>
+    <message>
+        <location filename="../src/qml/pages/SearchEngines.qml" line="113"/>
+        <source>OpenSearch XML URL</source>
+        <translation>URL OpenSearch XML</translation>
+    </message>
+    <message>
+        <location filename="../src/qml/pages/SearchEngines.qml" line="118"/>
+        <source>Import OpenSearch</source>
+        <translation>Импортировать OpenSearch</translation>
+    </message>
+    <message>
+        <location filename="../src/qml/pages/SearchEngines.qml" line="132"/>
+        <source>Add</source>
+        <translation>Добавить</translation>
+    </message>
+    <message>
+        <location filename="../src/qml/pages/SearchEngines.qml" line="143"/>
+        <source>Cancel</source>
+        <translation>Отмена</translation>
+    </message>
+
+
+
+
+
+
+
+
+
+</context>
+<context>
+    <name>Settings</name>
+    <message>
+        <location filename="../src/qml/pages/Settings.qml" line="9"/>
+        <source>Settings</source>
+        <translation>Настройки</translation>
+    </message>
+    <message>
+        <location filename="../src/qml/pages/Settings.qml" line="24"/>
+        <source>Browser view</source>
+        <translation>Режим браузера</translation>
+    </message>
+    <message>
+        <location filename="../src/qml/pages/Settings.qml" line="36"/>
+        <source>Auto (by screen size)</source>
+        <translation>Авто (по размеру экрана)</translation>
+    </message>
+    <message>
+        <location filename="../src/qml/pages/Settings.qml" line="46"/>
+        <source>Mobile view</source>
+        <translation>Мобильный вид</translation>
+    </message>
+    <message>
+        <location filename="../src/qml/pages/Settings.qml" line="56"/>
+        <source>Desktop view</source>
+        <translation>Версия для ПК</translation>
+    </message>
+    <message>
+        <location filename="../src/qml/pages/Settings.qml" line="66"/>
+        <source>Search engines</source>
+        <translation>Поисковые системы</translation>
+    </message>
+    <message>
+        <location filename="../src/qml/pages/Settings.qml" line="67"/>
+        <source>Manage default and custom search plugins</source>
+        <translation>Управление стандартными и пользовательскими поисковыми плагинами</translation>
+    </message>
+
+
+
+
+
+
+</context>
+<context>
     <name>TabPage</name>
     <message>
         <location filename="../src/qml/pages/TabPage.qml" line="10"/>

@@ -30,6 +30,12 @@ Page {
                         addIcon: (tabRepeater.itemAt(tabModel.currentIndex) !== null) ? tabRepeater.itemAt(tabModel.currentIndex).icon : ""
                     })
                 }
+            },
+            ToolButton {
+                iconSource: "image://theme/cog"
+                onClicked: {
+                    pageStack.push(Qt.resolvedUrl("Settings.qml"))
+                }
             }
         ]
     }

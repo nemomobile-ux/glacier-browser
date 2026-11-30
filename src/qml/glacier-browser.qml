@@ -23,4 +23,18 @@ ApplicationWindow{
         id: bookmarksModel
     }
 
+    SearchEngineModel {
+        id: searchEngineModel
+    }
+
+    BrowserSettings {
+        id: browserSettings
+    }
+
+    Binding {
+        target: tabModel
+        property: "defaultTabUrl"
+        value: searchEngineModel.defaultHomeUrl
+    }
+
 }

@@ -48,6 +48,112 @@
     </message>
 </context>
 <context>
+    <name>SearchEngines</name>
+    <message>
+        <location filename="../src/qml/pages/SearchEngines.qml" line="10"/>
+        <source>Search engines</source>
+        <translation>محركات البحث</translation>
+    </message>
+    <message>
+        <location filename="../src/qml/pages/SearchEngines.qml" line="79"/>
+        <source>Add search engine</source>
+        <translation>إضافة محرك بحث</translation>
+    </message>
+    <message>
+        <location filename="../src/qml/pages/SearchEngines.qml" line="86"/>
+        <source>Name</source>
+        <translation>الاسم</translation>
+    </message>
+    <message>
+        <location filename="../src/qml/pages/SearchEngines.qml" line="92"/>
+        <source>Search URL (%s for query)</source>
+        <translation>عنوان URL للبحث (%s للاستعلام)</translation>
+    </message>
+    <message>
+        <location filename="../src/qml/pages/SearchEngines.qml" line="99"/>
+        <source>Keyword (optional)</source>
+        <translation>كلمة مفتاحية (اختياري)</translation>
+    </message>
+    <message>
+        <location filename="../src/qml/pages/SearchEngines.qml" line="107"/>
+        <source>For OpenSearch plugin XML, paste URL below and press Import.</source>
+        <translation>لاستيراد ملف OpenSearch XML، الصق الرابط أدناه واضغط استيراد.</translation>
+    </message>
+    <message>
+        <location filename="../src/qml/pages/SearchEngines.qml" line="113"/>
+        <source>OpenSearch XML URL</source>
+        <translation>عنوان URL لملف OpenSearch XML</translation>
+    </message>
+    <message>
+        <location filename="../src/qml/pages/SearchEngines.qml" line="118"/>
+        <source>Import OpenSearch</source>
+        <translation>استيراد OpenSearch</translation>
+    </message>
+    <message>
+        <location filename="../src/qml/pages/SearchEngines.qml" line="132"/>
+        <source>Add</source>
+        <translation>إضافة</translation>
+    </message>
+    <message>
+        <location filename="../src/qml/pages/SearchEngines.qml" line="143"/>
+        <source>Cancel</source>
+        <translation>إلغاء</translation>
+    </message>
+
+
+
+
+
+
+
+
+
+</context>
+<context>
+    <name>Settings</name>
+    <message>
+        <location filename="../src/qml/pages/Settings.qml" line="9"/>
+        <source>Settings</source>
+        <translation>الإعدادات</translation>
+    </message>
+    <message>
+        <location filename="../src/qml/pages/Settings.qml" line="24"/>
+        <source>Browser view</source>
+        <translation>عرض المتصفح</translation>
+    </message>
+    <message>
+        <location filename="../src/qml/pages/Settings.qml" line="36"/>
+        <source>Auto (by screen size)</source>
+        <translation>تلقائي (حسب حجم الشاشة)</translation>
+    </message>
+    <message>
+        <location filename="../src/qml/pages/Settings.qml" line="46"/>
+        <source>Mobile view</source>
+        <translation>عرض الجوال</translation>
+    </message>
+    <message>
+        <location filename="../src/qml/pages/Settings.qml" line="56"/>
+        <source>Desktop view</source>
+        <translation>عرض سطح المكتب</translation>
+    </message>
+    <message>
+        <location filename="../src/qml/pages/Settings.qml" line="66"/>
+        <source>Search engines</source>
+        <translation>محركات البحث</translation>
+    </message>
+    <message>
+        <location filename="../src/qml/pages/Settings.qml" line="67"/>
+        <source>Manage default and custom search plugins</source>
+        <translation>إدارة إضافات البحث الافتراضية والمخصصة</translation>
+    </message>
+
+
+
+
+
+
+</context>
+<context>
     <name>TabPage</name>
     <message>
         <location filename="../src/qml/pages/TabPage.qml" line="10"/>

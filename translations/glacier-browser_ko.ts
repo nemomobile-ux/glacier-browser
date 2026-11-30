@@ -48,6 +48,112 @@
     </message>
 </context>
 <context>
+    <name>SearchEngines</name>
+    <message>
+        <location filename="../src/qml/pages/SearchEngines.qml" line="10"/>
+        <source>Search engines</source>
+        <translation>검색 엔진</translation>
+    </message>
+    <message>
+        <location filename="../src/qml/pages/SearchEngines.qml" line="79"/>
+        <source>Add search engine</source>
+        <translation>검색 엔진 추가</translation>
+    </message>
+    <message>
+        <location filename="../src/qml/pages/SearchEngines.qml" line="86"/>
+        <source>Name</source>
+        <translation>이름</translation>
+    </message>
+    <message>
+        <location filename="../src/qml/pages/SearchEngines.qml" line="92"/>
+        <source>Search URL (%s for query)</source>
+        <translation>검색 URL(쿼리는 %s)</translation>
+    </message>
+    <message>
+        <location filename="../src/qml/pages/SearchEngines.qml" line="99"/>
+        <source>Keyword (optional)</source>
+        <translation>키워드(선택 사항)</translation>
+    </message>
+    <message>
+        <location filename="../src/qml/pages/SearchEngines.qml" line="107"/>
+        <source>For OpenSearch plugin XML, paste URL below and press Import.</source>
+        <translation>OpenSearch 플러그인 XML을 가져오려면 아래에 URL을 붙여넣고 가져오기를 누르세요.</translation>
+    </message>
+    <message>
+        <location filename="../src/qml/pages/SearchEngines.qml" line="113"/>
+        <source>OpenSearch XML URL</source>
+        <translation>OpenSearch XML URL</translation>
+    </message>
+    <message>
+        <location filename="../src/qml/pages/SearchEngines.qml" line="118"/>
+        <source>Import OpenSearch</source>
+        <translation>OpenSearch 가져오기</translation>
+    </message>
+    <message>
+        <location filename="../src/qml/pages/SearchEngines.qml" line="132"/>
+        <source>Add</source>
+        <translation>추가</translation>
+    </message>
+    <message>
+        <location filename="../src/qml/pages/SearchEngines.qml" line="143"/>
+        <source>Cancel</source>
+        <translation>취소</translation>
+    </message>
+
+
+
+
+
+
+
+
+
+</context>
+<context>
+    <name>Settings</name>
+    <message>
+        <location filename="../src/qml/pages/Settings.qml" line="9"/>
+        <source>Settings</source>
+        <translation>설정</translation>
+    </message>
+    <message>
+        <location filename="../src/qml/pages/Settings.qml" line="24"/>
+        <source>Browser view</source>
+        <translation>브라우저 보기</translation>
+    </message>
+    <message>
+        <location filename="../src/qml/pages/Settings.qml" line="36"/>
+        <source>Auto (by screen size)</source>
+        <translation>자동(화면 크기 기준)</translation>
+    </message>
+    <message>
+        <location filename="../src/qml/pages/Settings.qml" line="46"/>
+        <source>Mobile view</source>
+        <translation>모바일 보기</translation>
+    </message>
+    <message>
+        <location filename="../src/qml/pages/Settings.qml" line="56"/>
+        <source>Desktop view</source>
+        <translation>데스크톱 보기</translation>
+    </message>
+    <message>
+        <location filename="../src/qml/pages/Settings.qml" line="66"/>
+        <source>Search engines</source>
+        <translation>검색 엔진</translation>
+    </message>
+    <message>
+        <location filename="../src/qml/pages/Settings.qml" line="67"/>
+        <source>Manage default and custom search plugins</source>
+        <translation>기본 및 사용자 지정 검색 플러그인 관리</translation>
+    </message>
+
+
+
+
+
+
+</context>
+<context>
     <name>TabPage</name>
     <message>
         <location filename="../src/qml/pages/TabPage.qml" line="10"/>

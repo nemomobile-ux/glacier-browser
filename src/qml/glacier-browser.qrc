@@ -4,6 +4,8 @@
         <file>components/WebContentView.qml</file>
         <file>pages/Bookmarks.qml</file>
         <file>pages/MainPage.qml</file>
+        <file>pages/SearchEngines.qml</file>
+        <file>pages/Settings.qml</file>
         <file>pages/TabPage.qml</file>
         <file>glacier-browser.qml</file>
    </qresource>

@@ -1,0 +1,162 @@
+import QtQuick
+import Nemo
+import Nemo.Controls
+
+Page {
+    id: searchEnginesPage
+
+    headerTools: HeaderToolsLayout {
+        id: tools
+        title: qsTr("Search engines")
+        showBackButton: true
+        tools: [
+            ToolButton {
+                iconSource: "image://theme/plus"
+                onClicked: addDialog.visible = true
+            }
+        ]
+    }
+
+    ListView {
+        id: enginesView
+        model: searchEngineModel
+        clip: true
+        section.property: ""
+        section.delegate: Item { width: 0; height: 0 }
+
+        anchors {
+            top: parent.top
+            left: parent.left
+            right: parent.right
+            bottom: parent.bottom
+        }
+
+        delegate: ListViewItemWithActions {
+            label: name
+            description: urlTemplate
+            showNext: false
+            iconVisible: false
+            selected: index === searchEngineModel.defaultIndex
+            width: (parent != null) ? parent.width : 0
+            height: Theme.itemHeightLarge
+
+            onClicked: {
+                searchEngineModel.setDefaultIndex(index)
+            }
+
+            actions: [
+                ActionButton {
+                    iconSource: "image://theme/times"
+                    visible: enginesView.count > 1
+                    onClicked: searchEngineModel.removeEngine(index)
+                }
+            ]
+        }
+    }
+
+    Rectangle {
+        id: addDialog
+        anchors.fill: parent
+        visible: false
+        color: Theme.backgroundColor
+        z: 10
+
+        Flickable {
+            anchors.fill: parent
+            contentHeight: dialogColumn.height + Theme.itemSpacingLarge * 2
+            clip: true
+
+            Column {
+                id: dialogColumn
+                width: parent.width - Theme.itemSpacingLarge * 2
+                anchors.horizontalCenter: parent.horizontalCenter
+                anchors.top: parent.top
+                anchors.topMargin: Theme.itemSpacingLarge
+                spacing: Theme.itemSpacingLarge
+
+                Label {
+                    width: parent.width
+                    text: qsTr("Add search engine")
+                    font.pixelSize: Theme.fontSizeLarge
+                }
+
+                TextField {
+                    id: nameField
+                    width: parent.width
+                    placeholderText: qsTr("Name")
+                }
+
+                TextField {
+                    id: urlField
+                    width: parent.width
+                    placeholderText: qsTr("Search URL (%s for query)")
+                    inputMethodHints: Qt.ImhNoAutoUppercase
+                }
+
+                TextField {
+                    id: keywordField
+                    width: parent.width
+                    placeholderText: qsTr("Keyword (optional)")
+                    inputMethodHints: Qt.ImhNoAutoUppercase
+                }
+
+                Label {
+                    width: parent.width
+                    wrapMode: Text.WordWrap
+                    font.pixelSize: Theme.fontSizeTiny
+                    text: qsTr("For OpenSearch plugin XML, paste URL below and press Import.")
+                }
+
+                TextField {
+                    id: openSearchUrlField
+                    width: parent.width
+                    placeholderText: qsTr("OpenSearch XML URL")
+                    inputMethodHints: Qt.ImhNoAutoUppercase
+                }
+
+                Button {
+                    text: qsTr("Import OpenSearch")
+                    anchors.horizontalCenter: parent.horizontalCenter
+                    onClicked: {
+                        if (openSearchUrlField.text.length > 0) {
+                            searchEngineModel.addEngineFromOpenSearchUrl(openSearchUrlField.text)
+                        }
+                    }
+                }
+
+                Row {
+                    spacing: Theme.itemSpacingLarge
+                    anchors.horizontalCenter: parent.horizontalCenter
+
+                    Button {
+                        text: qsTr("Add")
+                        onClicked: {
+                            searchEngineModel.addEngine(nameField.text, urlField.text, keywordField.text)
+                            nameField.text = ""
+                            urlField.text = ""
+                            keywordField.text = ""
+                            addDialog.visible = false
+                        }
+                    }
+
+                    Button {
+                        text: qsTr("Cancel")
+                        onClicked: {
+                            addDialog.visible = false
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    Connections {
+        target: searchEngineModel
+        function onOpenSearchImportFinished(success, name) {
+            if (success) {
+                openSearchUrlField.text = ""
+                addDialog.visible = false
+            }
+        }
+    }
+}

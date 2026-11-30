@@ -113,6 +113,24 @@
         <source>Find on page</source>
         <translation>在页面中查找</translation>
     </message>
+    <message>
+        <location filename="../src/qml/components/WebContentView.qml" line="230"/>
+        <source>Copy link address</source>
+        <translation>复制链接地址</translation>
+    </message>
+    <message>
+        <location filename="../src/qml/components/WebContentView.qml" line="242"/>
+        <source>Open image in new tab</source>
+        <translation>在新标签页中打开图片</translation>
+    </message>
+    <message>
+        <location filename="../src/qml/components/WebContentView.qml" line="248"/>
+        <source>Copy image address</source>
+        <translation>复制图片地址</translation>
+    </message>
+
+
+
 
 
 
@@ -292,6 +310,18 @@
         <source>Clear all browsing data</source>
         <translation>清除所有浏览数据</translation>
     </message>
+
+    <message>
+        <location filename="../src/qml/pages/Settings.qml" line="93"/>
+        <source>Clear browsing data</source>
+        <translation>清除浏览数据</translation>
+    </message>
+
+    <message>
+        <location filename="../src/qml/pages/Settings.qml" line="94"/>
+        <source>Choose what to clear</source>
+        <translation>选择要清除的内容</translation>
+    </message>
 </context>
 <context>
     <name>TabPage</name>
@@ -361,6 +391,38 @@
         <location filename="../src/qml/pages/DownloadsPage.qml" line="53"/>
         <source>No downloads</source>
         <translation>无下载</translation>
+    </message>
+</context>
+<context>
+    <name>ClearDataPage</name>
+    <message>
+        <location filename="../src/qml/pages/ClearDataPage.qml" line="10"/>
+        <source>Clear browsing data</source>
+        <translation>清除浏览数据</translation>
+    </message>
+
+    <message>
+        <location filename="../src/qml/pages/ClearDataPage.qml" line="26"/>
+        <source>Browsing history</source>
+        <translation>浏览历史</translation>
+    </message>
+
+    <message>
+        <location filename="../src/qml/pages/ClearDataPage.qml" line="32"/>
+        <source>Cookies</source>
+        <translation>Cookie</translation>
+    </message>
+
+    <message>
+        <location filename="../src/qml/pages/ClearDataPage.qml" line="38"/>
+        <source>Cache</source>
+        <translation>缓存</translation>
+    </message>
+
+    <message>
+        <location filename="../src/qml/pages/ClearDataPage.qml" line="44"/>
+        <source>Clear selected</source>
+        <translation>清除所选</translation>
     </message>
 </context>
 </TS>

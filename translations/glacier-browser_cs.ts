@@ -113,6 +113,24 @@
         <source>Find on page</source>
         <translation>Najít na stránce</translation>
     </message>
+    <message>
+        <location filename="../src/qml/components/WebContentView.qml" line="230"/>
+        <source>Copy link address</source>
+        <translation>Kopírovat adresu odkazu</translation>
+    </message>
+    <message>
+        <location filename="../src/qml/components/WebContentView.qml" line="242"/>
+        <source>Open image in new tab</source>
+        <translation>Otevřít obrázek v nové kartě</translation>
+    </message>
+    <message>
+        <location filename="../src/qml/components/WebContentView.qml" line="248"/>
+        <source>Copy image address</source>
+        <translation>Kopírovat adresu obrázku</translation>
+    </message>
+
+
+
 
 
 
@@ -292,6 +310,18 @@
         <source>Clear all browsing data</source>
         <translation>Vymazat všechna data prohlížení</translation>
     </message>
+
+    <message>
+        <location filename="../src/qml/pages/Settings.qml" line="93"/>
+        <source>Clear browsing data</source>
+        <translation>Vymazat údaje prohlížení</translation>
+    </message>
+
+    <message>
+        <location filename="../src/qml/pages/Settings.qml" line="94"/>
+        <source>Choose what to clear</source>
+        <translation>Vyberte, co vymazat</translation>
+    </message>
 </context>
 <context>
     <name>TabPage</name>
@@ -361,6 +391,38 @@
         <location filename="../src/qml/pages/DownloadsPage.qml" line="53"/>
         <source>No downloads</source>
         <translation>Žádná stahování</translation>
+    </message>
+</context>
+<context>
+    <name>ClearDataPage</name>
+    <message>
+        <location filename="../src/qml/pages/ClearDataPage.qml" line="10"/>
+        <source>Clear browsing data</source>
+        <translation>Vymazat údaje prohlížení</translation>
+    </message>
+
+    <message>
+        <location filename="../src/qml/pages/ClearDataPage.qml" line="26"/>
+        <source>Browsing history</source>
+        <translation>Historie prohlížení</translation>
+    </message>
+
+    <message>
+        <location filename="../src/qml/pages/ClearDataPage.qml" line="32"/>
+        <source>Cookies</source>
+        <translation>Cookies</translation>
+    </message>
+
+    <message>
+        <location filename="../src/qml/pages/ClearDataPage.qml" line="38"/>
+        <source>Cache</source>
+        <translation>Mezipaměť</translation>
+    </message>
+
+    <message>
+        <location filename="../src/qml/pages/ClearDataPage.qml" line="44"/>
+        <source>Clear selected</source>
+        <translation>Vymazat vybrané</translation>
     </message>
 </context>
 </TS>

@@ -20,46 +20,43 @@ Page {
             width: parent.width
             spacing: Theme.itemSpacingLarge
 
-            Label {
-                text: qsTr("Browser view")
-                font.pixelSize: Theme.fontSizeLarge
-                anchors {
-                    left: parent.left
-                    leftMargin: Theme.itemSpacingLarge
-                    right: parent.right
-                    rightMargin: Theme.itemSpacingLarge
-                    topMargin: Theme.itemSpacingLarge
+            ListModel {
+                id: viewModeModel
+            }
+
+            GlacierRoller {
+                id: viewModeRoller
+                width: parent.width
+                clip: true
+                model: viewModeModel
+                label: qsTr("Browser view")
+                delegate: GlacierRollerItem {
+                    Text {
+                        height: viewModeRoller.itemHeight
+                        verticalAlignment: Text.AlignVCenter
+                        text: name
+                        color: Theme.textColor
+                        font.pixelSize: Theme.fontSizeMedium
+                        font.bold: (viewModeRoller.activated && viewModeRoller.currentIndex === index)
+                    }
                 }
-            }
+                onCurrentIndexChanged: {
+                    if (viewModeModel.count > 0 && currentIndex >= 0 && currentIndex < viewModeModel.count) {
+                        browserSettings.userAgentMode = viewModeModel.get(currentIndex).mode
+                    }
+                }
 
-            ListViewItemWithActions {
-                label: qsTr("Auto (by screen size)")
-                showNext: false
-                iconVisible: false
-                selected: browserSettings.userAgentMode === "auto"
-                width: parent.width
-                height: Theme.itemHeightLarge
-                onClicked: browserSettings.userAgentMode = "auto"
-            }
-
-            ListViewItemWithActions {
-                label: qsTr("Mobile view")
-                showNext: false
-                iconVisible: false
-                selected: browserSettings.userAgentMode === "mobile"
-                width: parent.width
-                height: Theme.itemHeightLarge
-                onClicked: browserSettings.userAgentMode = "mobile"
-            }
-
-            ListViewItemWithActions {
-                label: qsTr("Desktop view")
-                showNext: false
-                iconVisible: false
-                selected: browserSettings.userAgentMode === "desktop"
-                width: parent.width
-                height: Theme.itemHeightLarge
-                onClicked: browserSettings.userAgentMode = "desktop"
+                Component.onCompleted: {
+                    viewModeModel.append({ "name": qsTr("Auto (by screen size)"), "mode": "auto" })
+                    viewModeModel.append({ "name": qsTr("Mobile view"), "mode": "mobile" })
+                    viewModeModel.append({ "name": qsTr("Desktop view"), "mode": "desktop" })
+                    for (var i = 0; i < viewModeModel.count; i++) {
+                        if (viewModeModel.get(i).mode === browserSettings.userAgentMode) {
+                            viewModeRoller.currentIndex = i
+                            break
+                        }
+                    }
+                }
             }
 
             ListViewItemWithActions {
@@ -92,54 +89,14 @@ Page {
                 onClicked: pageStack.push(Qt.resolvedUrl("DownloadsPage.qml"))
             }
 
-            Label {
-                text: qsTr("Privacy")
-                font.pixelSize: Theme.fontSizeLarge
-                anchors {
-                    left: parent.left
-                    leftMargin: Theme.itemSpacingLarge
-                    right: parent.right
-                    rightMargin: Theme.itemSpacingLarge
-                }
-            }
-
             ListViewItemWithActions {
-                label: qsTr("Clear history")
-                showNext: false
+                label: qsTr("Clear browsing data")
+                description: qsTr("Choose what to clear")
+                showNext: true
                 iconVisible: false
                 width: parent.width
                 height: Theme.itemHeightLarge
-                onClicked: historyModel.clearHistory()
-            }
-
-            ListViewItemWithActions {
-                label: qsTr("Clear cookies")
-                showNext: false
-                iconVisible: false
-                width: parent.width
-                height: Theme.itemHeightLarge
-                onClicked: browserSettings.clearCookies()
-            }
-
-            ListViewItemWithActions {
-                label: qsTr("Clear cache")
-                showNext: false
-                iconVisible: false
-                width: parent.width
-                height: Theme.itemHeightLarge
-                onClicked: browserSettings.clearCache()
-            }
-
-            ListViewItemWithActions {
-                label: qsTr("Clear all browsing data")
-                showNext: false
-                iconVisible: false
-                width: parent.width
-                height: Theme.itemHeightLarge
-                onClicked: {
-                    historyModel.clearHistory()
-                    browserSettings.clearBrowsingData()
-                }
+                onClicked: pageStack.push(Qt.resolvedUrl("ClearDataPage.qml"))
             }
         }
     }

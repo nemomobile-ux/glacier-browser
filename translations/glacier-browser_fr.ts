@@ -113,6 +113,24 @@
         <source>Find on page</source>
         <translation>Rechercher dans la page</translation>
     </message>
+    <message>
+        <location filename="../src/qml/components/WebContentView.qml" line="230"/>
+        <source>Copy link address</source>
+        <translation>Copier l’adresse du lien</translation>
+    </message>
+    <message>
+        <location filename="../src/qml/components/WebContentView.qml" line="242"/>
+        <source>Open image in new tab</source>
+        <translation>Ouvrir l’image dans un nouvel onglet</translation>
+    </message>
+    <message>
+        <location filename="../src/qml/components/WebContentView.qml" line="248"/>
+        <source>Copy image address</source>
+        <translation>Copier l’adresse de l’image</translation>
+    </message>
+
+
+
 
 
 
@@ -292,6 +310,18 @@
         <source>Clear all browsing data</source>
         <translation>Effacer toutes les données de navigation</translation>
     </message>
+
+    <message>
+        <location filename="../src/qml/pages/Settings.qml" line="93"/>
+        <source>Clear browsing data</source>
+        <translation>Effacer les données de navigation</translation>
+    </message>
+
+    <message>
+        <location filename="../src/qml/pages/Settings.qml" line="94"/>
+        <source>Choose what to clear</source>
+        <translation>Choisir quoi effacer</translation>
+    </message>
 </context>
 <context>
     <name>TabPage</name>
@@ -361,6 +391,38 @@
         <location filename="../src/qml/pages/DownloadsPage.qml" line="53"/>
         <source>No downloads</source>
         <translation>Aucun téléchargement</translation>
+    </message>
+</context>
+<context>
+    <name>ClearDataPage</name>
+    <message>
+        <location filename="../src/qml/pages/ClearDataPage.qml" line="10"/>
+        <source>Clear browsing data</source>
+        <translation>Effacer les données de navigation</translation>
+    </message>
+
+    <message>
+        <location filename="../src/qml/pages/ClearDataPage.qml" line="26"/>
+        <source>Browsing history</source>
+        <translation>Historique de navigation</translation>
+    </message>
+
+    <message>
+        <location filename="../src/qml/pages/ClearDataPage.qml" line="32"/>
+        <source>Cookies</source>
+        <translation>Cookies</translation>
+    </message>
+
+    <message>
+        <location filename="../src/qml/pages/ClearDataPage.qml" line="38"/>
+        <source>Cache</source>
+        <translation>Cache</translation>
+    </message>
+
+    <message>
+        <location filename="../src/qml/pages/ClearDataPage.qml" line="44"/>
+        <source>Clear selected</source>
+        <translation>Effacer la sélection</translation>
     </message>
 </context>
 </TS>

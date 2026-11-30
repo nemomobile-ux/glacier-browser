@@ -113,6 +113,24 @@
         <source>Find on page</source>
         <translation>Trova nella pagina</translation>
     </message>
+    <message>
+        <location filename="../src/qml/components/WebContentView.qml" line="230"/>
+        <source>Copy link address</source>
+        <translation>Copia indirizzo link</translation>
+    </message>
+    <message>
+        <location filename="../src/qml/components/WebContentView.qml" line="242"/>
+        <source>Open image in new tab</source>
+        <translation>Apri immagine in una nuova scheda</translation>
+    </message>
+    <message>
+        <location filename="../src/qml/components/WebContentView.qml" line="248"/>
+        <source>Copy image address</source>
+        <translation>Copia indirizzo immagine</translation>
+    </message>
+
+
+
 
 
 
@@ -292,6 +310,18 @@
         <source>Clear all browsing data</source>
         <translation>Cancella tutti i dati di navigazione</translation>
     </message>
+
+    <message>
+        <location filename="../src/qml/pages/Settings.qml" line="93"/>
+        <source>Clear browsing data</source>
+        <translation>Cancella dati di navigazione</translation>
+    </message>
+
+    <message>
+        <location filename="../src/qml/pages/Settings.qml" line="94"/>
+        <source>Choose what to clear</source>
+        <translation>Scegli cosa cancellare</translation>
+    </message>
 </context>
 <context>
     <name>TabPage</name>
@@ -361,6 +391,38 @@
         <location filename="../src/qml/pages/DownloadsPage.qml" line="53"/>
         <source>No downloads</source>
         <translation>Nessun download</translation>
+    </message>
+</context>
+<context>
+    <name>ClearDataPage</name>
+    <message>
+        <location filename="../src/qml/pages/ClearDataPage.qml" line="10"/>
+        <source>Clear browsing data</source>
+        <translation>Cancella dati di navigazione</translation>
+    </message>
+
+    <message>
+        <location filename="../src/qml/pages/ClearDataPage.qml" line="26"/>
+        <source>Browsing history</source>
+        <translation>Cronologia di navigazione</translation>
+    </message>
+
+    <message>
+        <location filename="../src/qml/pages/ClearDataPage.qml" line="32"/>
+        <source>Cookies</source>
+        <translation>Cookie</translation>
+    </message>
+
+    <message>
+        <location filename="../src/qml/pages/ClearDataPage.qml" line="38"/>
+        <source>Cache</source>
+        <translation>Cache</translation>
+    </message>
+
+    <message>
+        <location filename="../src/qml/pages/ClearDataPage.qml" line="44"/>
+        <source>Clear selected</source>
+        <translation>Cancella selezionati</translation>
     </message>
 </context>
 </TS>

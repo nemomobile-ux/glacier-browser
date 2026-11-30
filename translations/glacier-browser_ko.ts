@@ -113,6 +113,24 @@
         <source>Find on page</source>
         <translation>페이지에서 찾기</translation>
     </message>
+    <message>
+        <location filename="../src/qml/components/WebContentView.qml" line="230"/>
+        <source>Copy link address</source>
+        <translation>링크 주소 복사</translation>
+    </message>
+    <message>
+        <location filename="../src/qml/components/WebContentView.qml" line="242"/>
+        <source>Open image in new tab</source>
+        <translation>이미지를 새 탭에서 열기</translation>
+    </message>
+    <message>
+        <location filename="../src/qml/components/WebContentView.qml" line="248"/>
+        <source>Copy image address</source>
+        <translation>이미지 주소 복사</translation>
+    </message>
+
+
+
 
 
 
@@ -292,6 +310,18 @@
         <source>Clear all browsing data</source>
         <translation>모든 탐색 데이터 지우기</translation>
     </message>
+
+    <message>
+        <location filename="../src/qml/pages/Settings.qml" line="93"/>
+        <source>Clear browsing data</source>
+        <translation>탐색 데이터 지우기</translation>
+    </message>
+
+    <message>
+        <location filename="../src/qml/pages/Settings.qml" line="94"/>
+        <source>Choose what to clear</source>
+        <translation>지울 항목 선택</translation>
+    </message>
 </context>
 <context>
     <name>TabPage</name>
@@ -361,6 +391,38 @@
         <location filename="../src/qml/pages/DownloadsPage.qml" line="53"/>
         <source>No downloads</source>
         <translation>다운로드 없음</translation>
+    </message>
+</context>
+<context>
+    <name>ClearDataPage</name>
+    <message>
+        <location filename="../src/qml/pages/ClearDataPage.qml" line="10"/>
+        <source>Clear browsing data</source>
+        <translation>탐색 데이터 지우기</translation>
+    </message>
+
+    <message>
+        <location filename="../src/qml/pages/ClearDataPage.qml" line="26"/>
+        <source>Browsing history</source>
+        <translation>탐색 기록</translation>
+    </message>
+
+    <message>
+        <location filename="../src/qml/pages/ClearDataPage.qml" line="32"/>
+        <source>Cookies</source>
+        <translation>쿠키</translation>
+    </message>
+
+    <message>
+        <location filename="../src/qml/pages/ClearDataPage.qml" line="38"/>
+        <source>Cache</source>
+        <translation>캐시</translation>
+    </message>
+
+    <message>
+        <location filename="../src/qml/pages/ClearDataPage.qml" line="44"/>
+        <source>Clear selected</source>
+        <translation>선택 항목 지우기</translation>
     </message>
 </context>
 </TS>

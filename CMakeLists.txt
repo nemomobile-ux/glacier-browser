@@ -21,6 +21,13 @@ find_package(Glacier 1.0 COMPONENTS App REQUIRED)
 
 add_subdirectory(src)
 
+option(BUILD_TESTING "Build tests" ON)
+if(BUILD_TESTING)
+    find_package(Qt6 COMPONENTS Test REQUIRED)
+    enable_testing()
+    add_subdirectory(tests)
+endif()
+
 # Translations
 file(GLOB TS_FILES translations/*.ts)
 qt_add_translation(QM_FILES ${TS_FILES})

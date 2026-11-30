@@ -1,9 +1,11 @@
 #include "browsersettings.h"
 
 #include <QGuiApplication>
+#include <QQuickWebEngineDownloadRequest>
 #include <QQuickWebEngineProfile>
 #include <QScreen>
 #include <QSettings>
+#include <QStandardPaths>
 #include <QtMath>
 
 BrowserSettings::BrowserSettings(QObject* parent)
@@ -12,6 +14,14 @@ BrowserSettings::BrowserSettings(QObject* parent)
     QSettings settings;
     m_userAgentMode = settings.value(QStringLiteral("userAgentMode"), QStringLiteral("auto")).toString();
     applyUserAgent();
+
+    QQuickWebEngineProfile* profile = QQuickWebEngineProfile::defaultProfile();
+    profile->setDownloadPath(QStandardPaths::writableLocation(QStandardPaths::DownloadLocation));
+    connect(profile, &QQuickWebEngineProfile::downloadRequested, this, [](QQuickWebEngineDownloadRequest* download) {
+        if (download) {
+            download->accept();
+        }
+    });
 }
 
 void BrowserSettings::setUserAgentMode(const QString& mode)

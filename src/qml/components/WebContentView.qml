@@ -160,6 +160,27 @@ Item {
             console.warn("Certificate error:", error.description)
             error.rejectCertificate()
         }
+
+        onNavigationRequested: function(request) {
+            var scheme = request.url.toString().split(":")[0].toLowerCase()
+            var internal = ["http", "https", "file", "about", "blob", "data", "qrc"]
+            if (internal.indexOf(scheme) === -1) {
+                request.reject()
+                Qt.openUrlExternally(request.url)
+            }
+        }
+
+        onNewWindowRequested: function(request) {
+            var targetUrl = request.requestedUrl.toString()
+            if (targetUrl.length === 0) return
+            var scheme = targetUrl.split(":")[0].toLowerCase()
+            var internal = ["http", "https", "file", "about", "blob", "data"]
+            if (internal.indexOf(scheme) === -1) {
+                Qt.openUrlExternally(request.requestedUrl)
+                return
+            }
+            tabModel.addTab(targetUrl, webWrapper.isPrivate)
+        }
     }
 
     Component.onCompleted: {

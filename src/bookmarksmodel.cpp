@@ -13,22 +13,45 @@ BookmarksModel::BookmarksModel(QObject* parent)
     hash.insert(Qt::UserRole + 1, QByteArray("url"));
     hash.insert(Qt::UserRole + 2, QByteArray("favicon"));
 
-    beginResetModel();
-
     QSqlQuery query(DbAdapter::instance().database());
     if (!query.exec(QStringLiteral("SELECT DISTINCT title, url, favicon FROM bookmarks ORDER BY id ASC"))) {
         qWarning() << "Failed to load bookmarks:" << query.lastError().text();
     }
 
-    m_bookmarksSearchResult.clear();
+    m_allBookmarks.clear();
     while (query.next()) {
         BookmarksItem item;
         item.title = query.value(0).toString();
         item.url = query.value(1).toString();
         item.favicon = query.value(2).toString();
-        m_bookmarksSearchResult.append(item);
+        m_allBookmarks.append(item);
     }
 
+    rebuild();
+}
+
+void BookmarksModel::setFilter(const QString& filter)
+{
+    if (m_filter == filter) {
+        return;
+    }
+    m_filter = filter;
+    emit filterChanged();
+    rebuild();
+}
+
+void BookmarksModel::rebuild()
+{
+    beginResetModel();
+    m_bookmarksSearchResult.clear();
+    const QString needle = m_filter.trimmed();
+    for (const BookmarksItem& item : m_allBookmarks) {
+        if (needle.isEmpty()
+            || item.title.contains(needle, Qt::CaseInsensitive)
+            || item.url.contains(needle, Qt::CaseInsensitive)) {
+            m_bookmarksSearchResult.append(item);
+        }
+    }
     endResetModel();
 }
 
@@ -78,14 +101,12 @@ void BookmarksModel::insertToBookmarks(QString url, QString title, QString favic
         return;
     }
 
-    const int row = m_bookmarksSearchResult.count();
-    beginInsertRows(QModelIndex(), row, row);
     BookmarksItem item;
     item.title = title;
     item.url = url;
     item.favicon = favicon;
-    m_bookmarksSearchResult.append(item);
-    endInsertRows();
+    m_allBookmarks.append(item);
+    rebuild();
 }
 
 void BookmarksModel::removeFromBookmarks(QString url)
@@ -103,13 +124,12 @@ void BookmarksModel::removeFromBookmarks(QString url)
         return;
     }
 
-    for (int i = m_bookmarksSearchResult.count() - 1; i >= 0; --i) {
-        if (m_bookmarksSearchResult.at(i).url == url) {
-            beginRemoveRows(QModelIndex(), i, i);
-            m_bookmarksSearchResult.removeAt(i);
-            endRemoveRows();
+    for (int i = m_allBookmarks.count() - 1; i >= 0; --i) {
+        if (m_allBookmarks.at(i).url == url) {
+            m_allBookmarks.removeAt(i);
         }
     }
+    rebuild();
 }
 
 void BookmarksModel::updateBookmark(const QString& oldUrl, const QString& title, const QString& url, const QString& favicon)
@@ -129,14 +149,13 @@ void BookmarksModel::updateBookmark(const QString& oldUrl, const QString& title,
         return;
     }
 
-    for (int i = 0; i < m_bookmarksSearchResult.count(); ++i) {
-        if (m_bookmarksSearchResult.at(i).url == oldUrl) {
-            m_bookmarksSearchResult[i].title = title;
-            m_bookmarksSearchResult[i].url = url;
-            m_bookmarksSearchResult[i].favicon = favicon;
-            const QModelIndex idx = index(i);
-            emit dataChanged(idx, idx);
+    for (int i = 0; i < m_allBookmarks.count(); ++i) {
+        if (m_allBookmarks.at(i).url == oldUrl) {
+            m_allBookmarks[i].title = title;
+            m_allBookmarks[i].url = url;
+            m_allBookmarks[i].favicon = favicon;
             break;
         }
     }
+    rebuild();
 }

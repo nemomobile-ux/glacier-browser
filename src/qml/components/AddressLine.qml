@@ -46,14 +46,16 @@ Item {
                 var cleanedString = urlLine.text.replace(/http?s?:?\/{0,2}/gm,'');
 
                 if(cleanedString.length>2) {
-                    console.log("Search in history: " + cleanedString)
                     historyModel.historySearch = cleanedString
+                    if (typeof bookmarksModel !== "undefined") bookmarksModel.filter = cleanedString
                 }
                 else {
                     historyModel.historySearch = "";
+                    if (typeof bookmarksModel !== "undefined") bookmarksModel.filter = ""
                 }
             } else {
                 historyModel.historySearch = "";
+                if (typeof bookmarksModel !== "undefined") bookmarksModel.filter = ""
             }
         }
 
@@ -65,6 +67,7 @@ Item {
             }
             focus = false
             historyModel.searchClear()
+            if (typeof bookmarksModel !== "undefined") bookmarksModel.filter = ""
         }
     }
 

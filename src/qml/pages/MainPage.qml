@@ -90,43 +90,72 @@ Page {
         }
     }
 
-    ListView{
-        id: historySearch
-        model: historyModel
-        anchors{
-            top: findBar.bottom
-        }
+    Column {
+        id: suggestionsColumn
+        anchors.top: findBar.bottom
         z: 1000
         width: parent.width
-        height: parent.height-addressLine.height-findBar.height
-        visible: (historySearch.count > 0)
+        visible: historySearch.count > 0 || bookmarksSearch.count > 0
 
-        delegate: ListViewItemWithActions {
-            label: title
-            description: url
-            showNext: true
-            iconVisible: false
-            width: (parent !== null) ? parent.width : 0
-            height: Theme.itemHeightLarge
-
-            onClicked: {
-                tabModel.addTab(url)
-                historyModel.searchClear()
-            }
-
-            actions:[
-                ActionButton {
-                    iconSource: "image://theme/times"
-                    onClicked: historyModel.removeFromHistory(url)
-                }
-            ]
-        }
-        Rectangle{
+        Rectangle {
+            anchors.fill: parent
             color: Theme.backgroundColor
-            width: parent.width
-            height: Theme.itemHeightLarge*historySearch.count
-            anchors.top: parent.top
             z: -1
+        }
+
+        ListView {
+            id: historySearch
+            model: historyModel
+            width: parent.width
+            height: Math.min(contentHeight, (parent.parent.height - addressLine.height - findBar.height) * 0.5)
+            interactive: contentHeight > height
+            visible: count > 0
+
+            delegate: ListViewItemWithActions {
+                label: title
+                description: url
+                showNext: true
+                iconVisible: false
+                width: (parent !== null) ? parent.width : 0
+                height: Theme.itemHeightLarge
+
+                onClicked: {
+                    tabModel.addTab(url)
+                    historyModel.searchClear()
+                    bookmarksModel.filter = ""
+                }
+
+                actions: [
+                    ActionButton {
+                        iconSource: "image://theme/times"
+                        onClicked: historyModel.removeFromHistory(url)
+                    }
+                ]
+            }
+        }
+
+        ListView {
+            id: bookmarksSearch
+            model: bookmarksModel
+            width: parent.width
+            height: Math.min(contentHeight, (parent.parent.height - addressLine.height - findBar.height) * 0.3)
+            interactive: contentHeight > height
+            visible: count > 0 && bookmarksModel.filter.length > 0
+
+            delegate: ListViewItemWithActions {
+                label: title
+                description: url
+                showNext: true
+                iconVisible: false
+                width: (parent !== null) ? parent.width : 0
+                height: Theme.itemHeightLarge
+
+                onClicked: {
+                    tabModel.addTab(url)
+                    historyModel.searchClear()
+                    bookmarksModel.filter = ""
+                }
+            }
         }
     }
 

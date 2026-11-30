@@ -16,6 +16,36 @@
         <source>Bookmarks</source>
         <translation>Marcaje</translation>
     </message>
+    <message>
+        <location filename="../src/qml/pages/Bookmarks.qml" line="104"/>
+        <source>Edit bookmark</source>
+        <translation>Editează marcajul</translation>
+    </message>
+    <message>
+        <location filename="../src/qml/pages/Bookmarks.qml" line="109"/>
+        <source>Title</source>
+        <translation>Titlu</translation>
+    </message>
+    <message>
+        <location filename="../src/qml/pages/Bookmarks.qml" line="115"/>
+        <source>URL</source>
+        <translation>URL</translation>
+    </message>
+    <message>
+        <location filename="../src/qml/pages/Bookmarks.qml" line="122"/>
+        <source>Cancel</source>
+        <translation>Anulează</translation>
+    </message>
+    <message>
+        <location filename="../src/qml/pages/Bookmarks.qml" line="126"/>
+        <source>Save</source>
+        <translation>Salvează</translation>
+    </message>
+
+
+
+
+
 </context>
 <context>
     <name>HistoryPage</name>
@@ -29,6 +59,12 @@
         <source>No history</source>
         <translation>Fără istoric</translation>
     </message>
+    <message>
+        <location filename="../src/qml/pages/HistoryPage.qml" line="29"/>
+        <source>Search history</source>
+        <translation>Caută în istoric</translation>
+    </message>
+
 
 </context>
 <context>

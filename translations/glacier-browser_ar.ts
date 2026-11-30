@@ -16,6 +16,36 @@
         <source>Bookmarks</source>
         <translation>الإشارات المرجعية</translation>
     </message>
+    <message>
+        <location filename="../src/qml/pages/Bookmarks.qml" line="104"/>
+        <source>Edit bookmark</source>
+        <translation>تعديل الإشارة المرجعية</translation>
+    </message>
+    <message>
+        <location filename="../src/qml/pages/Bookmarks.qml" line="109"/>
+        <source>Title</source>
+        <translation>العنوان</translation>
+    </message>
+    <message>
+        <location filename="../src/qml/pages/Bookmarks.qml" line="115"/>
+        <source>URL</source>
+        <translation>URL</translation>
+    </message>
+    <message>
+        <location filename="../src/qml/pages/Bookmarks.qml" line="122"/>
+        <source>Cancel</source>
+        <translation>إلغاء</translation>
+    </message>
+    <message>
+        <location filename="../src/qml/pages/Bookmarks.qml" line="126"/>
+        <source>Save</source>
+        <translation>حفظ</translation>
+    </message>
+
+
+
+
+
 </context>
 <context>
     <name>HistoryPage</name>
@@ -29,6 +59,12 @@
         <source>No history</source>
         <translation>لا يوجد سجل</translation>
     </message>
+    <message>
+        <location filename="../src/qml/pages/HistoryPage.qml" line="29"/>
+        <source>Search history</source>
+        <translation>البحث في السجل</translation>
+    </message>
+
 
 </context>
 <context>

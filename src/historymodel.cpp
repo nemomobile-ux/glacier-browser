@@ -53,7 +53,7 @@ void HistoryModel::setHistorySearch(QString historySearch)
     if (m_historySearch.length() > 2) {
         p_setHistorySearch(m_historySearch);
     } else {
-        searchClear();
+        reload();
     }
 }
 

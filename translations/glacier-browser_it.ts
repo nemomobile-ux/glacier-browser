@@ -16,6 +16,36 @@
         <source>Bookmarks</source>
         <translation>Segnalibri</translation>
     </message>
+    <message>
+        <location filename="../src/qml/pages/Bookmarks.qml" line="104"/>
+        <source>Edit bookmark</source>
+        <translation>Modifica segnalibro</translation>
+    </message>
+    <message>
+        <location filename="../src/qml/pages/Bookmarks.qml" line="109"/>
+        <source>Title</source>
+        <translation>Titolo</translation>
+    </message>
+    <message>
+        <location filename="../src/qml/pages/Bookmarks.qml" line="115"/>
+        <source>URL</source>
+        <translation>URL</translation>
+    </message>
+    <message>
+        <location filename="../src/qml/pages/Bookmarks.qml" line="122"/>
+        <source>Cancel</source>
+        <translation>Annulla</translation>
+    </message>
+    <message>
+        <location filename="../src/qml/pages/Bookmarks.qml" line="126"/>
+        <source>Save</source>
+        <translation>Salva</translation>
+    </message>
+
+
+
+
+
 </context>
 <context>
     <name>HistoryPage</name>
@@ -29,6 +59,12 @@
         <source>No history</source>
         <translation>Nessuna cronologia</translation>
     </message>
+    <message>
+        <location filename="../src/qml/pages/HistoryPage.qml" line="29"/>
+        <source>Search history</source>
+        <translation>Cerca nella cronologia</translation>
+    </message>
+
 
 </context>
 <context>

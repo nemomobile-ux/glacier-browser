@@ -18,9 +18,27 @@ Page {
 
     Component.onCompleted: historyModel.reload()
 
+    TextField {
+        id: historySearchField
+        anchors {
+            top: parent.top
+            left: parent.left
+            right: parent.right
+            margins: Theme.itemSpacingLarge
+        }
+        placeholderText: qsTr("Search history")
+        onTextChanged: historyModel.historySearch = text
+    }
+
     ListView {
         id: historyView
-        anchors.fill: parent
+        anchors {
+            top: historySearchField.bottom
+            left: parent.left
+            right: parent.right
+            bottom: parent.bottom
+            topMargin: Theme.itemSpacingSmall
+        }
         clip: true
         model: historyModel
 

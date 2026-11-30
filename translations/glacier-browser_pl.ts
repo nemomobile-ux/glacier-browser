@@ -16,6 +16,36 @@
         <source>Bookmarks</source>
         <translation>Zakładki</translation>
     </message>
+    <message>
+        <location filename="../src/qml/pages/Bookmarks.qml" line="104"/>
+        <source>Edit bookmark</source>
+        <translation>Edytuj zakładkę</translation>
+    </message>
+    <message>
+        <location filename="../src/qml/pages/Bookmarks.qml" line="109"/>
+        <source>Title</source>
+        <translation>Tytuł</translation>
+    </message>
+    <message>
+        <location filename="../src/qml/pages/Bookmarks.qml" line="115"/>
+        <source>URL</source>
+        <translation>URL</translation>
+    </message>
+    <message>
+        <location filename="../src/qml/pages/Bookmarks.qml" line="122"/>
+        <source>Cancel</source>
+        <translation>Anuluj</translation>
+    </message>
+    <message>
+        <location filename="../src/qml/pages/Bookmarks.qml" line="126"/>
+        <source>Save</source>
+        <translation>Zapisz</translation>
+    </message>
+
+
+
+
+
 </context>
 <context>
     <name>HistoryPage</name>
@@ -29,6 +59,12 @@
         <source>No history</source>
         <translation>Brak historii</translation>
     </message>
+    <message>
+        <location filename="../src/qml/pages/HistoryPage.qml" line="29"/>
+        <source>Search history</source>
+        <translation>Szukaj w historii</translation>
+    </message>
+
 
 </context>
 <context>

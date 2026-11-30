@@ -18,6 +18,7 @@ public:
 
     Q_INVOKABLE void insertToBookmarks(QString url = "", QString title = "", QString favicon = "");
     Q_INVOKABLE void removeFromBookmarks(QString url = "");
+    Q_INVOKABLE void updateBookmark(const QString& oldUrl, const QString& title, const QString& url, const QString& favicon = QString());
 
     QVariant data(const QModelIndex& index, int role = Qt::DisplayRole) const override;
     QHash<int, QByteArray> roleNames() const override { return hash; }

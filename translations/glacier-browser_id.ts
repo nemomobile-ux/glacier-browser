@@ -16,6 +16,36 @@
         <source>Bookmarks</source>
         <translation>Markah</translation>
     </message>
+    <message>
+        <location filename="../src/qml/pages/Bookmarks.qml" line="104"/>
+        <source>Edit bookmark</source>
+        <translation>Edit bookmark</translation>
+    </message>
+    <message>
+        <location filename="../src/qml/pages/Bookmarks.qml" line="109"/>
+        <source>Title</source>
+        <translation>Judul</translation>
+    </message>
+    <message>
+        <location filename="../src/qml/pages/Bookmarks.qml" line="115"/>
+        <source>URL</source>
+        <translation>URL</translation>
+    </message>
+    <message>
+        <location filename="../src/qml/pages/Bookmarks.qml" line="122"/>
+        <source>Cancel</source>
+        <translation>Batal</translation>
+    </message>
+    <message>
+        <location filename="../src/qml/pages/Bookmarks.qml" line="126"/>
+        <source>Save</source>
+        <translation>Simpan</translation>
+    </message>
+
+
+
+
+
 </context>
 <context>
     <name>HistoryPage</name>
@@ -29,6 +59,12 @@
         <source>No history</source>
         <translation>Tidak ada riwayat</translation>
     </message>
+    <message>
+        <location filename="../src/qml/pages/HistoryPage.qml" line="29"/>
+        <source>Search history</source>
+        <translation>Cari riwayat</translation>
+    </message>
+
 
 </context>
 <context>

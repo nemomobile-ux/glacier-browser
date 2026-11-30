@@ -17,6 +17,7 @@ private slots:
     void testInsertEmptyIgnored();
     void testRemove();
     void testDataRoles();
+    void testUpdateBookmark();
 };
 
 static QTemporaryDir *s_dataDir = nullptr;
@@ -74,6 +75,16 @@ void Ut_BookmarksModel::testDataRoles()
     QModelIndex idx = model.index(0);
     QVERIFY(model.data(QModelIndex(), Qt::UserRole).isNull());
     QCOMPARE(model.data(idx, Qt::UserRole).toString(), QStringLiteral("Example"));
+}
+
+void Ut_BookmarksModel::testUpdateBookmark()
+{
+    BookmarksModel model;
+    model.insertToBookmarks(QStringLiteral("https://old.com"), QStringLiteral("Old"), QStringLiteral("fav.ico"));
+    QCOMPARE(model.rowCount(), 1);
+    model.updateBookmark(QStringLiteral("https://old.com"), QStringLiteral("New"), QStringLiteral("https://new.com"), QStringLiteral("new.ico"));
+    QCOMPARE(model.data(model.index(0), Qt::UserRole).toString(), QStringLiteral("New"));
+    QCOMPARE(model.data(model.index(0), Qt::UserRole + 1).toString(), QStringLiteral("https://new.com"));
 }
 
 QTEST_MAIN(Ut_BookmarksModel)

@@ -111,3 +111,32 @@ void BookmarksModel::removeFromBookmarks(QString url)
         }
     }
 }
+
+void BookmarksModel::updateBookmark(const QString& oldUrl, const QString& title, const QString& url, const QString& favicon)
+{
+    if (oldUrl.isEmpty() || title.isEmpty() || url.isEmpty()) {
+        return;
+    }
+
+    QSqlQuery query(DbAdapter::instance().database());
+    query.prepare(QStringLiteral("UPDATE bookmarks SET title = :title, url = :url, favicon = :favicon WHERE url = :oldUrl"));
+    query.bindValue(QStringLiteral(":title"), title);
+    query.bindValue(QStringLiteral(":url"), url);
+    query.bindValue(QStringLiteral(":favicon"), favicon);
+    query.bindValue(QStringLiteral(":oldUrl"), oldUrl);
+    if (!query.exec()) {
+        qWarning() << "Failed to update bookmark:" << query.lastError().text();
+        return;
+    }
+
+    for (int i = 0; i < m_bookmarksSearchResult.count(); ++i) {
+        if (m_bookmarksSearchResult.at(i).url == oldUrl) {
+            m_bookmarksSearchResult[i].title = title;
+            m_bookmarksSearchResult[i].url = url;
+            m_bookmarksSearchResult[i].favicon = favicon;
+            const QModelIndex idx = index(i);
+            emit dataChanged(idx, idx);
+            break;
+        }
+    }
+}

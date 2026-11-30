@@ -8,6 +8,7 @@ Page {
     property string addTitle: ""
     property string addIcon: ""
     property var bookmarksModel: null
+    property string editOldUrl: ""
 
     headerTools: HeaderToolsLayout {
         id: tools
@@ -59,6 +60,15 @@ Page {
 
             actions:[
                 ActionButton {
+                    iconSource: "image://theme/edit"
+                    onClicked: {
+                        editOldUrl = url
+                        editTitleField.text = title
+                        editUrlField.text = url
+                        editOverlay.visible = true
+                    }
+                },
+                ActionButton {
                     iconSource: "image://theme/times"
                     onClicked: {
                         bookmarksModel.removeFromBookmarks(url)
@@ -66,6 +76,61 @@ Page {
                 }
             ]
 
+        }
+    }
+
+    Rectangle {
+        id: editOverlay
+        anchors.fill: parent
+        visible: false
+        color: "#80000000"
+        z: 10
+
+        MouseArea { anchors.fill: parent; onClicked: editOverlay.visible = false }
+
+        Rectangle {
+            width: parent.width - Theme.itemSpacingLarge * 2
+            height: editColumn.height + Theme.itemSpacingLarge * 2
+            anchors.centerIn: parent
+            color: Theme.backgroundColor
+            radius: Theme.dp(4)
+
+            Column {
+                id: editColumn
+                width: parent.width - Theme.itemSpacingLarge * 2
+                anchors.centerIn: parent
+                spacing: Theme.itemSpacingLarge
+
+                Label { text: qsTr("Edit bookmark"); width: parent.width }
+
+                TextField {
+                    id: editTitleField
+                    width: parent.width
+                    placeholderText: qsTr("Title")
+                }
+
+                TextField {
+                    id: editUrlField
+                    width: parent.width
+                    placeholderText: qsTr("URL")
+                }
+
+                Row {
+                    spacing: Theme.itemSpacingLarge
+                    anchors.horizontalCenter: parent.horizontalCenter
+                    Button {
+                        text: qsTr("Cancel")
+                        onClicked: editOverlay.visible = false
+                    }
+                    Button {
+                        text: qsTr("Save")
+                        onClicked: {
+                            bookmarksModel.updateBookmark(editOldUrl, editTitleField.text, editUrlField.text, addIcon)
+                            editOverlay.visible = false
+                        }
+                    }
+                }
+            }
         }
     }
 

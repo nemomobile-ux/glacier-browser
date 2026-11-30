@@ -172,7 +172,7 @@ Page {
     Binding {
         target: addressLine
         property: "secure"
-        value: addressLine.addressLineText.toString().toLower().startsWith("https://")
+        value: addressLine.addressLineText.toString().toLowerCase().startsWith("https://")
     }
 
 

@@ -107,7 +107,9 @@ Item {
     WebEngineView {
         id: realWeb
         anchors.fill: parent
-        profile: webWrapper.webProfile ? webWrapper.webProfile : WebEngineProfile.defaultProfile
+        profile: (webWrapper.webProfile !== undefined && webWrapper.webProfile !== null)
+                 ? webWrapper.webProfile
+                 : (typeof WebEngineProfile !== "undefined" ? WebEngineProfile.defaultProfile : null)
 
         onUrlChanged: {
             var currentUrl = realWeb.url.toString()
@@ -146,7 +148,7 @@ Item {
             webWrapper.contextLinkUrl = request.linkUrl ? request.linkUrl.toString() : ""
             webWrapper.contextSelectedText = request.selectedText || ""
             webWrapper.contextMediaUrl = request.mediaUrl ? request.mediaUrl.toString() : ""
-            webWrapper.contextIsImage = (request.mediaType === WebEngineContextMenuRequest.MediaTypeImage)
+            webWrapper.contextIsImage = (request.mediaType !== undefined && request.mediaType === 1)
             webWrapper.contextMenuVisible = true
         }
 

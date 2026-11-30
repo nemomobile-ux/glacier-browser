@@ -44,9 +44,13 @@ Item {
         }
 
         onAccepted: {
-            tabModel.addTab(urlLine.text)
+            if (tabModel.currentIndex >= 0) {
+                tabModel.changeTab(tabModel.currentIndex, urlLine.text)
+            } else {
+                tabModel.addTab(urlLine.text)
+            }
             focus = false
-            historyModel.searchClear();
+            historyModel.searchClear()
         }
     }
 

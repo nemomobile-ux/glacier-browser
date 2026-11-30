@@ -184,6 +184,12 @@
         <source>Add search engine</source>
         <translation>Lisää hakukone</translation>
     </message>
+    <message>
+        <location filename="../src/qml/components/WebContentView.qml" line="339"/>
+        <source>Copy page URL</source>
+        <translation>Kopioi sivun URL</translation>
+    </message>
+
 </context>
 <context>
     <name>QObject</name>

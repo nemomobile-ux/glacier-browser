@@ -46,6 +46,9 @@ Item {
             return "https://" + value
         }
 
+        if (typeof searchEngineModel !== "undefined" && searchEngineModel.resolveInput) {
+            return searchEngineModel.resolveInput(value)
+        }
         if (typeof searchEngineModel !== "undefined" && searchEngineModel.searchUrl) {
             return searchEngineModel.searchUrl(value)
         }
@@ -92,6 +95,13 @@ Item {
         value: realWeb.loadProgress / 100
         visible: realWeb.loading
         z: 2
+    }
+
+    TextEdit {
+        id: clipboardHelper
+        visible: false
+        width: 0
+        height: 0
     }
 
     WebEngineView {
@@ -320,6 +330,19 @@ Item {
                         anchors.fill: parent
                         onClicked: {
                             searchEngineModel.addEngineFromOpenSearchUrl(webWrapper.openSearchUrl)
+                            webWrapper.contextMenuVisible = false
+                        }
+                    }
+                }
+                Label {
+                    width: parent.width
+                    text: qsTr("Copy page URL")
+                    MouseArea {
+                        anchors.fill: parent
+                        onClicked: {
+                            clipboardHelper.text = realWeb.url.toString()
+                            clipboardHelper.selectAll()
+                            clipboardHelper.copy()
                             webWrapper.contextMenuVisible = false
                         }
                     }

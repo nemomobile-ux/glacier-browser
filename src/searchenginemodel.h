@@ -28,6 +28,7 @@ public:
     Q_INVOKABLE void removeEngine(int index);
     Q_INVOKABLE void setDefaultIndex(int index);
     Q_INVOKABLE QString searchUrl(const QString& query) const;
+    Q_INVOKABLE QString resolveInput(const QString& input) const;
     Q_INVOKABLE QString defaultHomeUrl() const;
 
     int defaultIndex() const { return m_defaultIndex; }

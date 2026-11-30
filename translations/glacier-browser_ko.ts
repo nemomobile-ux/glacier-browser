@@ -184,6 +184,12 @@
         <source>Add search engine</source>
         <translation>검색 엔진 추가</translation>
     </message>
+    <message>
+        <location filename="../src/qml/components/WebContentView.qml" line="339"/>
+        <source>Copy page URL</source>
+        <translation>페이지 URL 복사</translation>
+    </message>
+
 </context>
 <context>
     <name>QObject</name>

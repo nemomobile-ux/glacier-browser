@@ -184,6 +184,12 @@
         <source>Add search engine</source>
         <translation>Додати пошукову систему</translation>
     </message>
+    <message>
+        <location filename="../src/qml/components/WebContentView.qml" line="339"/>
+        <source>Copy page URL</source>
+        <translation>Копіювати URL сторінки</translation>
+    </message>
+
 </context>
 <context>
     <name>QObject</name>

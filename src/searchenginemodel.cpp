@@ -248,6 +248,31 @@ QString SearchEngineModel::searchUrl(const QString& query) const
     return url;
 }
 
+QString SearchEngineModel::resolveInput(const QString& input) const
+{
+    const QString value = input.trimmed();
+    if (value.isEmpty()) {
+        return QString();
+    }
+
+    const int space = value.indexOf(QLatin1Char(' '));
+    if (space > 0) {
+        const QString prefix = value.left(space).toLower();
+        const QString query = value.mid(space + 1).trimmed();
+        if (!query.isEmpty()) {
+            for (const SearchEngine& engine : m_engines) {
+                if (engine.keyword.toLower() == prefix) {
+                    QString url = engine.urlTemplate;
+                    url.replace(QStringLiteral("%s"), QString::fromUtf8(QUrl::toPercentEncoding(query)));
+                    return url;
+                }
+            }
+        }
+    }
+
+    return searchUrl(value);
+}
+
 QString SearchEngineModel::defaultSearchUrl() const
 {
     if (m_engines.isEmpty()) {

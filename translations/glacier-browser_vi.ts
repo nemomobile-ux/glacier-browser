@@ -184,6 +184,12 @@
         <source>Add search engine</source>
         <translation>Thêm công cụ tìm kiếm</translation>
     </message>
+    <message>
+        <location filename="../src/qml/components/WebContentView.qml" line="339"/>
+        <source>Copy page URL</source>
+        <translation>Sao chép URL trang</translation>
+    </message>
+
 </context>
 <context>
     <name>QObject</name>

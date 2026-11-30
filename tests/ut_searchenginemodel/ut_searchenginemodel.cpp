@@ -19,6 +19,7 @@ private slots:
     void testDefaultHomeUrl();
     void testAddFromOpenSearchXml();
     void testPersistence();
+    void testResolveInputKeyword();
 };
 
 static QTemporaryDir *s_configDir = nullptr;
@@ -114,6 +115,14 @@ void Ut_SearchEngineModel::testPersistence()
         QCOMPARE(model.data(model.index(model.rowCount() - 1), Qt::UserRole).toString(), QStringLiteral("Persisted"));
         QCOMPARE(model.defaultIndex(), model.rowCount() - 1);
     }
+}
+
+void Ut_SearchEngineModel::testResolveInputKeyword()
+{
+    SearchEngineModel model;
+    const QString url = model.resolveInput(QStringLiteral("g hello world"));
+    QVERIFY(url.contains(QStringLiteral("google.com")));
+    QVERIFY(url.contains(QStringLiteral("hello%20world")));
 }
 
 QTEST_MAIN(Ut_SearchEngineModel)

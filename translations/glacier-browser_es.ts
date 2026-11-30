@@ -184,6 +184,12 @@
         <source>Add search engine</source>
         <translation>Añadir motor de búsqueda</translation>
     </message>
+    <message>
+        <location filename="../src/qml/components/WebContentView.qml" line="339"/>
+        <source>Copy page URL</source>
+        <translation>Copiar URL de la página</translation>
+    </message>
+
 </context>
 <context>
     <name>QObject</name>

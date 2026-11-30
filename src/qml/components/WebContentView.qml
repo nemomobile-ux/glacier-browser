@@ -10,6 +10,7 @@ Item {
     property string url
     property int tabIndex: -1
     property string _lastRequestedUrl: ""
+    property bool tabCrashed: false
     property alias title: realWeb.title
     property alias icon: realWeb.icon
     property alias loading: realWeb.loading
@@ -41,6 +42,7 @@ Item {
         }
 
         _lastRequestedUrl = normalized
+        tabCrashed = false
 
         if (tabIndex >= 0) {
             var idx = tabIndex
@@ -89,11 +91,45 @@ Item {
                 historyModel.insertToHistory(realWeb.url.toString(), pageTitle)
             }
         }
+
+        onRenderProcessTerminated: function(terminationStatus, exitCode) {
+            console.warn("Web render process terminated", terminationStatus, exitCode)
+            webWrapper.tabCrashed = true
+        }
     }
 
     Component.onCompleted: {
         if (url.length > 0) {
             loadUrl(url)
+        }
+    }
+
+    Rectangle {
+        anchors.fill: parent
+        visible: webWrapper.tabCrashed
+        color: Theme.backgroundColor
+        z: 3
+
+        Column {
+            anchors.centerIn: parent
+            width: parent.width - Theme.itemSpacingLarge * 4
+            spacing: Theme.itemSpacingLarge
+
+            Label {
+                width: parent.width
+                horizontalAlignment: Text.AlignHCenter
+                wrapMode: Text.WordWrap
+                text: qsTr("Page is not responding")
+            }
+
+            Button {
+                anchors.horizontalCenter: parent.horizontalCenter
+                text: qsTr("Reload")
+                onClicked: {
+                    webWrapper.tabCrashed = false
+                    realWeb.reload()
+                }
+            }
         }
     }
 }

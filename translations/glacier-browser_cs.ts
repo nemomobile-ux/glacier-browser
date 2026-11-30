@@ -26,6 +26,20 @@
     </message>
 </context>
 <context>
+    <name>WebContentView</name>
+    <message>
+        <location filename="../src/qml/components/WebContentView.qml" line="122"/>
+        <source>Page is not responding</source>
+        <translation>Stránka neodpovídá</translation>
+    </message>
+    <message>
+        <location filename="../src/qml/components/WebContentView.qml" line="127"/>
+        <source>Reload</source>
+        <translation>Znovu načíst</translation>
+    </message>
+
+</context>
+<context>
     <name>QObject</name>
     <message>
         <location filename="../src/main.cpp" line="30"/>

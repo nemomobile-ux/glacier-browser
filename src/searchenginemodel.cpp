@@ -226,6 +226,46 @@ void SearchEngineModel::removeEngine(int index)
     save();
 }
 
+void SearchEngineModel::updateEngine(int index, const QString& name, const QString& urlTemplate, const QString& keyword)
+{
+    if (index < 0 || index >= m_engines.count()) {
+        return;
+    }
+    const QString trimmedName = name.trimmed();
+    const QString trimmedUrl = urlTemplate.trimmed();
+    if (trimmedName.isEmpty() || trimmedUrl.isEmpty() || !trimmedUrl.contains(QStringLiteral("%s"))) {
+        return;
+    }
+    SearchEngine& engine = m_engines[index];
+    engine.name = trimmedName;
+    engine.urlTemplate = trimmedUrl;
+    engine.keyword = keyword.trimmed();
+    const QModelIndex idx = createIndex(index, 0);
+    emit dataChanged(idx, idx);
+    save();
+}
+
+void SearchEngineModel::moveEngine(int from, int to)
+{
+    if (from < 0 || from >= m_engines.count() || to < 0 || to >= m_engines.count() || from == to) {
+        return;
+    }
+    const int dest = to > from ? to + 1 : to;
+    beginMoveRows(QModelIndex(), from, from, QModelIndex(), dest);
+    m_engines.move(from, to);
+    endMoveRows();
+
+    if (m_defaultIndex == from) {
+        m_defaultIndex = to;
+    } else if (from < m_defaultIndex && to >= m_defaultIndex) {
+        m_defaultIndex -= 1;
+    } else if (from > m_defaultIndex && to <= m_defaultIndex) {
+        m_defaultIndex += 1;
+    }
+    emit defaultIndexChanged(m_defaultIndex);
+    save();
+}
+
 void SearchEngineModel::setDefaultIndex(int index)
 {
     if (index < 0 || index >= m_engines.count() || index == m_defaultIndex) {

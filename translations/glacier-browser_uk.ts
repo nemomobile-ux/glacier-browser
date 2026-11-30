@@ -84,6 +84,36 @@
         <source>Close</source>
         <translation>Закрити</translation>
     </message>
+    <message>
+        <location filename="../src/qml/pages/MainPage.qml" line="139"/>
+        <source>Search for "%1"</source>
+        <translation>Шукати «%1»</translation>
+    </message>
+    <message>
+        <location filename="../src/qml/pages/MainPage.qml" line="165"/>
+        <source>Switch to tab</source>
+        <translation>Перемкнутися на вкладку</translation>
+    </message>
+    <message>
+        <location filename="../src/qml/pages/MainPage.qml" line="310"/>
+        <source>Connection is secure</source>
+        <translation>З’єднання захищене</translation>
+    </message>
+    <message>
+        <location filename="../src/qml/pages/MainPage.qml" line="310"/>
+        <source>Connection is not secure</source>
+        <translation>З’єднання не захищене</translation>
+    </message>
+    <message>
+        <location filename="../src/qml/pages/MainPage.qml" line="325"/>
+        <source>Information you enter on this site may not be private.</source>
+        <translation>Інформація, яку ви вводите на цьому сайті, може бути не приватною.</translation>
+    </message>
+
+
+
+
+
 
 
 </context>
@@ -269,6 +299,18 @@
         <source>Cancel</source>
         <translation>Скасувати</translation>
     </message>
+    <message>
+        <location filename="../src/qml/pages/SearchEngines.qml" line="42"/>
+        <source>Keyword: %1</source>
+        <translation>Ключове слово: %1</translation>
+    </message>
+    <message>
+        <location filename="../src/qml/pages/SearchEngines.qml" line="105"/>
+        <source>Edit search engine</source>
+        <translation>Редагувати пошукову систему</translation>
+    </message>
+
+
 
 
 

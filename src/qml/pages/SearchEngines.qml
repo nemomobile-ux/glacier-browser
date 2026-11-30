@@ -5,6 +5,8 @@ import Nemo.Controls
 Page {
     id: searchEnginesPage
 
+    property int editIndex: -1
+
     headerTools: HeaderToolsLayout {
         id: tools
         title: qsTr("Search engines")
@@ -12,7 +14,13 @@ Page {
         tools: [
             ToolButton {
                 iconSource: "image://theme/plus"
-                onClicked: addDialog.visible = true
+                onClicked: {
+                    searchEnginesPage.editIndex = -1
+                    nameField.text = ""
+                    urlField.text = ""
+                    keywordField.text = ""
+                    addDialog.visible = true
+                }
             }
         ]
     }
@@ -21,8 +29,6 @@ Page {
         id: enginesView
         model: searchEngineModel
         clip: true
-        section.property: ""
-        section.delegate: Item { width: 0; height: 0 }
 
         anchors {
             top: parent.top
@@ -33,18 +39,38 @@ Page {
 
         delegate: ListViewItemWithActions {
             label: name
-            description: urlTemplate
+            description: urlTemplate + (keyword && keyword.length > 0 ? "\n" + qsTr("Keyword: %1").arg(keyword) : "")
             showNext: false
             iconVisible: false
             selected: index === searchEngineModel.defaultIndex
             width: (parent != null) ? parent.width : 0
-            height: Theme.itemHeightLarge
+            height: Theme.itemHeightExtraLarge
 
             onClicked: {
                 searchEngineModel.setDefaultIndex(index)
             }
 
             actions: [
+                ActionButton {
+                    iconSource: "image://theme/angle-up"
+                    visible: index > 0
+                    onClicked: searchEngineModel.moveEngine(index, index - 1)
+                },
+                ActionButton {
+                    iconSource: "image://theme/angle-down"
+                    visible: index < enginesView.count - 1
+                    onClicked: searchEngineModel.moveEngine(index, index + 1)
+                },
+                ActionButton {
+                    iconSource: "image://theme/edit"
+                    onClicked: {
+                        searchEnginesPage.editIndex = index
+                        nameField.text = name
+                        urlField.text = urlTemplate
+                        keywordField.text = keyword
+                        addDialog.visible = true
+                    }
+                },
                 ActionButton {
                     iconSource: "image://theme/times"
                     visible: enginesView.count > 1
@@ -76,7 +102,7 @@ Page {
 
                 Label {
                     width: parent.width
-                    text: qsTr("Add search engine")
+                    text: searchEnginesPage.editIndex >= 0 ? qsTr("Edit search engine") : qsTr("Add search engine")
                     font.pixelSize: Theme.fontSizeLarge
                 }
 
@@ -104,18 +130,21 @@ Page {
                     width: parent.width
                     wrapMode: Text.WordWrap
                     font.pixelSize: Theme.fontSizeTiny
+                    visible: searchEnginesPage.editIndex < 0
                     text: qsTr("For OpenSearch plugin XML, paste URL below and press Import.")
                 }
 
                 TextField {
                     id: openSearchUrlField
                     width: parent.width
+                    visible: searchEnginesPage.editIndex < 0
                     placeholderText: qsTr("OpenSearch XML URL")
                     inputMethodHints: Qt.ImhNoAutoUppercase
                 }
 
                 Button {
                     text: qsTr("Import OpenSearch")
+                    visible: searchEnginesPage.editIndex < 0
                     anchors.horizontalCenter: parent.horizontalCenter
                     onClicked: {
                         if (openSearchUrlField.text.length > 0) {
@@ -129,13 +158,18 @@ Page {
                     anchors.horizontalCenter: parent.horizontalCenter
 
                     Button {
-                        text: qsTr("Add")
+                        text: searchEnginesPage.editIndex >= 0 ? qsTr("Save") : qsTr("Add")
                         onClicked: {
-                            searchEngineModel.addEngine(nameField.text, urlField.text, keywordField.text)
+                            if (searchEnginesPage.editIndex >= 0) {
+                                searchEngineModel.updateEngine(searchEnginesPage.editIndex, nameField.text, urlField.text, keywordField.text)
+                            } else {
+                                searchEngineModel.addEngine(nameField.text, urlField.text, keywordField.text)
+                            }
                             nameField.text = ""
                             urlField.text = ""
                             keywordField.text = ""
                             addDialog.visible = false
+                            searchEnginesPage.editIndex = -1
                         }
                     }
 
@@ -143,6 +177,7 @@ Page {
                         text: qsTr("Cancel")
                         onClicked: {
                             addDialog.visible = false
+                            searchEnginesPage.editIndex = -1
                         }
                     }
                 }
@@ -156,6 +191,7 @@ Page {
             if (success) {
                 openSearchUrlField.text = ""
                 addDialog.visible = false
+                searchEnginesPage.editIndex = -1
             }
         }
     }

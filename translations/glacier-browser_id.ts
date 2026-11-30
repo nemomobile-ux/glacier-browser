@@ -84,6 +84,36 @@
         <source>Close</source>
         <translation>Tutup</translation>
     </message>
+    <message>
+        <location filename="../src/qml/pages/MainPage.qml" line="139"/>
+        <source>Search for "%1"</source>
+        <translation>Cari "%1"</translation>
+    </message>
+    <message>
+        <location filename="../src/qml/pages/MainPage.qml" line="165"/>
+        <source>Switch to tab</source>
+        <translation>Beralih ke tab</translation>
+    </message>
+    <message>
+        <location filename="../src/qml/pages/MainPage.qml" line="310"/>
+        <source>Connection is secure</source>
+        <translation>Koneksi aman</translation>
+    </message>
+    <message>
+        <location filename="../src/qml/pages/MainPage.qml" line="310"/>
+        <source>Connection is not secure</source>
+        <translation>Koneksi tidak aman</translation>
+    </message>
+    <message>
+        <location filename="../src/qml/pages/MainPage.qml" line="325"/>
+        <source>Information you enter on this site may not be private.</source>
+        <translation>Informasi yang Anda masukkan di situs ini mungkin tidak pribadi.</translation>
+    </message>
+
+
+
+
+
 
 
 </context>
@@ -269,6 +299,18 @@
         <source>Cancel</source>
         <translation>Batal</translation>
     </message>
+    <message>
+        <location filename="../src/qml/pages/SearchEngines.qml" line="42"/>
+        <source>Keyword: %1</source>
+        <translation>Kata kunci: %1</translation>
+    </message>
+    <message>
+        <location filename="../src/qml/pages/SearchEngines.qml" line="105"/>
+        <source>Edit search engine</source>
+        <translation>Edit mesin pencari</translation>
+    </message>
+
+
 
 
 

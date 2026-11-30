@@ -84,6 +84,36 @@
         <source>Close</source>
         <translation>閉じる</translation>
     </message>
+    <message>
+        <location filename="../src/qml/pages/MainPage.qml" line="139"/>
+        <source>Search for "%1"</source>
+        <translation>「%1」を検索</translation>
+    </message>
+    <message>
+        <location filename="../src/qml/pages/MainPage.qml" line="165"/>
+        <source>Switch to tab</source>
+        <translation>タブに切り替え</translation>
+    </message>
+    <message>
+        <location filename="../src/qml/pages/MainPage.qml" line="310"/>
+        <source>Connection is secure</source>
+        <translation>接続は安全です</translation>
+    </message>
+    <message>
+        <location filename="../src/qml/pages/MainPage.qml" line="310"/>
+        <source>Connection is not secure</source>
+        <translation>接続は安全ではありません</translation>
+    </message>
+    <message>
+        <location filename="../src/qml/pages/MainPage.qml" line="325"/>
+        <source>Information you enter on this site may not be private.</source>
+        <translation>このサイトに入力する情報は非公開ではない可能性があります。</translation>
+    </message>
+
+
+
+
+
 
 
 </context>
@@ -269,6 +299,18 @@
         <source>Cancel</source>
         <translation>キャンセル</translation>
     </message>
+    <message>
+        <location filename="../src/qml/pages/SearchEngines.qml" line="42"/>
+        <source>Keyword: %1</source>
+        <translation>キーワード: %1</translation>
+    </message>
+    <message>
+        <location filename="../src/qml/pages/SearchEngines.qml" line="105"/>
+        <source>Edit search engine</source>
+        <translation>検索エンジンを編集</translation>
+    </message>
+
+
 
 
 

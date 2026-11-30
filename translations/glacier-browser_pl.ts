@@ -84,6 +84,36 @@
         <source>Close</source>
         <translation>Zamknij</translation>
     </message>
+    <message>
+        <location filename="../src/qml/pages/MainPage.qml" line="139"/>
+        <source>Search for "%1"</source>
+        <translation>Szukaj „%1”</translation>
+    </message>
+    <message>
+        <location filename="../src/qml/pages/MainPage.qml" line="165"/>
+        <source>Switch to tab</source>
+        <translation>Przełącz na kartę</translation>
+    </message>
+    <message>
+        <location filename="../src/qml/pages/MainPage.qml" line="310"/>
+        <source>Connection is secure</source>
+        <translation>Połączenie jest bezpieczne</translation>
+    </message>
+    <message>
+        <location filename="../src/qml/pages/MainPage.qml" line="310"/>
+        <source>Connection is not secure</source>
+        <translation>Połączenie nie jest bezpieczne</translation>
+    </message>
+    <message>
+        <location filename="../src/qml/pages/MainPage.qml" line="325"/>
+        <source>Information you enter on this site may not be private.</source>
+        <translation>Informacje wpisywane na tej stronie mogą nie być prywatne.</translation>
+    </message>
+
+
+
+
+
 
 
 </context>
@@ -269,6 +299,18 @@
         <source>Cancel</source>
         <translation>Anuluj</translation>
     </message>
+    <message>
+        <location filename="../src/qml/pages/SearchEngines.qml" line="42"/>
+        <source>Keyword: %1</source>
+        <translation>Słowo kluczowe: %1</translation>
+    </message>
+    <message>
+        <location filename="../src/qml/pages/SearchEngines.qml" line="105"/>
+        <source>Edit search engine</source>
+        <translation>Edytuj wyszukiwarkę</translation>
+    </message>
+
+
 
 
 

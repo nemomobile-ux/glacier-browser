@@ -84,6 +84,36 @@
         <source>Close</source>
         <translation>关闭</translation>
     </message>
+    <message>
+        <location filename="../src/qml/pages/MainPage.qml" line="139"/>
+        <source>Search for "%1"</source>
+        <translation>搜索“%1”</translation>
+    </message>
+    <message>
+        <location filename="../src/qml/pages/MainPage.qml" line="165"/>
+        <source>Switch to tab</source>
+        <translation>切换到标签页</translation>
+    </message>
+    <message>
+        <location filename="../src/qml/pages/MainPage.qml" line="310"/>
+        <source>Connection is secure</source>
+        <translation>连接安全</translation>
+    </message>
+    <message>
+        <location filename="../src/qml/pages/MainPage.qml" line="310"/>
+        <source>Connection is not secure</source>
+        <translation>连接不安全</translation>
+    </message>
+    <message>
+        <location filename="../src/qml/pages/MainPage.qml" line="325"/>
+        <source>Information you enter on this site may not be private.</source>
+        <translation>您在此网站上输入的信息可能不是私密的。</translation>
+    </message>
+
+
+
+
+
 
 
 </context>
@@ -269,6 +299,18 @@
         <source>Cancel</source>
         <translation>取消</translation>
     </message>
+    <message>
+        <location filename="../src/qml/pages/SearchEngines.qml" line="42"/>
+        <source>Keyword: %1</source>
+        <translation>关键字：%1</translation>
+    </message>
+    <message>
+        <location filename="../src/qml/pages/SearchEngines.qml" line="105"/>
+        <source>Edit search engine</source>
+        <translation>编辑搜索引擎</translation>
+    </message>
+
+
 
 
 

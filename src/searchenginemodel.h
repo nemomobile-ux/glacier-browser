@@ -26,6 +26,8 @@ public:
     Q_INVOKABLE bool addEngineFromOpenSearch(const QString& xml);
     Q_INVOKABLE void addEngineFromOpenSearchUrl(const QString& url);
     Q_INVOKABLE void removeEngine(int index);
+    Q_INVOKABLE void updateEngine(int index, const QString& name, const QString& urlTemplate, const QString& keyword = QString());
+    Q_INVOKABLE void moveEngine(int from, int to);
     Q_INVOKABLE void setDefaultIndex(int index);
     Q_INVOKABLE QString searchUrl(const QString& query) const;
     Q_INVOKABLE QString resolveInput(const QString& input) const;

@@ -7,7 +7,10 @@ Item {
     width: parent.width
 
     property alias addressLineText: urlLine.text
+    property alias inputActive: urlLine.activeFocus
     property bool secure: false
+
+    signal securityInfoRequested()
 
     height: urlLine.height + Theme.itemSpacingLarge * 2
 
@@ -21,6 +24,12 @@ Item {
             left: parent.left
             leftMargin: Theme.itemSpacingLarge
             verticalCenter: parent.verticalCenter
+        }
+
+        MouseArea {
+            anchors.fill: parent
+            anchors.margins: -Theme.itemSpacingSmall
+            onClicked: addressLine.securityInfoRequested()
         }
     }
 

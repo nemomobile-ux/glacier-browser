@@ -9,6 +9,27 @@ Page {
     id: mainPage
 
     property bool findVisible: false
+    property string suggestionQuery: ""
+    property var tabSuggestions: []
+
+    function updateTabSuggestions(query) {
+        var q = (query || "").toLowerCase().trim()
+        if (q.length < 2) {
+            tabSuggestions = []
+            return
+        }
+        var results = []
+        for (var i = 0; i < tabModel.rowCount; i++) {
+            var idx = tabModel.index(i, 0)
+            var url = tabModel.data(idx, 256) || ""
+            var title = tabModel.data(idx, 258) || ""
+            if (url.toLower().indexOf(q) !== -1 || title.toLower().indexOf(q) !== -1) {
+                results.push({ tabIndex: i, title: title.length > 0 ? title : url, url: url })
+            }
+            if (results.length >= 5) break
+        }
+        tabSuggestions = results
+    }
 
     headerTools: HeaderToolsLayout {
         id: tools
@@ -49,6 +70,11 @@ Page {
         anchors{
             top: parent.top
             left: parent.left
+        }
+
+        onAddressLineTextChanged: {
+            mainPage.suggestionQuery = addressLine.addressLineText
+            mainPage.updateTabSuggestions(addressLine.addressLineText)
         }
     }
 
@@ -95,7 +121,7 @@ Page {
         anchors.top: findBar.bottom
         z: 1000
         width: parent.width
-        visible: historySearch.count > 0 || bookmarksSearch.count > 0
+        visible: searchSuggestion.visible || tabSuggestionsList.visible || historySearch.count > 0 || (bookmarksSearch.count > 0 && bookmarksModel.filter.length > 0)
 
         Rectangle {
             anchors.fill: parent
@@ -103,11 +129,56 @@ Page {
             z: -1
         }
 
+        ListViewItemWithActions {
+            id: searchSuggestion
+            width: parent.width
+            height: visible ? Theme.itemHeightLarge : 0
+            visible: mainPage.suggestionQuery.trim().length > 0
+                     && !mainPage.suggestionQuery.trim().startsWith("http")
+                     && addressLine.inputActive
+            label: qsTr("Search for \"%1\"").arg(mainPage.suggestionQuery.trim())
+            description: (typeof searchEngineModel !== "undefined" && searchEngineModel.defaultSearchUrl) ? searchEngineModel.defaultSearchUrl : ""
+            showNext: true
+            iconVisible: false
+            onClicked: {
+                var q = mainPage.suggestionQuery.trim()
+                if (tabModel.currentIndex >= 0) tabModel.changeTab(tabModel.currentIndex, q)
+                else tabModel.addTab(q)
+                historyModel.searchClear()
+                bookmarksModel.filter = ""
+                addressLine.focus = false
+            }
+        }
+
+        ListView {
+            id: tabSuggestionsList
+            width: parent.width
+            height: Math.min(contentHeight, (parent.parent.height - addressLine.height - findBar.height) * 0.25)
+            interactive: contentHeight > height
+            visible: mainPage.tabSuggestions.length > 0 && addressLine.inputActive
+            model: mainPage.tabSuggestions
+
+            delegate: ListViewItemWithActions {
+                width: (parent != null) ? parent.width : 0
+                height: Theme.itemHeightLarge
+                label: modelData.title
+                description: qsTr("Switch to tab") + " · " + modelData.url
+                showNext: true
+                iconVisible: false
+                onClicked: {
+                    tabModel.currentIndex = modelData.tabIndex
+                    historyModel.searchClear()
+                    bookmarksModel.filter = ""
+                    addressLine.focus = false
+                }
+            }
+        }
+
         ListView {
             id: historySearch
             model: historyModel
             width: parent.width
-            height: Math.min(contentHeight, (parent.parent.height - addressLine.height - findBar.height) * 0.5)
+            height: Math.min(contentHeight, (parent.parent.height - addressLine.height - findBar.height) * 0.35)
             interactive: contentHeight > height
             visible: count > 0
 
@@ -138,7 +209,7 @@ Page {
             id: bookmarksSearch
             model: bookmarksModel
             width: parent.width
-            height: Math.min(contentHeight, (parent.parent.height - addressLine.height - findBar.height) * 0.3)
+            height: Math.min(contentHeight, (parent.parent.height - addressLine.height - findBar.height) * 0.25)
             interactive: contentHeight > height
             visible: count > 0 && bookmarksModel.filter.length > 0
 
@@ -209,6 +280,63 @@ Page {
                 }
             }
         }
+    }
+
+    Rectangle {
+        id: securityOverlay
+        anchors.fill: parent
+        visible: false
+        color: "#80000000"
+        z: 20
+
+        MouseArea { anchors.fill: parent; onClicked: securityOverlay.visible = false }
+
+        Rectangle {
+            width: parent.width - Theme.itemSpacingLarge * 2
+            height: securityCol.height + Theme.itemSpacingLarge * 2
+            anchors.centerIn: parent
+            color: Theme.backgroundColor
+            radius: Theme.dp(4)
+
+            Column {
+                id: securityCol
+                width: parent.width - Theme.itemSpacingLarge * 2
+                anchors.centerIn: parent
+                spacing: Theme.itemSpacingLarge
+
+                Label {
+                    width: parent.width
+                    font.pixelSize: Theme.fontSizeLarge
+                    text: addressLine.secure ? qsTr("Connection is secure") : qsTr("Connection is not secure")
+                }
+
+                Label {
+                    width: parent.width
+                    wrapMode: Text.WordWrap
+                    font.pixelSize: Theme.fontSizeSmall
+                    text: addressLine.addressLineText
+                }
+
+                Label {
+                    width: parent.width
+                    wrapMode: Text.WordWrap
+                    font.pixelSize: Theme.fontSizeSmall
+                    visible: !addressLine.secure
+                    text: qsTr("Information you enter on this site may not be private.")
+                }
+
+                Button {
+                    text: qsTr("Close")
+                    anchors.horizontalCenter: parent.horizontalCenter
+                    onClicked: securityOverlay.visible = false
+                }
+            }
+        }
+    }
+
+    Connections {
+        target: addressLine
+        function onSecurityInfoRequested() { securityOverlay.visible = true }
     }
 
     Binding {

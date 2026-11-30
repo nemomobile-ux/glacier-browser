@@ -22,8 +22,6 @@ Page {
         id: historyView
         anchors.fill: parent
         clip: true
-        section.property: ""
-        section.delegate: Item { width: 0; height: 0 }
         model: historyModel
 
         delegate: ListViewItemWithActions {
@@ -49,9 +47,12 @@ Page {
             ]
         }
 
-        ViewPlaceholder {
-            enabled: historyView.count === 0
+        Label {
+            anchors.centerIn: parent
+            visible: historyView.count === 0
             text: qsTr("No history")
+            font.pixelSize: Theme.fontSizeLarge
+            color: Theme.textColor
         }
     }
 }

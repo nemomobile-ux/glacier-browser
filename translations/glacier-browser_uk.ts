@@ -103,6 +103,18 @@
         <source>Allow</source>
         <translation>Дозволити</translation>
     </message>
+    <message>
+        <location filename="../src/qml/components/WebContentView.qml" line="218"/>
+        <source>Add to bookmarks</source>
+        <translation>Додати до закладок</translation>
+    </message>
+    <message>
+        <location filename="../src/qml/components/WebContentView.qml" line="235"/>
+        <source>Find on page</source>
+        <translation>Знайти на сторінці</translation>
+    </message>
+
+
 
 
 
@@ -220,6 +232,18 @@
         <source>Manage default and custom search plugins</source>
         <translation>Керування стандартними та власними пошуковими плагінами</translation>
     </message>
+    <message>
+        <location filename="../src/qml/pages/Settings.qml" line="76"/>
+        <source>History</source>
+        <translation>Історія</translation>
+    </message>
+    <message>
+        <location filename="../src/qml/pages/Settings.qml" line="77"/>
+        <source>View and clear browsing history</source>
+        <translation>Перегляд і очищення історії перегляду</translation>
+    </message>
+
+
 
 
 

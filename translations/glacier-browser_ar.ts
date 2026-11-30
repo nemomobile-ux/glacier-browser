@@ -103,6 +103,18 @@
         <source>Allow</source>
         <translation>سماح</translation>
     </message>
+    <message>
+        <location filename="../src/qml/components/WebContentView.qml" line="218"/>
+        <source>Add to bookmarks</source>
+        <translation>إضافة إلى العلامات المرجعية</translation>
+    </message>
+    <message>
+        <location filename="../src/qml/components/WebContentView.qml" line="235"/>
+        <source>Find on page</source>
+        <translation>بحث في الصفحة</translation>
+    </message>
+
+
 
 
 
@@ -220,6 +232,18 @@
         <source>Manage default and custom search plugins</source>
         <translation>إدارة إضافات البحث الافتراضية والمخصصة</translation>
     </message>
+    <message>
+        <location filename="../src/qml/pages/Settings.qml" line="76"/>
+        <source>History</source>
+        <translation>السجل</translation>
+    </message>
+    <message>
+        <location filename="../src/qml/pages/Settings.qml" line="77"/>
+        <source>View and clear browsing history</source>
+        <translation>عرض ومسح سجل التصفح</translation>
+    </message>
+
+
 
 
 

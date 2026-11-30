@@ -103,6 +103,18 @@
         <source>Allow</source>
         <translation>Izinkan</translation>
     </message>
+    <message>
+        <location filename="../src/qml/components/WebContentView.qml" line="218"/>
+        <source>Add to bookmarks</source>
+        <translation>Tambahkan ke bookmark</translation>
+    </message>
+    <message>
+        <location filename="../src/qml/components/WebContentView.qml" line="235"/>
+        <source>Find on page</source>
+        <translation>Cari di halaman</translation>
+    </message>
+
+
 
 
 
@@ -220,6 +232,18 @@
         <source>Manage default and custom search plugins</source>
         <translation>Kelola plugin pencarian bawaan dan kustom</translation>
     </message>
+    <message>
+        <location filename="../src/qml/pages/Settings.qml" line="76"/>
+        <source>History</source>
+        <translation>Riwayat</translation>
+    </message>
+    <message>
+        <location filename="../src/qml/pages/Settings.qml" line="77"/>
+        <source>View and clear browsing history</source>
+        <translation>Lihat dan hapus riwayat penjelajahan</translation>
+    </message>
+
+
 
 
 

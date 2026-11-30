@@ -103,6 +103,18 @@
         <source>Allow</source>
         <translation>許可</translation>
     </message>
+    <message>
+        <location filename="../src/qml/components/WebContentView.qml" line="218"/>
+        <source>Add to bookmarks</source>
+        <translation>ブックマークに追加</translation>
+    </message>
+    <message>
+        <location filename="../src/qml/components/WebContentView.qml" line="235"/>
+        <source>Find on page</source>
+        <translation>ページ内検索</translation>
+    </message>
+
+
 
 
 
@@ -220,6 +232,18 @@
         <source>Manage default and custom search plugins</source>
         <translation>既定およびカスタム検索プラグインを管理</translation>
     </message>
+    <message>
+        <location filename="../src/qml/pages/Settings.qml" line="76"/>
+        <source>History</source>
+        <translation>履歴</translation>
+    </message>
+    <message>
+        <location filename="../src/qml/pages/Settings.qml" line="77"/>
+        <source>View and clear browsing history</source>
+        <translation>閲覧履歴の表示と消去</translation>
+    </message>
+
+
 
 
 

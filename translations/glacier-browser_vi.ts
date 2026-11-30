@@ -103,6 +103,18 @@
         <source>Allow</source>
         <translation>Cho phép</translation>
     </message>
+    <message>
+        <location filename="../src/qml/components/WebContentView.qml" line="218"/>
+        <source>Add to bookmarks</source>
+        <translation>Thêm vào dấu trang</translation>
+    </message>
+    <message>
+        <location filename="../src/qml/components/WebContentView.qml" line="235"/>
+        <source>Find on page</source>
+        <translation>Tìm trong trang</translation>
+    </message>
+
+
 
 
 
@@ -220,6 +232,18 @@
         <source>Manage default and custom search plugins</source>
         <translation>Quản lý plugin tìm kiếm mặc định và tùy chỉnh</translation>
     </message>
+    <message>
+        <location filename="../src/qml/pages/Settings.qml" line="76"/>
+        <source>History</source>
+        <translation>Lịch sử</translation>
+    </message>
+    <message>
+        <location filename="../src/qml/pages/Settings.qml" line="77"/>
+        <source>View and clear browsing history</source>
+        <translation>Xem và xóa lịch sử duyệt web</translation>
+    </message>
+
+
 
 
 

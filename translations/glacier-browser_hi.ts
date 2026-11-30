@@ -103,6 +103,18 @@
         <source>Allow</source>
         <translation>अनुमति दें</translation>
     </message>
+    <message>
+        <location filename="../src/qml/components/WebContentView.qml" line="218"/>
+        <source>Add to bookmarks</source>
+        <translation>बुकमार्क में जोड़ें</translation>
+    </message>
+    <message>
+        <location filename="../src/qml/components/WebContentView.qml" line="235"/>
+        <source>Find on page</source>
+        <translation>पृष्ठ में खोजें</translation>
+    </message>
+
+
 
 
 
@@ -220,6 +232,18 @@
         <source>Manage default and custom search plugins</source>
         <translation>डिफ़ॉल्ट और कस्टम खोज प्लगइन्स प्रबंधित करें</translation>
     </message>
+    <message>
+        <location filename="../src/qml/pages/Settings.qml" line="76"/>
+        <source>History</source>
+        <translation>इतिहास</translation>
+    </message>
+    <message>
+        <location filename="../src/qml/pages/Settings.qml" line="77"/>
+        <source>View and clear browsing history</source>
+        <translation>ब्राउज़िंग इतिहास देखें और साफ़ करें</translation>
+    </message>
+
+
 
 
 

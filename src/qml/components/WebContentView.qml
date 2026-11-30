@@ -12,6 +12,7 @@ Item {
     property string _lastRequestedUrl: ""
     property bool tabCrashed: false
     property bool isPrivate: false
+    property var webProfile: typeof WebEngineProfile !== "undefined" ? WebEngineProfile.defaultProfile : null
     property bool contextMenuVisible: false
     property string contextLinkUrl: ""
     property string contextSelectedText: ""
@@ -19,6 +20,9 @@ Item {
     property var pendingPermissionOrigin
     property int pendingPermissionFeature: -1
     property alias title: realWeb.title
+
+    signal findRequested()
+    signal bookmarkRequested(string url, string title, var icon)
     property alias icon: realWeb.icon
     property alias loading: realWeb.loading
     property alias loadProgress: realWeb.loadProgress
@@ -90,7 +94,7 @@ Item {
     WebEngineView {
         id: realWeb
         anchors.fill: parent
-        profile: webWrapper.isPrivate && typeof privateProfile !== "undefined" ? privateProfile : WebEngineProfile.defaultProfile
+        profile: webWrapper.webProfile ? webWrapper.webProfile : WebEngineProfile.defaultProfile
 
         onUrlChanged: {
             var currentUrl = realWeb.url.toString()
@@ -211,6 +215,28 @@ Item {
                     visible: webWrapper.contextSelectedText.length > 0
                     text: qsTr("Copy text")
                     MouseArea { anchors.fill: parent; onClicked: { realWeb.triggerWebAction(WebEngineView.Copy); webWrapper.contextMenuVisible = false } }
+                }
+                Label {
+                    width: parent.width
+                    text: qsTr("Add to bookmarks")
+                    MouseArea {
+                        anchors.fill: parent
+                        onClicked: {
+                            webWrapper.contextMenuVisible = false
+                            webWrapper.bookmarkRequested(realWeb.url.toString(), realWeb.title, realWeb.icon)
+                        }
+                    }
+                }
+                Label {
+                    width: parent.width
+                    text: qsTr("Find on page")
+                    MouseArea {
+                        anchors.fill: parent
+                        onClicked: {
+                            webWrapper.contextMenuVisible = false
+                            webWrapper.findRequested()
+                        }
+                    }
                 }
                 Label {
                     width: parent.width

@@ -71,6 +71,16 @@ Page {
                 height: Theme.itemHeightLarge
                 onClicked: pageStack.push(Qt.resolvedUrl("SearchEngines.qml"))
             }
+
+            ListViewItemWithActions {
+                label: qsTr("History")
+                description: qsTr("View and clear browsing history")
+                showNext: true
+                iconVisible: false
+                width: parent.width
+                height: Theme.itemHeightLarge
+                onClicked: pageStack.push(Qt.resolvedUrl("HistoryPage.qml"))
+            }
         }
     }
 }

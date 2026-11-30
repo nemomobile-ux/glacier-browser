@@ -1,4 +1,5 @@
 import QtQuick
+import QtWebEngine
 import Nemo
 import Nemo.Controls
 
@@ -31,19 +32,6 @@ Page {
                         addTitle: tools.title,
                         addIcon: (tabRepeater.itemAt(tabModel.currentIndex) !== null) ? tabRepeater.itemAt(tabModel.currentIndex).icon : ""
                     })
-                }
-            },
-            ToolButton {
-                iconSource: "image://theme/history"
-                onClicked: {
-                    pageStack.push(Qt.resolvedUrl("HistoryPage.qml"))
-                }
-            },
-            ToolButton {
-                iconSource: "image://theme/search"
-                onClicked: {
-                    mainPage.findVisible = !mainPage.findVisible
-                    if (mainPage.findVisible) findField.forceActiveFocus()
                 }
             },
             ToolButton {
@@ -159,7 +147,20 @@ Page {
             url: model.url
             tabIndex: index
             isPrivate: model.isPrivate
+            webProfile: model.isPrivate && typeof privateProfile !== "undefined" ? privateProfile : WebEngineProfile.defaultProfile
             visible: index === tabModel.currentIndex
+            onFindRequested: {
+                mainPage.findVisible = true
+                findField.forceActiveFocus()
+            }
+            onBookmarkRequested: function(url, title, icon) {
+                pageStack.push(Qt.resolvedUrl("Bookmarks.qml"), {
+                    bookmarksModel: bookmarksModel,
+                    addUrl: url,
+                    addTitle: title,
+                    addIcon: icon
+                })
+            }
         }
     }
 

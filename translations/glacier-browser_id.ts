@@ -109,6 +109,18 @@
         <source>Information you enter on this site may not be private.</source>
         <translation>Informasi yang Anda masukkan di situs ini mungkin tidak pribadi.</translation>
     </message>
+    <message>
+        <location filename="../src/qml/pages/MainPage.qml" line="66"/>
+        <source>Page link copied</source>
+        <translation>Tautan halaman disalin</translation>
+    </message>
+    <message>
+        <location filename="../src/qml/pages/MainPage.qml" line="89"/>
+        <source>Browser</source>
+        <translation>Peramban</translation>
+    </message>
+
+
 
 
 
@@ -234,6 +246,36 @@
         <source>Open link in background tab</source>
         <translation>Buka tautan di tab latar belakang</translation>
     </message>
+    <message>
+        <location filename="../src/qml/components/WebContentView.qml" line="134"/>
+        <source>Browser</source>
+        <translation>Peramban</translation>
+    </message>
+    <message>
+        <location filename="../src/qml/components/WebContentView.qml" line="347"/>
+        <source>Share link</source>
+        <translation>Bagikan tautan</translation>
+    </message>
+    <message>
+        <location filename="../src/qml/components/WebContentView.qml" line="354"/>
+        <source>Link copied</source>
+        <translation>Tautan disalin</translation>
+    </message>
+    <message>
+        <location filename="../src/qml/components/WebContentView.qml" line="434"/>
+        <source>Share page</source>
+        <translation>Bagikan halaman</translation>
+    </message>
+    <message>
+        <location filename="../src/qml/components/WebContentView.qml" line="442"/>
+        <source>Page link copied</source>
+        <translation>Tautan halaman disalin</translation>
+    </message>
+
+
+
+
+
 
 
 

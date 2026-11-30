@@ -109,6 +109,18 @@
         <source>Information you enter on this site may not be private.</source>
         <translation>Informațiile pe care le introduceți pe acest site pot să nu fie private.</translation>
     </message>
+    <message>
+        <location filename="../src/qml/pages/MainPage.qml" line="66"/>
+        <source>Page link copied</source>
+        <translation>Linkul paginii a fost copiat</translation>
+    </message>
+    <message>
+        <location filename="../src/qml/pages/MainPage.qml" line="89"/>
+        <source>Browser</source>
+        <translation>Browser</translation>
+    </message>
+
+
 
 
 
@@ -234,6 +246,36 @@
         <source>Open link in background tab</source>
         <translation>Deschide linkul într-o filă în fundal</translation>
     </message>
+    <message>
+        <location filename="../src/qml/components/WebContentView.qml" line="134"/>
+        <source>Browser</source>
+        <translation>Browser</translation>
+    </message>
+    <message>
+        <location filename="../src/qml/components/WebContentView.qml" line="347"/>
+        <source>Share link</source>
+        <translation>Partajează linkul</translation>
+    </message>
+    <message>
+        <location filename="../src/qml/components/WebContentView.qml" line="354"/>
+        <source>Link copied</source>
+        <translation>Link copiat</translation>
+    </message>
+    <message>
+        <location filename="../src/qml/components/WebContentView.qml" line="434"/>
+        <source>Share page</source>
+        <translation>Partajează pagina</translation>
+    </message>
+    <message>
+        <location filename="../src/qml/components/WebContentView.qml" line="442"/>
+        <source>Page link copied</source>
+        <translation>Linkul paginii a fost copiat</translation>
+    </message>
+
+
+
+
+
 
 
 

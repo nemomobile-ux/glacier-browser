@@ -3,6 +3,7 @@ import QtWebEngine
 
 import Nemo
 import Nemo.Controls
+import Nemo.Notifications
 
 Item {
     id: webWrapper
@@ -126,6 +127,11 @@ Item {
         visible: false
         width: 0
         height: 0
+    }
+
+    Notification {
+        id: shareNotification
+        appName: qsTr("Browser")
     }
 
     WebEngineView {
@@ -337,6 +343,23 @@ Item {
                 }
                 Label {
                     width: parent.width
+                    visible: webWrapper.contextLinkUrl.length > 0
+                    text: qsTr("Share link")
+                    MouseArea {
+                        anchors.fill: parent
+                        onClicked: {
+                            clipboardHelper.text = webWrapper.contextLinkUrl
+                            clipboardHelper.selectAll()
+                            clipboardHelper.copy()
+                            shareNotification.summary = qsTr("Link copied")
+                            shareNotification.body = webWrapper.contextLinkUrl
+                            shareNotification.publish()
+                            webWrapper.contextMenuVisible = false
+                        }
+                    }
+                }
+                Label {
+                    width: parent.width
                     visible: webWrapper.contextIsImage && webWrapper.contextMediaUrl.length > 0
                     text: qsTr("Open image in new tab")
                     MouseArea { anchors.fill: parent; onClicked: { tabModel.addTab(webWrapper.contextMediaUrl, false); webWrapper.contextMenuVisible = false } }
@@ -402,6 +425,23 @@ Item {
                             clipboardHelper.text = realWeb.url.toString()
                             clipboardHelper.selectAll()
                             clipboardHelper.copy()
+                            webWrapper.contextMenuVisible = false
+                        }
+                    }
+                }
+                Label {
+                    width: parent.width
+                    text: qsTr("Share page")
+                    MouseArea {
+                        anchors.fill: parent
+                        onClicked: {
+                            var pageUrl = realWeb.url.toString()
+                            clipboardHelper.text = pageUrl
+                            clipboardHelper.selectAll()
+                            clipboardHelper.copy()
+                            shareNotification.summary = qsTr("Page link copied")
+                            shareNotification.body = realWeb.title.length > 0 ? realWeb.title : pageUrl
+                            shareNotification.publish()
                             webWrapper.contextMenuVisible = false
                         }
                     }

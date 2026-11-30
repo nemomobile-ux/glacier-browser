@@ -109,6 +109,18 @@
         <source>Information you enter on this site may not be private.</source>
         <translation>您在此网站上输入的信息可能不是私密的。</translation>
     </message>
+    <message>
+        <location filename="../src/qml/pages/MainPage.qml" line="66"/>
+        <source>Page link copied</source>
+        <translation>页面链接已复制</translation>
+    </message>
+    <message>
+        <location filename="../src/qml/pages/MainPage.qml" line="89"/>
+        <source>Browser</source>
+        <translation>浏览器</translation>
+    </message>
+
+
 
 
 
@@ -234,6 +246,36 @@
         <source>Open link in background tab</source>
         <translation>在后台标签页中打开链接</translation>
     </message>
+    <message>
+        <location filename="../src/qml/components/WebContentView.qml" line="134"/>
+        <source>Browser</source>
+        <translation>浏览器</translation>
+    </message>
+    <message>
+        <location filename="../src/qml/components/WebContentView.qml" line="347"/>
+        <source>Share link</source>
+        <translation>分享链接</translation>
+    </message>
+    <message>
+        <location filename="../src/qml/components/WebContentView.qml" line="354"/>
+        <source>Link copied</source>
+        <translation>链接已复制</translation>
+    </message>
+    <message>
+        <location filename="../src/qml/components/WebContentView.qml" line="434"/>
+        <source>Share page</source>
+        <translation>分享页面</translation>
+    </message>
+    <message>
+        <location filename="../src/qml/components/WebContentView.qml" line="442"/>
+        <source>Page link copied</source>
+        <translation>页面链接已复制</translation>
+    </message>
+
+
+
+
+
 
 
 

@@ -109,6 +109,18 @@
         <source>Information you enter on this site may not be private.</source>
         <translation>Le informazioni inserite su questo sito potrebbero non essere private.</translation>
     </message>
+    <message>
+        <location filename="../src/qml/pages/MainPage.qml" line="66"/>
+        <source>Page link copied</source>
+        <translation>Link pagina copiato</translation>
+    </message>
+    <message>
+        <location filename="../src/qml/pages/MainPage.qml" line="89"/>
+        <source>Browser</source>
+        <translation>Browser</translation>
+    </message>
+
+
 
 
 
@@ -234,6 +246,36 @@
         <source>Open link in background tab</source>
         <translation>Apri link in scheda in background</translation>
     </message>
+    <message>
+        <location filename="../src/qml/components/WebContentView.qml" line="134"/>
+        <source>Browser</source>
+        <translation>Browser</translation>
+    </message>
+    <message>
+        <location filename="../src/qml/components/WebContentView.qml" line="347"/>
+        <source>Share link</source>
+        <translation>Condividi link</translation>
+    </message>
+    <message>
+        <location filename="../src/qml/components/WebContentView.qml" line="354"/>
+        <source>Link copied</source>
+        <translation>Link copiato</translation>
+    </message>
+    <message>
+        <location filename="../src/qml/components/WebContentView.qml" line="434"/>
+        <source>Share page</source>
+        <translation>Condividi pagina</translation>
+    </message>
+    <message>
+        <location filename="../src/qml/components/WebContentView.qml" line="442"/>
+        <source>Page link copied</source>
+        <translation>Link pagina copiato</translation>
+    </message>
+
+
+
+
+
 
 
 

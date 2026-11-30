@@ -189,6 +189,18 @@
         <source>Copy page URL</source>
         <translation>ページのURLをコピー</translation>
     </message>
+    <message>
+        <location filename="../src/qml/components/WebContentView.qml" line="466"/>
+        <source>Security certificate error</source>
+        <translation>セキュリティ証明書エラー</translation>
+    </message>
+    <message>
+        <location filename="../src/qml/components/WebContentView.qml" line="493"/>
+        <source>Proceed anyway</source>
+        <translation>それでも続行</translation>
+    </message>
+
+
 
 </context>
 <context>

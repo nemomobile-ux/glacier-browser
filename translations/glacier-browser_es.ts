@@ -189,6 +189,18 @@
         <source>Copy page URL</source>
         <translation>Copiar URL de la página</translation>
     </message>
+    <message>
+        <location filename="../src/qml/components/WebContentView.qml" line="466"/>
+        <source>Security certificate error</source>
+        <translation>Error de certificado de seguridad</translation>
+    </message>
+    <message>
+        <location filename="../src/qml/components/WebContentView.qml" line="493"/>
+        <source>Proceed anyway</source>
+        <translation>Continuar de todos modos</translation>
+    </message>
+
+
 
 </context>
 <context>

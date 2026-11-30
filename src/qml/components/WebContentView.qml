@@ -22,6 +22,9 @@ Item {
     property bool permissionVisible: false
     property var pendingPermissionOrigin
     property int pendingPermissionFeature: -1
+    property bool certErrorVisible: false
+    property var pendingCertError: null
+    property string certErrorText: ""
     property alias title: realWeb.title
 
     signal findRequested()
@@ -170,7 +173,17 @@ Item {
 
         onCertificateError: function(error) {
             console.warn("Certificate error:", error.description)
-            error.rejectCertificate()
+            if (error.overridable) {
+                error.defer()
+                webWrapper.pendingCertError = error
+                webWrapper.certErrorText = error.description || error.url.toString()
+                webWrapper.certErrorVisible = true
+            } else {
+                webWrapper.pendingCertError = null
+                webWrapper.certErrorText = error.description || error.url.toString()
+                webWrapper.certErrorVisible = true
+                error.rejectCertificate()
+            }
         }
 
         onNavigationRequested: function(request) {
@@ -428,6 +441,61 @@ Item {
                             realWeb.grantFeaturePermission(webWrapper.pendingPermissionOrigin, webWrapper.pendingPermissionFeature, true)
                             webWrapper.permissionVisible = false
                         }
+                    }
+                }
+            }
+        }
+    }
+
+    Rectangle {
+        anchors.fill: parent
+        visible: webWrapper.certErrorVisible
+        color: Theme.backgroundColor
+        z: 6
+
+        Column {
+            anchors.centerIn: parent
+            width: parent.width - Theme.itemSpacingLarge * 4
+            spacing: Theme.itemSpacingLarge
+
+            Label {
+                width: parent.width
+                horizontalAlignment: Text.AlignHCenter
+                wrapMode: Text.WordWrap
+                font.pixelSize: Theme.fontSizeLarge
+                text: qsTr("Security certificate error")
+            }
+
+            Label {
+                width: parent.width
+                horizontalAlignment: Text.AlignHCenter
+                wrapMode: Text.WordWrap
+                text: webWrapper.certErrorText
+            }
+
+            Row {
+                spacing: Theme.itemSpacingLarge
+                anchors.horizontalCenter: parent.horizontalCenter
+
+                Button {
+                    text: qsTr("Go back")
+                    onClicked: {
+                        webWrapper.certErrorVisible = false
+                        if (webWrapper.pendingCertError && webWrapper.pendingCertError.rejectCertificate)
+                            webWrapper.pendingCertError.rejectCertificate()
+                        webWrapper.pendingCertError = null
+                        if (realWeb.canGoBack) realWeb.goBack()
+                    }
+                }
+
+                Button {
+                    visible: webWrapper.pendingCertError !== null && webWrapper.pendingCertError.overridable
+                    text: qsTr("Proceed anyway")
+                    onClicked: {
+                        webWrapper.certErrorVisible = false
+                        if (webWrapper.pendingCertError && webWrapper.pendingCertError.acceptCertificate)
+                            webWrapper.pendingCertError.acceptCertificate()
+                        webWrapper.pendingCertError = null
                     }
                 }
             }

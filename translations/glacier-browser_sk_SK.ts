@@ -189,6 +189,18 @@
         <source>Copy page URL</source>
         <translation>Kopírovať URL stránky</translation>
     </message>
+    <message>
+        <location filename="../src/qml/components/WebContentView.qml" line="466"/>
+        <source>Security certificate error</source>
+        <translation>Chyba bezpečnostného certifikátu</translation>
+    </message>
+    <message>
+        <location filename="../src/qml/components/WebContentView.qml" line="493"/>
+        <source>Proceed anyway</source>
+        <translation>Pokračovať aj tak</translation>
+    </message>
+
+
 
 </context>
 <context>

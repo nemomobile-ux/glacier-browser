@@ -189,6 +189,18 @@
         <source>Copy page URL</source>
         <translation>Sao chép URL trang</translation>
     </message>
+    <message>
+        <location filename="../src/qml/components/WebContentView.qml" line="466"/>
+        <source>Security certificate error</source>
+        <translation>Lỗi chứng chỉ bảo mật</translation>
+    </message>
+    <message>
+        <location filename="../src/qml/components/WebContentView.qml" line="493"/>
+        <source>Proceed anyway</source>
+        <translation>Vẫn tiếp tục</translation>
+    </message>
+
+
 
 </context>
 <context>

@@ -12,7 +12,7 @@ Item {
     property string _lastRequestedUrl: ""
     property bool tabCrashed: false
     property bool isPrivate: false
-    property var webProfile: typeof WebEngineProfile !== "undefined" ? WebEngineProfile.defaultProfile : null
+    property var webProfile: (typeof WebEngineProfile !== "undefined" && WebEngineProfile.defaultProfile) ? WebEngineProfile.defaultProfile : null
     property bool contextMenuVisible: false
     property string contextLinkUrl: ""
     property string contextSelectedText: ""
@@ -131,9 +131,7 @@ Item {
     WebEngineView {
         id: realWeb
         anchors.fill: parent
-        profile: (webWrapper.webProfile !== undefined && webWrapper.webProfile !== null)
-                 ? webWrapper.webProfile
-                 : (typeof WebEngineProfile !== "undefined" ? WebEngineProfile.defaultProfile : null)
+        profile: webWrapper.webProfile ? webWrapper.webProfile : (typeof WebEngineProfile !== "undefined" ? WebEngineProfile.defaultProfile : null)
 
         onUrlChanged: {
             var currentUrl = realWeb.url.toString()

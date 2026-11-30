@@ -228,7 +228,7 @@ Page {
                 text: qsTr("New tab")
                 onClicked: {
                     var homeUrl = (typeof searchEngineModel !== "undefined" && searchEngineModel.defaultHomeUrl)
-                            ? searchEngineModel.defaultHomeUrl()
+                            ? searchEngineModel.defaultHomeUrl
                             : "https://duckduckgo.com"
                     tabModel.addTab(homeUrl, false)
                     if (stackView) stackView.pop()
@@ -240,7 +240,7 @@ Page {
                 text: qsTr("New private tab")
                 onClicked: {
                     var homeUrl = (typeof searchEngineModel !== "undefined" && searchEngineModel.defaultHomeUrl)
-                            ? searchEngineModel.defaultHomeUrl()
+                            ? searchEngineModel.defaultHomeUrl
                             : "https://duckduckgo.com"
                     tabModel.addTab(homeUrl, true)
                     if (stackView) stackView.pop()

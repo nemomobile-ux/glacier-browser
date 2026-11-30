@@ -40,11 +40,7 @@ void TabModel::removeTab(int idx)
     emit rowCountChanged();
 
     if (m_tabList.isEmpty()) {
-        if (m_currentIndex != -1) {
-            m_currentIndex = -1;
-            emit currentIndexChanged(m_currentIndex);
-        }
-        saveState();
+        addTab(QStringLiteral("https://duckduckgo.com"));
         return;
     }
 

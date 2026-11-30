@@ -593,4 +593,37 @@
         <translation>Xóa mục đã chọn</translation>
     </message>
 </context>
+  <context>
+    <name>glacier-browser</name>
+    <message>
+        <location filename="../src/qml/glacier-browser.qml" line="36"/>
+        <source>Download completed</source>
+        <translation>Tải xuống hoàn tất</translation>
+    </message>
+    <message>
+        <location filename="../src/qml/glacier-browser.qml" line="36"/>
+        <source>Download failed</source>
+        <translation>Tải xuống thất bại</translation>
+    </message>
+    <message>
+        <location filename="../src/qml/glacier-browser.qml" line="42"/>
+        <source>Downloading</source>
+        <translation>Đang tải xuống</translation>
+    </message>
+    <message>
+        <location filename="../src/qml/glacier-browser.qml" line="55"/>
+        <source>Browser</source>
+        <translation>Trình duyệt</translation>
+    </message>
+    <message>
+        <location filename="../src/qml/glacier-browser.qml" line="60"/>
+        <source>Browser</source>
+        <translation>Trình duyệt</translation>
+    </message>
+
+
+
+
+
+  </context>
 </TS>

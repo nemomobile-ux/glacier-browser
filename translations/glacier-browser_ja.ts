@@ -593,4 +593,37 @@
         <translation>選択項目を消去</translation>
     </message>
 </context>
+  <context>
+    <name>glacier-browser</name>
+    <message>
+        <location filename="../src/qml/glacier-browser.qml" line="36"/>
+        <source>Download completed</source>
+        <translation>ダウンロード完了</translation>
+    </message>
+    <message>
+        <location filename="../src/qml/glacier-browser.qml" line="36"/>
+        <source>Download failed</source>
+        <translation>ダウンロード失敗</translation>
+    </message>
+    <message>
+        <location filename="../src/qml/glacier-browser.qml" line="42"/>
+        <source>Downloading</source>
+        <translation>ダウンロード中</translation>
+    </message>
+    <message>
+        <location filename="../src/qml/glacier-browser.qml" line="55"/>
+        <source>Browser</source>
+        <translation>ブラウザ</translation>
+    </message>
+    <message>
+        <location filename="../src/qml/glacier-browser.qml" line="60"/>
+        <source>Browser</source>
+        <translation>ブラウザ</translation>
+    </message>
+
+
+
+
+
+  </context>
 </TS>

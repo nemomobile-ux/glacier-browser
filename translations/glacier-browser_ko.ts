@@ -593,4 +593,37 @@
         <translation>선택 항목 지우기</translation>
     </message>
 </context>
+  <context>
+    <name>glacier-browser</name>
+    <message>
+        <location filename="../src/qml/glacier-browser.qml" line="36"/>
+        <source>Download completed</source>
+        <translation>다운로드 완료</translation>
+    </message>
+    <message>
+        <location filename="../src/qml/glacier-browser.qml" line="36"/>
+        <source>Download failed</source>
+        <translation>다운로드 실패</translation>
+    </message>
+    <message>
+        <location filename="../src/qml/glacier-browser.qml" line="42"/>
+        <source>Downloading</source>
+        <translation>다운로드 중</translation>
+    </message>
+    <message>
+        <location filename="../src/qml/glacier-browser.qml" line="55"/>
+        <source>Browser</source>
+        <translation>브라우저</translation>
+    </message>
+    <message>
+        <location filename="../src/qml/glacier-browser.qml" line="60"/>
+        <source>Browser</source>
+        <translation>브라우저</translation>
+    </message>
+
+
+
+
+
+  </context>
 </TS>

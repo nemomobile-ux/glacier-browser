@@ -16,10 +16,14 @@ public:
 public slots:
     void openUrl(const QString& url);
     void activate();
+    void cancelTransfer(int transferId);
+    void restartTransfer(int transferId);
 
 signals:
     void urlRequested(const QString& url);
     void activateRequested();
+    void transferCancelRequested(int transferId);
+    void transferRestartRequested(int transferId);
 
 private:
     QQuickWindow* m_window;

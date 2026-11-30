@@ -7,7 +7,9 @@ BrowserAdaptor::BrowserAdaptor(QQuickWindow* window)
     : QDBusAbstractAdaptor(window)
     , m_window(window)
 {
-    QDBusConnection::sessionBus().registerObject(QStringLiteral("/"), window, QDBusConnection::ExportAdaptors);
+    auto bus = QDBusConnection::sessionBus();
+    bus.registerService(QStringLiteral("org.glacier.glacier_browser"));
+    bus.registerObject(QStringLiteral("/"), window, QDBusConnection::ExportAdaptors);
 }
 
 void BrowserAdaptor::openUrl(const QString& url)
@@ -25,4 +27,14 @@ void BrowserAdaptor::activate()
         m_window->raise();
         m_window->requestActivate();
     }
+}
+
+void BrowserAdaptor::cancelTransfer(int transferId)
+{
+    emit transferCancelRequested(transferId);
+}
+
+void BrowserAdaptor::restartTransfer(int transferId)
+{
+    emit transferRestartRequested(transferId);
 }

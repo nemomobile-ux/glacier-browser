@@ -593,4 +593,37 @@
         <translation>清除所选</translation>
     </message>
 </context>
+  <context>
+    <name>glacier-browser</name>
+    <message>
+        <location filename="../src/qml/glacier-browser.qml" line="36"/>
+        <source>Download completed</source>
+        <translation>下载完成</translation>
+    </message>
+    <message>
+        <location filename="../src/qml/glacier-browser.qml" line="36"/>
+        <source>Download failed</source>
+        <translation>下载失败</translation>
+    </message>
+    <message>
+        <location filename="../src/qml/glacier-browser.qml" line="42"/>
+        <source>Downloading</source>
+        <translation>正在下载</translation>
+    </message>
+    <message>
+        <location filename="../src/qml/glacier-browser.qml" line="55"/>
+        <source>Browser</source>
+        <translation>浏览器</translation>
+    </message>
+    <message>
+        <location filename="../src/qml/glacier-browser.qml" line="60"/>
+        <source>Browser</source>
+        <translation>浏览器</translation>
+    </message>
+
+
+
+
+
+  </context>
 </TS>

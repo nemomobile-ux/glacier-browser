@@ -593,4 +593,37 @@
         <translation>Șterge selectate</translation>
     </message>
 </context>
+  <context>
+    <name>glacier-browser</name>
+    <message>
+        <location filename="../src/qml/glacier-browser.qml" line="36"/>
+        <source>Download completed</source>
+        <translation>Descărcare finalizată</translation>
+    </message>
+    <message>
+        <location filename="../src/qml/glacier-browser.qml" line="36"/>
+        <source>Download failed</source>
+        <translation>Descărcare eșuată</translation>
+    </message>
+    <message>
+        <location filename="../src/qml/glacier-browser.qml" line="42"/>
+        <source>Downloading</source>
+        <translation>Se descarcă</translation>
+    </message>
+    <message>
+        <location filename="../src/qml/glacier-browser.qml" line="55"/>
+        <source>Browser</source>
+        <translation>Browser</translation>
+    </message>
+    <message>
+        <location filename="../src/qml/glacier-browser.qml" line="60"/>
+        <source>Browser</source>
+        <translation>Browser</translation>
+    </message>
+
+
+
+
+
+  </context>
 </TS>

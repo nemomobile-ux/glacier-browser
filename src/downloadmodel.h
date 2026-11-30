@@ -7,6 +7,10 @@
 #include <QQuickWebEngineDownloadRequest>
 #include <QSettings>
 
+#ifdef HAVE_NEMO_TRANSFERENGINE
+class TransferEngineClient;
+#endif
+
 class DownloadModel : public QAbstractListModel {
     Q_OBJECT
     Q_PROPERTY(int activeCount READ activeCount NOTIFY activeCountChanged)
@@ -36,12 +40,19 @@ public:
     Q_INVOKABLE void pause(int row);
     Q_INVOKABLE void resume(int row);
     Q_INVOKABLE void remove(int row);
+    Q_INVOKABLE void retry(int row);
+    Q_INVOKABLE void clearFinished();
+    Q_INVOKABLE void cancelByTransferId(int transferId);
+    Q_INVOKABLE void restartByTransferId(int transferId);
 
 public slots:
     void addDownload(QQuickWebEngineDownloadRequest* download);
 
 signals:
     void activeCountChanged();
+    void retryRequested(const QString& url);
+    void downloadFinished(const QString& fileName, bool success);
+    void downloadProgress(const QString& fileName, qint64 received, qint64 total);
 
 private:
     struct DownloadItem {
@@ -54,6 +65,7 @@ private:
         QString downloadDirectory;
         bool isFinished = false;
         bool isPaused = false;
+        int transferId = -1;
     };
 
     void updateItem(int row);
@@ -62,5 +74,8 @@ private:
     void loadState();
 
     QList<DownloadItem> m_items;
+#ifdef HAVE_NEMO_TRANSFERENGINE
+    TransferEngineClient* m_transferClient = nullptr;
+#endif
 };
 #endif // DOWNLOADMODEL_H

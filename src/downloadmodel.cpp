@@ -2,9 +2,17 @@
 
 #include <QUrl>
 
+#ifdef HAVE_NEMO_TRANSFERENGINE
+#include <transferengineclient.h>
+#include <transfertypes.h>
+#endif
+
 DownloadModel::DownloadModel(QObject* parent)
     : QAbstractListModel(parent)
 {
+#ifdef HAVE_NEMO_TRANSFERENGINE
+    m_transferClient = new TransferEngineClient(this);
+#endif
     loadState();
 }
 
@@ -102,6 +110,30 @@ void DownloadModel::addDownload(QQuickWebEngineDownloadRequest* download)
     beginInsertRows(QModelIndex(), row, row);
     m_items.append(item);
     endInsertRows();
+
+#ifdef HAVE_NEMO_TRANSFERENGINE
+    if (m_transferClient) {
+        DownloadItem& stored = m_items[row];
+        CallbackInterface callback(QStringLiteral("org.glacier.glacier_browser"),
+            QStringLiteral("/"),
+            QStringLiteral("org.glacier.browser"),
+            QStringLiteral("cancelTransfer"),
+            QStringLiteral("restartTransfer"));
+        const QString mime = download->mimeType().isEmpty() ? QStringLiteral("application/octet-stream") : download->mimeType();
+        stored.transferId = m_transferClient->createDownloadEvent(
+            stored.fileName,
+            QUrl(QStringLiteral("image://theme/icon-launcher-browser")),
+            QUrl(QStringLiteral("image://theme/icon-m-download")),
+            QUrl(stored.url),
+            mime,
+            stored.totalBytes,
+            callback);
+        if (stored.transferId >= 0) {
+            m_transferClient->startTransfer(stored.transferId);
+        }
+    }
+#endif
+
     emit activeCountChanged();
     saveState();
 
@@ -154,6 +186,27 @@ void DownloadModel::updateItem(int row)
     emit activeCountChanged();
     if (wasFinished != item.isFinished || wasPaused != item.isPaused || oldState != item.state) {
         saveState();
+    }
+    if (!item.isFinished) {
+        emit downloadProgress(item.fileName, item.receivedBytes, item.totalBytes);
+#ifdef HAVE_NEMO_TRANSFERENGINE
+        if (m_transferClient && item.transferId >= 0 && item.totalBytes > 0) {
+            m_transferClient->updateTransferProgress(item.transferId,
+                static_cast<qreal>(item.receivedBytes) / static_cast<qreal>(item.totalBytes));
+        }
+#endif
+    }
+    if (!wasFinished && item.isFinished) {
+        const bool success = item.state == 2; // DownloadCompleted
+#ifdef HAVE_NEMO_TRANSFERENGINE
+        if (m_transferClient && item.transferId >= 0) {
+            TransferEngineClient::Status status = success ? TransferEngineClient::TransferFinished
+                                                          : (item.state == 3 ? TransferEngineClient::TransferCanceled
+                                                                             : TransferEngineClient::TransferInterrupted);
+            m_transferClient->finishTransfer(item.transferId, status, success ? QString() : item.fileName);
+        }
+#endif
+        emit downloadFinished(item.fileName, success);
     }
 }
 
@@ -210,6 +263,63 @@ void DownloadModel::remove(int row)
     endRemoveRows();
     emit activeCountChanged();
     saveState();
+}
+
+void DownloadModel::retry(int row)
+{
+    if (row < 0 || row >= m_items.count()) {
+        return;
+    }
+    DownloadItem& item = m_items[row];
+    QQuickWebEngineDownloadRequest* download = item.request.data();
+    if (download && !download->isFinished()) {
+        if (download->isPaused()) {
+            download->resume();
+        }
+        return;
+    }
+    const QString url = item.url;
+    if (!url.isEmpty()) {
+        beginRemoveRows(QModelIndex(), row, row);
+        m_items.removeAt(row);
+        endRemoveRows();
+        emit activeCountChanged();
+        saveState();
+        emit retryRequested(url);
+    }
+}
+
+void DownloadModel::clearFinished()
+{
+    for (int i = m_items.count() - 1; i >= 0; --i) {
+        if (m_items.at(i).isFinished) {
+            beginRemoveRows(QModelIndex(), i, i);
+            m_items.removeAt(i);
+            endRemoveRows();
+        }
+    }
+    emit activeCountChanged();
+    saveState();
+}
+
+void DownloadModel::cancelByTransferId(int transferId)
+{
+    for (int i = 0; i < m_items.count(); ++i) {
+        if (m_items.at(i).transferId == transferId) {
+            cancel(i);
+            return;
+        }
+    }
+}
+
+void DownloadModel::restartByTransferId(int transferId)
+{
+    for (int i = 0; i < m_items.count(); ++i) {
+        if (m_items.at(i).transferId == transferId) {
+            retry(i);
+            return;
+        }
+    }
 }
 
 void DownloadModel::saveState() const

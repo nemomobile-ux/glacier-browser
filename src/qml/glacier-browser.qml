@@ -1,6 +1,7 @@
 import QtQuick
 import QtWebEngine
 import Nemo.Controls
+import Nemo.Notifications
 import org.glacier.browser
 
 import "pages"
@@ -30,6 +31,40 @@ ApplicationWindow{
 
     DownloadModel {
         id: downloadModel
+        onDownloadFinished: function(fileName, success) {
+            downloadProgressNotification.close()
+            downloadNotification.summary = success ? qsTr("Download completed") : qsTr("Download failed")
+            downloadNotification.body = fileName
+            downloadNotification.progress = undefined
+            downloadNotification.publish()
+        }
+        onDownloadProgress: function(fileName, received, total) {
+            downloadProgressNotification.summary = qsTr("Downloading")
+            downloadProgressNotification.body = fileName
+            if (total > 0) {
+                downloadProgressNotification.progress = received / total
+            } else {
+                downloadProgressNotification.progress = -1
+            }
+            downloadProgressNotification.publish()
+        }
+    }
+
+    Notification {
+        id: downloadNotification
+        appName: qsTr("Browser")
+    }
+
+    Notification {
+        id: downloadProgressNotification
+        appName: qsTr("Browser")
+        itemCount: 1
+    }
+
+    Connections {
+        target: typeof browserAdaptor !== "undefined" ? browserAdaptor : null
+        function onTransferCancelRequested(transferId) { downloadModel.cancelByTransferId(transferId) }
+        function onTransferRestartRequested(transferId) { downloadModel.restartByTransferId(transferId) }
     }
 
     BrowserSettings {

@@ -11,10 +11,15 @@ class TabModel : public QAbstractListModel {
     Q_PROPERTY(QString defaultTabUrl READ defaultTabUrl WRITE setDefaultTabUrl NOTIFY defaultTabUrlChanged)
 
 public:
+    struct Tab {
+        QString url;
+        bool isPrivate = false;
+    };
+
     explicit TabModel(QObject* parent = nullptr);
     ~TabModel() override;
 
-    Q_INVOKABLE void addTab(QString url);
+    Q_INVOKABLE void addTab(QString url, bool isPrivate = false);
     Q_INVOKABLE void removeTab(int idx);
     Q_INVOKABLE void changeTab(int idx, QString url);
     Q_INVOKABLE int currentIndex() const { return m_currentIndex; }
@@ -39,7 +44,7 @@ signals:
 private:
     void loadState();
 
-    QList<QString> m_tabList;
+    QList<Tab> m_tabList;
     QHash<int, QByteArray> hash;
     int m_currentIndex;
     QString m_defaultTabUrl;

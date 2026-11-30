@@ -38,14 +38,14 @@ Page {
             top: parent.top
             left: parent.left
             right: parent.right
-            bottom: newTabButton.top
+            bottom: newTabButtons.top
             bottomMargin: Theme.itemSpacingLarge
         }
 
         delegate: ListViewItemWithActions {
             label: ((repeaterObject !== null) && (repeaterObject.itemAt(index) !== null) && repeaterObject.itemAt(index).title.length > 0)
-                   ? repeaterObject.itemAt(index).title
-                   : url
+                   ? ((model.isPrivate ? qsTr("Private: ") : "") + repeaterObject.itemAt(index).title)
+                   : ((model.isPrivate ? qsTr("Private: ") : "") + url)
             showNext: false
             icon: ((repeaterObject !== null) && (repeaterObject.itemAt(index) !== null)) ? repeaterObject.itemAt(index).icon : ""
             iconVisible: true
@@ -71,22 +71,41 @@ Page {
         }
     }
 
-    Button {
-        id: newTabButton
-        text: qsTr("New tab")
+    Row {
+        id: newTabButtons
         anchors {
             left: parent.left
             right: parent.right
             bottom: parent.bottom
             margins: Theme.itemSpacingLarge
         }
-        onClicked: {
-            var homeUrl = (typeof searchEngineModel !== "undefined" && searchEngineModel.defaultHomeUrl)
-                    ? searchEngineModel.defaultHomeUrl()
-                    : "https://duckduckgo.com"
-            tabModel.addTab(homeUrl)
-            if (stackView) {
-                stackView.pop()
+        spacing: Theme.itemSpacingLarge
+
+        Button {
+            width: (parent.width - Theme.itemSpacingLarge) / 2
+            text: qsTr("New tab")
+            onClicked: {
+                var homeUrl = (typeof searchEngineModel !== "undefined" && searchEngineModel.defaultHomeUrl)
+                        ? searchEngineModel.defaultHomeUrl()
+                        : "https://duckduckgo.com"
+                tabModel.addTab(homeUrl, false)
+                if (stackView) {
+                    stackView.pop()
+                }
+            }
+        }
+
+        Button {
+            width: (parent.width - Theme.itemSpacingLarge) / 2
+            text: qsTr("New private tab")
+            onClicked: {
+                var homeUrl = (typeof searchEngineModel !== "undefined" && searchEngineModel.defaultHomeUrl)
+                        ? searchEngineModel.defaultHomeUrl()
+                        : "https://duckduckgo.com"
+                tabModel.addTab(homeUrl, true)
+                if (stackView) {
+                    stackView.pop()
+                }
             }
         }
     }

@@ -8,12 +8,13 @@ TabModel::TabModel(QObject* parent)
     , m_defaultTabUrl(QStringLiteral("https://duckduckgo.com"))
 {
     hash.insert(Qt::UserRole, QByteArray("url"));
+    hash.insert(Qt::UserRole + 1, QByteArray("isPrivate"));
     loadState();
 }
 
 TabModel::~TabModel() = default;
 
-void TabModel::addTab(QString url)
+void TabModel::addTab(QString url, bool isPrivate)
 {
     if (url.isEmpty()) {
         return;
@@ -21,7 +22,7 @@ void TabModel::addTab(QString url)
 
     const int newIndex = m_tabList.count();
     beginInsertRows(QModelIndex(), newIndex, newIndex);
-    m_tabList.append(url);
+    m_tabList.append({ url, isPrivate });
     endInsertRows();
 
     emit rowCountChanged();
@@ -66,11 +67,11 @@ void TabModel::changeTab(int idx, QString url)
         return;
     }
 
-    if (m_tabList.at(idx) == url) {
+    if (m_tabList.at(idx).url == url) {
         return;
     }
 
-    m_tabList[idx] = url;
+    m_tabList[idx].url = url;
     const QModelIndex modelIndex = index(idx);
     emit dataChanged(modelIndex, modelIndex, { Qt::UserRole });
     emit tabChanged(idx, url);
@@ -83,8 +84,12 @@ QVariant TabModel::data(const QModelIndex& index, int role) const
         return QVariant();
     }
 
+    const Tab& tab = m_tabList.at(index.row());
     if (role == Qt::UserRole) {
-        return m_tabList.at(index.row());
+        return tab.url;
+    }
+    if (role == Qt::UserRole + 1) {
+        return tab.isPrivate;
     }
 
     return QVariant();
@@ -122,32 +127,44 @@ void TabModel::setDefaultTabUrl(const QString& url)
 void TabModel::saveState()
 {
     QSettings settings;
+    int savedIndex = 0;
+    int savedCurrentIndex = -1;
     settings.beginWriteArray(QStringLiteral("tabs"));
     for (int i = 0; i < m_tabList.count(); ++i) {
-        settings.setArrayIndex(i);
-        settings.setValue(QStringLiteral("url"), m_tabList.at(i));
+        if (m_tabList.at(i).isPrivate) {
+            continue;
+        }
+        settings.setArrayIndex(savedIndex);
+        settings.setValue(QStringLiteral("url"), m_tabList.at(i).url);
+        if (i == m_currentIndex) {
+            savedCurrentIndex = savedIndex;
+        }
+        ++savedIndex;
     }
     settings.endArray();
-    settings.setValue(QStringLiteral("currentTabIndex"), m_currentIndex);
+    if (savedCurrentIndex < 0 && savedIndex > 0) {
+        savedCurrentIndex = qBound(0, m_currentIndex, savedIndex - 1);
+    }
+    settings.setValue(QStringLiteral("currentTabIndex"), savedCurrentIndex);
 }
 
 void TabModel::loadState()
 {
     QSettings settings;
     const int size = settings.beginReadArray(QStringLiteral("tabs"));
-    QList<QString> tabs;
+    QList<Tab> tabs;
     tabs.reserve(size);
     for (int i = 0; i < size; ++i) {
         settings.setArrayIndex(i);
         const QString url = settings.value(QStringLiteral("url")).toString();
         if (!url.isEmpty()) {
-            tabs.append(url);
+            tabs.append({ url, false });
         }
     }
     settings.endArray();
 
     if (tabs.isEmpty()) {
-        tabs.append(m_defaultTabUrl.isEmpty() ? QStringLiteral("https://duckduckgo.com") : m_defaultTabUrl);
+        tabs.append({ m_defaultTabUrl.isEmpty() ? QStringLiteral("https://duckduckgo.com") : m_defaultTabUrl, false });
     }
 
     beginResetModel();

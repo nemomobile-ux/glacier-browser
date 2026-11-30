@@ -441,6 +441,30 @@
         <source>Duplicate tab</source>
         <translation>Duplica scheda</translation>
     </message>
+    <message>
+        <location filename="../src/qml/pages/TabPage.qml" line="166"/>
+        <source>Close tabs to left</source>
+        <translation>Chiudi schede a sinistra</translation>
+    </message>
+    <message>
+        <location filename="../src/qml/pages/TabPage.qml" line="170"/>
+        <source>Close tabs to right</source>
+        <translation>Chiudi schede a destra</translation>
+    </message>
+    <message>
+        <location filename="../src/qml/pages/TabPage.qml" line="178"/>
+        <source>Move left</source>
+        <translation>Sposta a sinistra</translation>
+    </message>
+    <message>
+        <location filename="../src/qml/pages/TabPage.qml" line="183"/>
+        <source>Move right</source>
+        <translation>Sposta a destra</translation>
+    </message>
+
+
+
+
 
 
 

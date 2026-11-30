@@ -441,6 +441,30 @@
         <source>Duplicate tab</source>
         <translation>Dupliquer l’onglet</translation>
     </message>
+    <message>
+        <location filename="../src/qml/pages/TabPage.qml" line="166"/>
+        <source>Close tabs to left</source>
+        <translation>Fermer les onglets à gauche</translation>
+    </message>
+    <message>
+        <location filename="../src/qml/pages/TabPage.qml" line="170"/>
+        <source>Close tabs to right</source>
+        <translation>Fermer les onglets à droite</translation>
+    </message>
+    <message>
+        <location filename="../src/qml/pages/TabPage.qml" line="178"/>
+        <source>Move left</source>
+        <translation>Déplacer à gauche</translation>
+    </message>
+    <message>
+        <location filename="../src/qml/pages/TabPage.qml" line="183"/>
+        <source>Move right</source>
+        <translation>Déplacer à droite</translation>
+    </message>
+
+
+
+
 
 
 

@@ -441,6 +441,30 @@
         <source>Duplicate tab</source>
         <translation>Duplicar aba</translation>
     </message>
+    <message>
+        <location filename="../src/qml/pages/TabPage.qml" line="166"/>
+        <source>Close tabs to left</source>
+        <translation>Fechar abas à esquerda</translation>
+    </message>
+    <message>
+        <location filename="../src/qml/pages/TabPage.qml" line="170"/>
+        <source>Close tabs to right</source>
+        <translation>Fechar abas à direita</translation>
+    </message>
+    <message>
+        <location filename="../src/qml/pages/TabPage.qml" line="178"/>
+        <source>Move left</source>
+        <translation>Mover para a esquerda</translation>
+    </message>
+    <message>
+        <location filename="../src/qml/pages/TabPage.qml" line="183"/>
+        <source>Move right</source>
+        <translation>Mover para a direita</translation>
+    </message>
+
+
+
+
 
 
 

@@ -441,6 +441,30 @@
         <source>Duplicate tab</source>
         <translation>تكرار علامة التبويب</translation>
     </message>
+    <message>
+        <location filename="../src/qml/pages/TabPage.qml" line="166"/>
+        <source>Close tabs to left</source>
+        <translation>إغلاق علامات التبويب على اليسار</translation>
+    </message>
+    <message>
+        <location filename="../src/qml/pages/TabPage.qml" line="170"/>
+        <source>Close tabs to right</source>
+        <translation>إغلاق علامات التبويب على اليمين</translation>
+    </message>
+    <message>
+        <location filename="../src/qml/pages/TabPage.qml" line="178"/>
+        <source>Move left</source>
+        <translation>نقل إلى اليسار</translation>
+    </message>
+    <message>
+        <location filename="../src/qml/pages/TabPage.qml" line="183"/>
+        <source>Move right</source>
+        <translation>نقل إلى اليمين</translation>
+    </message>
+
+
+
+
 
 
 

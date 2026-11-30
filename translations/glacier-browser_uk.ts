@@ -441,6 +441,30 @@
         <source>Duplicate tab</source>
         <translation>Дублювати вкладку</translation>
     </message>
+    <message>
+        <location filename="../src/qml/pages/TabPage.qml" line="166"/>
+        <source>Close tabs to left</source>
+        <translation>Закрити вкладки ліворуч</translation>
+    </message>
+    <message>
+        <location filename="../src/qml/pages/TabPage.qml" line="170"/>
+        <source>Close tabs to right</source>
+        <translation>Закрити вкладки праворуч</translation>
+    </message>
+    <message>
+        <location filename="../src/qml/pages/TabPage.qml" line="178"/>
+        <source>Move left</source>
+        <translation>Перемістити ліворуч</translation>
+    </message>
+    <message>
+        <location filename="../src/qml/pages/TabPage.qml" line="183"/>
+        <source>Move right</source>
+        <translation>Перемістити праворуч</translation>
+    </message>
+
+
+
+
 
 
 

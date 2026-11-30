@@ -55,12 +55,21 @@ Page {
                     clip: true
 
                     Image {
+                        anchors.fill: parent
+                        anchors.margins: Theme.itemSpacingSmall
+                        source: (model.thumbPath && model.thumbPath.length > 0) ? model.thumbPath : ""
+                        fillMode: Image.PreserveAspectCrop
+                        visible: model.thumbPath && model.thumbPath.length > 0
+                    }
+
+                    Image {
                         anchors.centerIn: parent
                         width: Theme.itemHeightExtraLarge
                         height: Theme.itemHeightExtraLarge
                         source: ((repeaterObject !== null) && (repeaterObject.itemAt(index) !== null)) ? repeaterObject.itemAt(index).icon : ""
                         fillMode: Image.PreserveAspectFit
                         opacity: 0.5
+                        visible: !(model.thumbPath && model.thumbPath.length > 0)
                     }
 
                     Label {
@@ -85,10 +94,7 @@ Page {
                         width: parent.width
                         elide: Text.ElideRight
                         font.pixelSize: Theme.fontSizeSmall
-                        text: {
-                            var t = ((repeaterObject !== null) && (repeaterObject.itemAt(index) !== null)) ? repeaterObject.itemAt(index).title : ""
-                            return t.length > 0 ? t : url
-                        }
+                        text: (model.title && model.title.length > 0) ? model.title : ((repeaterObject !== null && repeaterObject.itemAt(index) !== null && repeaterObject.itemAt(index).title.length > 0) ? repeaterObject.itemAt(index).title : url)
                     }
 
                     Label {
@@ -157,8 +163,26 @@ Page {
                     MouseArea { anchors.fill: parent; onClicked: { tabModel.closeOtherTabs(tabActionMenu.tabIndex); tabActionMenu.visible = false } }
                 }
                 Label {
+                    width: parent.width; text: qsTr("Close tabs to left")
+                    MouseArea { anchors.fill: parent; onClicked: { tabModel.closeTabsToLeft(tabActionMenu.tabIndex); tabActionMenu.visible = false } }
+                }
+                Label {
+                    width: parent.width; text: qsTr("Close tabs to right")
+                    MouseArea { anchors.fill: parent; onClicked: { tabModel.closeTabsToRight(tabActionMenu.tabIndex); tabActionMenu.visible = false } }
+                }
+                Label {
                     width: parent.width; text: qsTr("Duplicate tab")
                     MouseArea { anchors.fill: parent; onClicked: { tabModel.duplicateTab(tabActionMenu.tabIndex); tabActionMenu.visible = false } }
+                }
+                Label {
+                    width: parent.width; text: qsTr("Move left")
+                    visible: tabActionMenu.tabIndex > 0
+                    MouseArea { anchors.fill: parent; onClicked: { tabModel.moveTab(tabActionMenu.tabIndex, tabActionMenu.tabIndex - 1); tabActionMenu.tabIndex = tabActionMenu.tabIndex - 1 } }
+                }
+                Label {
+                    width: parent.width; text: qsTr("Move right")
+                    visible: tabActionMenu.tabIndex >= 0 && tabActionMenu.tabIndex < tabModel.rowCount - 1
+                    MouseArea { anchors.fill: parent; onClicked: { tabModel.moveTab(tabActionMenu.tabIndex, tabActionMenu.tabIndex + 1); tabActionMenu.tabIndex = tabActionMenu.tabIndex + 1 } }
                 }
             }
         }

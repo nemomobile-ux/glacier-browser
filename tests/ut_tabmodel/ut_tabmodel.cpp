@@ -28,6 +28,8 @@ private slots:
     void testDuplicateTab();
     void testMoveTab();
     void testBackgroundTab();
+    void testCloseTabsToSides();
+    void testTabMeta();
 };
 
 static QTemporaryDir *s_configDir = nullptr;
@@ -217,6 +219,30 @@ void Ut_TabModel::testBackgroundTab()
     model.addTab(QStringLiteral("https://a.com"), false, false);
     QCOMPARE(model.rowCount(), 2);
     QCOMPARE(model.currentIndex(), 0);
+}
+
+void Ut_TabModel::testCloseTabsToSides()
+{
+    TabModel model;
+    model.addTab(QStringLiteral("https://a.com"));
+    model.addTab(QStringLiteral("https://b.com"));
+    model.addTab(QStringLiteral("https://c.com"));
+    model.closeTabsToLeft(2);
+    QCOMPARE(model.rowCount(), 2);
+    QCOMPARE(model.data(model.index(0), Qt::UserRole).toString(), QStringLiteral("https://b.com"));
+
+    model.closeTabsToRight(0);
+    QCOMPARE(model.rowCount(), 1);
+    QCOMPARE(model.data(model.index(0), Qt::UserRole).toString(), QStringLiteral("https://b.com"));
+}
+
+void Ut_TabModel::testTabMeta()
+{
+    TabModel model;
+    model.addTab(QStringLiteral("https://a.com"));
+    model.setTabMeta(1, QStringLiteral("Title"), QStringLiteral("icon.png"));
+    QCOMPARE(model.data(model.index(1), Qt::UserRole + 2).toString(), QStringLiteral("Title"));
+    QCOMPARE(model.data(model.index(1), Qt::UserRole + 3).toString(), QStringLiteral("icon.png"));
 }
 
 QTEST_MAIN(Ut_TabModel)

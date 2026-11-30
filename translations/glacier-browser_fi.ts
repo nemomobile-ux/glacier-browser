@@ -441,6 +441,30 @@
         <source>Duplicate tab</source>
         <translation>Monista välilehti</translation>
     </message>
+    <message>
+        <location filename="../src/qml/pages/TabPage.qml" line="166"/>
+        <source>Close tabs to left</source>
+        <translation>Sulje vasemmanpuoleiset välilehdet</translation>
+    </message>
+    <message>
+        <location filename="../src/qml/pages/TabPage.qml" line="170"/>
+        <source>Close tabs to right</source>
+        <translation>Sulje oikeanpuoleiset välilehdet</translation>
+    </message>
+    <message>
+        <location filename="../src/qml/pages/TabPage.qml" line="178"/>
+        <source>Move left</source>
+        <translation>Siirrä vasemmalle</translation>
+    </message>
+    <message>
+        <location filename="../src/qml/pages/TabPage.qml" line="183"/>
+        <source>Move right</source>
+        <translation>Siirrä oikealle</translation>
+    </message>
+
+
+
+
 
 
 

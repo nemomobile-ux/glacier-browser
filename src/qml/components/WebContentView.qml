@@ -85,9 +85,30 @@ Item {
         realWeb.findText("")
     }
 
+    function captureThumb() {
+        if (webWrapper.tabIndex < 0 || !realWeb || realWeb.width <= 0 || realWeb.height <= 0) return
+        realWeb.grabToImage(function(result) {
+            var dir = tabModel.thumbDir()
+            var path = dir + "/tab-" + webWrapper.tabIndex + ".png"
+            result.saveToFile(path)
+            tabModel.setTabThumb(webWrapper.tabIndex, "file://" + path)
+        })
+    }
+
     onUrlChanged: {
         if (url.length > 0 && url !== _lastRequestedUrl) {
             loadUrl(url)
+        }
+    }
+
+    onVisibleChanged: {
+        if (!visible) {
+            captureThumb()
+            if (realWeb.lifecycleState !== undefined && WebEngineView.LifecycleState)
+                realWeb.lifecycleState = WebEngineView.LifecycleState.Frozen
+        } else {
+            if (realWeb.lifecycleState !== undefined && WebEngineView.LifecycleState)
+                realWeb.lifecycleState = WebEngineView.LifecycleState.Active
         }
     }
 
@@ -126,6 +147,22 @@ Item {
             }
         }
 
+        onTitleChanged: {
+            if (webWrapper.tabIndex >= 0) {
+                var idx = webWrapper.tabIndex
+                var iconUrl = realWeb.icon ? realWeb.icon.toString() : ""
+                Qt.callLater(function() { tabModel.setTabMeta(idx, realWeb.title, iconUrl) })
+            }
+        }
+
+        onIconChanged: {
+            if (webWrapper.tabIndex >= 0) {
+                var idx = webWrapper.tabIndex
+                var iconUrl = realWeb.icon ? realWeb.icon.toString() : ""
+                Qt.callLater(function() { tabModel.setTabMeta(idx, realWeb.title, iconUrl) })
+            }
+        }
+
         onLoadingChanged: function(loadRequest) {
             if (!loading && realWeb.url.toString().length > 0) {
                 if (!webWrapper.isPrivate) {
@@ -136,6 +173,7 @@ Item {
                     "(function(){var l=document.querySelector('link[rel=\"search\"][type=\"application/opensearchdescription+xml\"]'); return l ? l.href : '';})()",
                     function(result) { webWrapper.openSearchUrl = result ? result.toString() : "" }
                 )
+                Qt.callLater(function() { webWrapper.captureThumb() })
             } else if (loading) {
                 webWrapper.openSearchUrl = ""
             }

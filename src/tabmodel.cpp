@@ -1,6 +1,8 @@
 #include "tabmodel.h"
 
+#include <QDir>
 #include <QSettings>
+#include <QStandardPaths>
 
 TabModel::TabModel(QObject* parent)
     : QAbstractListModel(parent)
@@ -9,6 +11,9 @@ TabModel::TabModel(QObject* parent)
 {
     hash.insert(Qt::UserRole, QByteArray("url"));
     hash.insert(Qt::UserRole + 1, QByteArray("isPrivate"));
+    hash.insert(Qt::UserRole + 2, QByteArray("title"));
+    hash.insert(Qt::UserRole + 3, QByteArray("icon"));
+    hash.insert(Qt::UserRole + 4, QByteArray("thumbPath"));
     loadState();
 }
 
@@ -125,6 +130,87 @@ void TabModel::closeOtherTabs(int idx)
     saveState();
 }
 
+void TabModel::closeTabsToLeft(int idx)
+{
+    if (idx <= 0 || idx >= m_tabList.count()) {
+        return;
+    }
+    for (int i = idx - 1; i >= 0; --i) {
+        const Tab closed = m_tabList.at(i);
+        if (!closed.isPrivate) m_closedTabs.prepend(closed);
+    }
+    while (m_closedTabs.count() > 10) m_closedTabs.removeLast();
+    emit canReopenTabChanged();
+
+    beginResetModel();
+    m_tabList = m_tabList.mid(idx);
+    m_currentIndex = 0;
+    if (m_currentIndex >= m_tabList.count()) m_currentIndex = m_tabList.count() - 1;
+    endResetModel();
+    emit rowCountChanged();
+    emit currentIndexChanged(m_currentIndex);
+    saveState();
+}
+
+void TabModel::closeTabsToRight(int idx)
+{
+    if (idx < 0 || idx >= m_tabList.count() - 1) {
+        return;
+    }
+    for (int i = m_tabList.count() - 1; i > idx; --i) {
+        const Tab closed = m_tabList.at(i);
+        if (!closed.isPrivate) m_closedTabs.prepend(closed);
+    }
+    while (m_closedTabs.count() > 10) m_closedTabs.removeLast();
+    emit canReopenTabChanged();
+
+    beginResetModel();
+    m_tabList = m_tabList.mid(0, idx + 1);
+    if (m_currentIndex >= m_tabList.count()) m_currentIndex = m_tabList.count() - 1;
+    endResetModel();
+    emit rowCountChanged();
+    emit currentIndexChanged(m_currentIndex);
+    saveState();
+}
+
+void TabModel::setTabMeta(int idx, const QString& title, const QString& icon)
+{
+    if (idx < 0 || idx >= m_tabList.count()) {
+        return;
+    }
+    Tab& tab = m_tabList[idx];
+    if (tab.title == title && tab.icon == icon) {
+        return;
+    }
+    tab.title = title;
+    tab.icon = icon;
+    const QModelIndex modelIndex = index(idx);
+    emit dataChanged(modelIndex, modelIndex, { Qt::UserRole + 2, Qt::UserRole + 3 });
+    saveState();
+}
+
+void TabModel::setTabThumb(int idx, const QString& thumbPath)
+{
+    if (idx < 0 || idx >= m_tabList.count()) {
+        return;
+    }
+    Tab& tab = m_tabList[idx];
+    if (tab.thumbPath == thumbPath) {
+        return;
+    }
+    tab.thumbPath = thumbPath;
+    const QModelIndex modelIndex = index(idx);
+    emit dataChanged(modelIndex, modelIndex, { Qt::UserRole + 4 });
+    saveState();
+}
+
+QString TabModel::thumbDir() const
+{
+    const QString dir = QStandardPaths::writableLocation(QStandardPaths::CacheLocation) + QStringLiteral("/thumbs");
+    QDir().mkpath(dir);
+    return dir;
+}
+
 void TabModel::duplicateTab(int idx)
 {
     if (idx < 0 || idx >= m_tabList.count()) {
@@ -181,6 +267,15 @@ QVariant TabModel::data(const QModelIndex& index, int role) const
     if (role == Qt::UserRole + 1) {
         return tab.isPrivate;
     }
+    if (role == Qt::UserRole + 2) {
+        return tab.title;
+    }
+    if (role == Qt::UserRole + 3) {
+        return tab.icon;
+    }
+    if (role == Qt::UserRole + 4) {
+        return tab.thumbPath;
+    }
 
     return QVariant();
 }
@@ -226,6 +321,9 @@ void TabModel::saveState()
         }
         settings.setArrayIndex(savedIndex);
         settings.setValue(QStringLiteral("url"), m_tabList.at(i).url);
+        settings.setValue(QStringLiteral("title"), m_tabList.at(i).title);
+        settings.setValue(QStringLiteral("icon"), m_tabList.at(i).icon);
+        settings.setValue(QStringLiteral("thumbPath"), m_tabList.at(i).thumbPath);
         if (i == m_currentIndex) {
             savedCurrentIndex = savedIndex;
         }
@@ -248,7 +346,13 @@ void TabModel::loadState()
         settings.setArrayIndex(i);
         const QString url = settings.value(QStringLiteral("url")).toString();
         if (!url.isEmpty()) {
-            tabs.append({ url, false });
+            Tab tab;
+            tab.url = url;
+            tab.isPrivate = false;
+            tab.title = settings.value(QStringLiteral("title")).toString();
+            tab.icon = settings.value(QStringLiteral("icon")).toString();
+            tab.thumbPath = settings.value(QStringLiteral("thumbPath")).toString();
+            tabs.append(tab);
         }
     }
     settings.endArray();

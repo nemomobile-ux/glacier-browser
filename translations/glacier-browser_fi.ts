@@ -199,6 +199,12 @@
         <source>Proceed anyway</source>
         <translation>Jatka silti</translation>
     </message>
+    <message>
+        <location filename="../src/qml/components/WebContentView.qml" line="279"/>
+        <source>Open link in background tab</source>
+        <translation>Avaa linkki taustavälilehteen</translation>
+    </message>
+
 
 
 
@@ -415,6 +421,30 @@
         <source>Close all tabs</source>
         <translation>Sulje kaikki välilehdet</translation>
     </message>
+    <message>
+        <location filename="../src/qml/pages/TabPage.qml" line="69"/>
+        <source>Private</source>
+        <translation>Yksityinen</translation>
+    </message>
+    <message>
+        <location filename="../src/qml/pages/TabPage.qml" line="152"/>
+        <source>Close tab</source>
+        <translation>Sulje välilehti</translation>
+    </message>
+    <message>
+        <location filename="../src/qml/pages/TabPage.qml" line="156"/>
+        <source>Close other tabs</source>
+        <translation>Sulje muut välilehdet</translation>
+    </message>
+    <message>
+        <location filename="../src/qml/pages/TabPage.qml" line="160"/>
+        <source>Duplicate tab</source>
+        <translation>Monista välilehti</translation>
+    </message>
+
+
+
+
 
 
 

@@ -199,6 +199,12 @@
         <source>Proceed anyway</source>
         <translation>Yine de devam et</translation>
     </message>
+    <message>
+        <location filename="../src/qml/components/WebContentView.qml" line="279"/>
+        <source>Open link in background tab</source>
+        <translation>Bağlantıyı arka plan sekmesinde aç</translation>
+    </message>
+
 
 
 
@@ -415,6 +421,30 @@
         <source>Close all tabs</source>
         <translation>Tüm sekmeleri kapat</translation>
     </message>
+    <message>
+        <location filename="../src/qml/pages/TabPage.qml" line="69"/>
+        <source>Private</source>
+        <translation>Gizli</translation>
+    </message>
+    <message>
+        <location filename="../src/qml/pages/TabPage.qml" line="152"/>
+        <source>Close tab</source>
+        <translation>Sekmeyi kapat</translation>
+    </message>
+    <message>
+        <location filename="../src/qml/pages/TabPage.qml" line="156"/>
+        <source>Close other tabs</source>
+        <translation>Diğer sekmeleri kapat</translation>
+    </message>
+    <message>
+        <location filename="../src/qml/pages/TabPage.qml" line="160"/>
+        <source>Duplicate tab</source>
+        <translation>Sekmeyi çoğalt</translation>
+    </message>
+
+
+
+
 
 
 

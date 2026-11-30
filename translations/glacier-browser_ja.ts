@@ -199,6 +199,12 @@
         <source>Proceed anyway</source>
         <translation>それでも続行</translation>
     </message>
+    <message>
+        <location filename="../src/qml/components/WebContentView.qml" line="279"/>
+        <source>Open link in background tab</source>
+        <translation>リンクをバックグラウンドタブで開く</translation>
+    </message>
+
 
 
 
@@ -415,6 +421,30 @@
         <source>Close all tabs</source>
         <translation>すべてのタブを閉じる</translation>
     </message>
+    <message>
+        <location filename="../src/qml/pages/TabPage.qml" line="69"/>
+        <source>Private</source>
+        <translation>プライベート</translation>
+    </message>
+    <message>
+        <location filename="../src/qml/pages/TabPage.qml" line="152"/>
+        <source>Close tab</source>
+        <translation>タブを閉じる</translation>
+    </message>
+    <message>
+        <location filename="../src/qml/pages/TabPage.qml" line="156"/>
+        <source>Close other tabs</source>
+        <translation>他のタブを閉じる</translation>
+    </message>
+    <message>
+        <location filename="../src/qml/pages/TabPage.qml" line="160"/>
+        <source>Duplicate tab</source>
+        <translation>タブを複製</translation>
+    </message>
+
+
+
+
 
 
 

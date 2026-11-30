@@ -199,6 +199,12 @@
         <source>Proceed anyway</source>
         <translation>Continuar mesmo assim</translation>
     </message>
+    <message>
+        <location filename="../src/qml/components/WebContentView.qml" line="279"/>
+        <source>Open link in background tab</source>
+        <translation>Abrir link em aba em segundo plano</translation>
+    </message>
+
 
 
 
@@ -415,6 +421,30 @@
         <source>Close all tabs</source>
         <translation>Fechar todas as abas</translation>
     </message>
+    <message>
+        <location filename="../src/qml/pages/TabPage.qml" line="69"/>
+        <source>Private</source>
+        <translation>Privado</translation>
+    </message>
+    <message>
+        <location filename="../src/qml/pages/TabPage.qml" line="152"/>
+        <source>Close tab</source>
+        <translation>Fechar aba</translation>
+    </message>
+    <message>
+        <location filename="../src/qml/pages/TabPage.qml" line="156"/>
+        <source>Close other tabs</source>
+        <translation>Fechar outras abas</translation>
+    </message>
+    <message>
+        <location filename="../src/qml/pages/TabPage.qml" line="160"/>
+        <source>Duplicate tab</source>
+        <translation>Duplicar aba</translation>
+    </message>
+
+
+
+
 
 
 

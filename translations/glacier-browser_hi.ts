@@ -199,6 +199,12 @@
         <source>Proceed anyway</source>
         <translation>फिर भी आगे बढ़ें</translation>
     </message>
+    <message>
+        <location filename="../src/qml/components/WebContentView.qml" line="279"/>
+        <source>Open link in background tab</source>
+        <translation>लिंक पृष्ठभूमि टैब में खोलें</translation>
+    </message>
+
 
 
 
@@ -415,6 +421,30 @@
         <source>Close all tabs</source>
         <translation>सभी टैब बंद करें</translation>
     </message>
+    <message>
+        <location filename="../src/qml/pages/TabPage.qml" line="69"/>
+        <source>Private</source>
+        <translation>निजी</translation>
+    </message>
+    <message>
+        <location filename="../src/qml/pages/TabPage.qml" line="152"/>
+        <source>Close tab</source>
+        <translation>टैब बंद करें</translation>
+    </message>
+    <message>
+        <location filename="../src/qml/pages/TabPage.qml" line="156"/>
+        <source>Close other tabs</source>
+        <translation>अन्य टैब बंद करें</translation>
+    </message>
+    <message>
+        <location filename="../src/qml/pages/TabPage.qml" line="160"/>
+        <source>Duplicate tab</source>
+        <translation>टैब डुप्लिकेट करें</translation>
+    </message>
+
+
+
+
 
 
 

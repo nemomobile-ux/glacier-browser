@@ -24,6 +24,10 @@ private slots:
     void testDataRoles();
     void testReopenClosedTab();
     void testCloseAllTabs();
+    void testCloseOtherTabs();
+    void testDuplicateTab();
+    void testMoveTab();
+    void testBackgroundTab();
 };
 
 static QTemporaryDir *s_configDir = nullptr;
@@ -174,6 +178,45 @@ void Ut_TabModel::testCloseAllTabs()
     model.closeAllTabs();
     QCOMPARE(model.rowCount(), 1);
     QCOMPARE(model.data(model.index(0), Qt::UserRole).toString(), model.defaultTabUrl());
+}
+
+void Ut_TabModel::testCloseOtherTabs()
+{
+    TabModel model;
+    model.addTab(QStringLiteral("https://a.com"));
+    model.addTab(QStringLiteral("https://b.com"));
+    QCOMPARE(model.rowCount(), 3);
+    model.closeOtherTabs(1);
+    QCOMPARE(model.rowCount(), 1);
+    QCOMPARE(model.data(model.index(0), Qt::UserRole).toString(), QStringLiteral("https://a.com"));
+}
+
+void Ut_TabModel::testDuplicateTab()
+{
+    TabModel model;
+    model.addTab(QStringLiteral("https://a.com"));
+    QCOMPARE(model.rowCount(), 2);
+    model.duplicateTab(1);
+    QCOMPARE(model.rowCount(), 3);
+    QCOMPARE(model.data(model.index(2), Qt::UserRole).toString(), QStringLiteral("https://a.com"));
+}
+
+void Ut_TabModel::testMoveTab()
+{
+    TabModel model;
+    model.addTab(QStringLiteral("https://a.com"));
+    model.addTab(QStringLiteral("https://b.com"));
+    model.moveTab(2, 1);
+    QCOMPARE(model.data(model.index(1), Qt::UserRole).toString(), QStringLiteral("https://b.com"));
+    QCOMPARE(model.data(model.index(2), Qt::UserRole).toString(), QStringLiteral("https://a.com"));
+}
+
+void Ut_TabModel::testBackgroundTab()
+{
+    TabModel model;
+    model.addTab(QStringLiteral("https://a.com"), false, false);
+    QCOMPARE(model.rowCount(), 2);
+    QCOMPARE(model.currentIndex(), 0);
 }
 
 QTEST_MAIN(Ut_TabModel)

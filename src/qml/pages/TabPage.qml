@@ -3,71 +3,164 @@ import Nemo
 import Nemo.Controls
 
 Page {
+    id: tabPage
 
     property var repeaterObject: null
 
     headerTools: HeaderToolsLayout {
         id: tools
         title: qsTr("Tabs")
-        showBackButton: tabModel.rowCount === 0; // user should always choose the page he want to go
-//        tools: [
-//            ToolButton {
-//                iconSource: "image://theme/plus"
-//                onClicked: {
-//                    console.log("add empty tab")
-//                    tabModel.addTab("https://nemomobile.net");
-//                    if (stackView) {
-//                        stackView.pop()
-//                    }
-
-//                }
-//            }
-//        ]
+        showBackButton: tabModel.rowCount === 0
     }
 
-
-    ListView {
-        id: tabsView
+    GridView {
+        id: tabsGrid
         model: tabModel
         clip: true
-        section.property: ""
-        section.delegate: Item { width: 0; height: 0 }
-        Component.onCompleted: section.property = ""
+        cellWidth: width > Theme.itemWidthExtraLarge * 4 ? width / 3 : width / 2
+        cellHeight: Theme.itemHeightExtraLarge * 3
 
         anchors {
             top: parent.top
             left: parent.left
             right: parent.right
             bottom: newTabButtons.top
+            margins: Theme.itemSpacingSmall
             bottomMargin: Theme.itemSpacingLarge
         }
 
-        delegate: ListViewItemWithActions {
-            label: ((repeaterObject !== null) && (repeaterObject.itemAt(index) !== null) && repeaterObject.itemAt(index).title.length > 0)
-                   ? ((model.isPrivate ? qsTr("Private: ") : "") + repeaterObject.itemAt(index).title)
-                   : ((model.isPrivate ? qsTr("Private: ") : "") + url)
-            showNext: false
-            icon: ((repeaterObject !== null) && (repeaterObject.itemAt(index) !== null)) ? repeaterObject.itemAt(index).icon : ""
-            iconVisible: true
-            iconColorized: false
-            width: (parent != null) ? parent.width : 0
-            height: Theme.itemHeightLarge
+        delegate: Item {
+            width: tabsGrid.cellWidth
+            height: tabsGrid.cellHeight
 
-            onClicked: {
-                tabModel.currentIndex = index
-                if (stackView) {
-                    stackView.pop()
-                }
-            }
+            Rectangle {
+                anchors.fill: parent
+                anchors.margins: Theme.itemSpacingSmall
+                radius: Theme.dp(4)
+                color: Theme.backgroundAccentColor
+                border.color: index === tabModel.currentIndex ? Theme.accentColor : "transparent"
+                border.width: Theme.dp(2)
 
-            actions: [
-                ActionButton {
-                    iconSource: "image://theme/times"
-                    onClicked: {
-                        tabModel.removeTab(index)
+                Rectangle {
+                    id: previewArea
+                    anchors {
+                        left: parent.left
+                        right: parent.right
+                        top: parent.top
+                        margins: Theme.itemSpacingSmall
+                    }
+                    height: parent.height - infoArea.height - Theme.itemSpacingSmall * 3
+                    color: Theme.backgroundColor
+                    radius: Theme.dp(2)
+                    clip: true
+
+                    Image {
+                        anchors.centerIn: parent
+                        width: Theme.itemHeightExtraLarge
+                        height: Theme.itemHeightExtraLarge
+                        source: ((repeaterObject !== null) && (repeaterObject.itemAt(index) !== null)) ? repeaterObject.itemAt(index).icon : ""
+                        fillMode: Image.PreserveAspectFit
+                        opacity: 0.5
+                    }
+
+                    Label {
+                        anchors.centerIn: parent
+                        visible: model.isPrivate
+                        text: qsTr("Private")
+                        font.pixelSize: Theme.fontSizeSmall
                     }
                 }
-            ]
+
+                Column {
+                    id: infoArea
+                    anchors {
+                        left: parent.left
+                        right: parent.right
+                        bottom: parent.bottom
+                        margins: Theme.itemSpacingSmall
+                    }
+                    spacing: Theme.itemSpacingSmall / 2
+
+                    Label {
+                        width: parent.width
+                        elide: Text.ElideRight
+                        font.pixelSize: Theme.fontSizeSmall
+                        text: {
+                            var t = ((repeaterObject !== null) && (repeaterObject.itemAt(index) !== null)) ? repeaterObject.itemAt(index).title : ""
+                            return t.length > 0 ? t : url
+                        }
+                    }
+
+                    Label {
+                        width: parent.width
+                        elide: Text.ElideMiddle
+                        font.pixelSize: Theme.fontSizeTiny
+                        opacity: 0.7
+                        text: url
+                    }
+                }
+
+                MouseArea {
+                    anchors.fill: parent
+                    onClicked: {
+                        tabModel.currentIndex = index
+                        if (stackView) stackView.pop()
+                    }
+                    onPressAndHold: tabActionMenu.open(index)
+                }
+
+                Image {
+                    id: closeIcon
+                    anchors {
+                        top: parent.top
+                        right: parent.right
+                        margins: Theme.itemSpacingSmall
+                    }
+                    width: Theme.itemHeightExtraSmall
+                    height: Theme.itemHeightExtraSmall
+                    source: "image://theme/times"
+                    MouseArea {
+                        anchors.fill: parent
+                        onClicked: tabModel.removeTab(index)
+                    }
+                }
+            }
+        }
+    }
+
+    Rectangle {
+        id: tabActionMenu
+        property int tabIndex: -1
+        function open(idx) { tabIndex = idx; visible = true }
+        anchors.fill: parent
+        visible: false
+        color: "#80000000"
+        z: 10
+        MouseArea { anchors.fill: parent; onClicked: tabActionMenu.visible = false }
+        Rectangle {
+            width: parent.width - Theme.itemSpacingLarge * 2
+            height: menuCol.height + Theme.itemSpacingLarge * 2
+            anchors.centerIn: parent
+            color: Theme.backgroundColor
+            radius: Theme.dp(4)
+            Column {
+                id: menuCol
+                width: parent.width - Theme.itemSpacingLarge * 2
+                anchors.centerIn: parent
+                spacing: Theme.itemSpacingLarge
+                Label {
+                    width: parent.width; text: qsTr("Close tab")
+                    MouseArea { anchors.fill: parent; onClicked: { tabModel.removeTab(tabActionMenu.tabIndex); tabActionMenu.visible = false } }
+                }
+                Label {
+                    width: parent.width; text: qsTr("Close other tabs")
+                    MouseArea { anchors.fill: parent; onClicked: { tabModel.closeOtherTabs(tabActionMenu.tabIndex); tabActionMenu.visible = false } }
+                }
+                Label {
+                    width: parent.width; text: qsTr("Duplicate tab")
+                    MouseArea { anchors.fill: parent; onClicked: { tabModel.duplicateTab(tabActionMenu.tabIndex); tabActionMenu.visible = false } }
+                }
+            }
         }
     }
 
@@ -114,9 +207,7 @@ Page {
                             ? searchEngineModel.defaultHomeUrl()
                             : "https://duckduckgo.com"
                     tabModel.addTab(homeUrl, false)
-                    if (stackView) {
-                        stackView.pop()
-                    }
+                    if (stackView) stackView.pop()
                 }
             }
 
@@ -128,9 +219,7 @@ Page {
                             ? searchEngineModel.defaultHomeUrl()
                             : "https://duckduckgo.com"
                     tabModel.addTab(homeUrl, true)
-                    if (stackView) {
-                        stackView.pop()
-                    }
+                    if (stackView) stackView.pop()
                 }
             }
         }
@@ -139,10 +228,7 @@ Page {
     Connections {
         target: tabModel
         function onRowCountChanged() {
-            if (tabModel.rowCount === 0 && stackView) {
-                stackView.pop()
-            }
+            if (tabModel.rowCount === 0 && stackView) stackView.pop()
         }
     }
-
 }

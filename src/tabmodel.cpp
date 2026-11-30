@@ -14,7 +14,7 @@ TabModel::TabModel(QObject* parent)
 
 TabModel::~TabModel() = default;
 
-void TabModel::addTab(QString url, bool isPrivate)
+void TabModel::addTab(QString url, bool isPrivate, bool activate)
 {
     if (url.isEmpty()) {
         return;
@@ -26,8 +26,11 @@ void TabModel::addTab(QString url, bool isPrivate)
     endInsertRows();
 
     emit rowCountChanged();
-    setCurrentIndex(newIndex);
-    saveState();
+    if (activate || m_currentIndex < 0) {
+        setCurrentIndex(newIndex);
+    } else {
+        saveState();
+    }
 }
 
 void TabModel::removeTab(int idx)
@@ -93,6 +96,63 @@ void TabModel::reopenLastTab()
     const Tab tab = m_closedTabs.takeFirst();
     emit canReopenTabChanged();
     addTab(tab.url, tab.isPrivate);
+}
+
+void TabModel::closeOtherTabs(int idx)
+{
+    if (idx < 0 || idx >= m_tabList.count() || m_tabList.count() <= 1) {
+        return;
+    }
+
+    for (int i = m_tabList.count() - 1; i >= 0; --i) {
+        if (i == idx) continue;
+        const Tab closed = m_tabList.at(i);
+        if (!closed.isPrivate) {
+            m_closedTabs.prepend(closed);
+        }
+    }
+    while (m_closedTabs.count() > 10) m_closedTabs.removeLast();
+    emit canReopenTabChanged();
+
+    const Tab keep = m_tabList.at(idx);
+    beginResetModel();
+    m_tabList.clear();
+    m_tabList.append(keep);
+    m_currentIndex = 0;
+    endResetModel();
+    emit rowCountChanged();
+    emit currentIndexChanged(m_currentIndex);
+    saveState();
+}
+
+void TabModel::duplicateTab(int idx)
+{
+    if (idx < 0 || idx >= m_tabList.count()) {
+        return;
+    }
+    const Tab tab = m_tabList.at(idx);
+    addTab(tab.url, tab.isPrivate, true);
+}
+
+void TabModel::moveTab(int from, int to)
+{
+    if (from < 0 || from >= m_tabList.count() || to < 0 || to >= m_tabList.count() || from == to) {
+        return;
+    }
+    const int dest = to > from ? to + 1 : to;
+    beginMoveRows(QModelIndex(), from, from, QModelIndex(), dest);
+    m_tabList.move(from, to);
+    endMoveRows();
+
+    if (m_currentIndex == from) {
+        m_currentIndex = to;
+    } else if (from < m_currentIndex && to >= m_currentIndex) {
+        m_currentIndex -= 1;
+    } else if (from > m_currentIndex && to <= m_currentIndex) {
+        m_currentIndex += 1;
+    }
+    emit currentIndexChanged(m_currentIndex);
+    saveState();
 }
 
 void TabModel::closeAllTabs()

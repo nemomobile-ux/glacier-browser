@@ -271,13 +271,19 @@ Item {
                     width: parent.width
                     visible: webWrapper.contextLinkUrl.length > 0
                     text: qsTr("Open link in new tab")
-                    MouseArea { anchors.fill: parent; onClicked: { tabModel.addTab(webWrapper.contextLinkUrl, false); webWrapper.contextMenuVisible = false } }
+                    MouseArea { anchors.fill: parent; onClicked: { tabModel.addTab(webWrapper.contextLinkUrl, false, true); webWrapper.contextMenuVisible = false } }
+                }
+                Label {
+                    width: parent.width
+                    visible: webWrapper.contextLinkUrl.length > 0
+                    text: qsTr("Open link in background tab")
+                    MouseArea { anchors.fill: parent; onClicked: { tabModel.addTab(webWrapper.contextLinkUrl, false, false); webWrapper.contextMenuVisible = false } }
                 }
                 Label {
                     width: parent.width
                     visible: webWrapper.contextLinkUrl.length > 0
                     text: qsTr("Open link in private tab")
-                    MouseArea { anchors.fill: parent; onClicked: { tabModel.addTab(webWrapper.contextLinkUrl, true); webWrapper.contextMenuVisible = false } }
+                    MouseArea { anchors.fill: parent; onClicked: { tabModel.addTab(webWrapper.contextLinkUrl, true, true); webWrapper.contextMenuVisible = false } }
                 }
                 Label {
                     width: parent.width

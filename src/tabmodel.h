@@ -20,8 +20,11 @@ public:
     explicit TabModel(QObject* parent = nullptr);
     ~TabModel() override;
 
-    Q_INVOKABLE void addTab(QString url, bool isPrivate = false);
+    Q_INVOKABLE void addTab(QString url, bool isPrivate = false, bool activate = true);
     Q_INVOKABLE void removeTab(int idx);
+    Q_INVOKABLE void closeOtherTabs(int idx);
+    Q_INVOKABLE void duplicateTab(int idx);
+    Q_INVOKABLE void moveTab(int from, int to);
     Q_INVOKABLE void changeTab(int idx, QString url);
     Q_INVOKABLE void reopenLastTab();
     Q_INVOKABLE void closeAllTabs();

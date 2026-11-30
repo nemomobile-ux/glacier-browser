@@ -30,16 +30,22 @@ Page {
         }
 
         delegate: Item {
+            id: delegateRoot
             width: tabsGrid.cellWidth
             height: tabsGrid.cellHeight
 
+            property bool held: false
+
             Rectangle {
+                id: tileRect
                 anchors.fill: parent
                 anchors.margins: Theme.itemSpacingSmall
                 radius: Theme.dp(4)
                 color: Theme.backgroundAccentColor
                 border.color: index === tabModel.currentIndex ? Theme.accentColor : "transparent"
                 border.width: Theme.dp(2)
+                opacity: dragArea.drag.active ? 0.7 : 1.0
+                scale: dragArea.drag.active ? 1.03 : 1.0
 
                 Rectangle {
                     id: previewArea
@@ -66,7 +72,15 @@ Page {
                         anchors.centerIn: parent
                         width: Theme.itemHeightExtraLarge
                         height: Theme.itemHeightExtraLarge
-                        source: ((repeaterObject !== null) && (repeaterObject.itemAt(index) !== null)) ? repeaterObject.itemAt(index).icon : ""
+                        source: {
+                            if (model.icon && model.icon.length > 0) return model.icon
+                            if (repeaterObject !== null && repeaterObject.itemAt(index) !== null) {
+                                var it = repeaterObject.itemAt(index)
+                                var view = it.item ? it.item : it
+                                return view.icon ? view.icon : ""
+                            }
+                            return ""
+                        }
                         fillMode: Image.PreserveAspectFit
                         opacity: 0.5
                         visible: !(model.thumbPath && model.thumbPath.length > 0)
@@ -94,7 +108,15 @@ Page {
                         width: parent.width
                         elide: Text.ElideRight
                         font.pixelSize: Theme.fontSizeSmall
-                        text: (model.title && model.title.length > 0) ? model.title : ((repeaterObject !== null && repeaterObject.itemAt(index) !== null && repeaterObject.itemAt(index).title.length > 0) ? repeaterObject.itemAt(index).title : url)
+                        text: {
+                            if (model.title && model.title.length > 0) return model.title
+                            if (repeaterObject !== null && repeaterObject.itemAt(index) !== null) {
+                                var it = repeaterObject.itemAt(index)
+                                var view = it.item ? it.item : it
+                                return (view.title && view.title.length > 0) ? view.title : url
+                            }
+                            return url
+                        }
                     }
 
                     Label {
@@ -107,12 +129,54 @@ Page {
                 }
 
                 MouseArea {
+                    id: dragArea
                     anchors.fill: parent
+                    pressAndHoldInterval: 400
+                    drag.target: held ? tileRect : undefined
+                    drag.axis: Drag.XAndYAxis
+
                     onClicked: {
-                        tabModel.currentIndex = index
-                        if (stackView) stackView.pop()
+                        if (!delegateRoot.held) {
+                            tabModel.currentIndex = index
+                            if (stackView) stackView.pop()
+                        }
                     }
-                    onPressAndHold: tabActionMenu.open(index)
+
+                    onPressAndHold: {
+                        delegateRoot.held = true
+                        tileRect.z = 100
+                    }
+
+                    onReleased: {
+                        if (delegateRoot.held) {
+                            delegateRoot.held = false
+                            tileRect.z = 0
+                            tileRect.x = 0
+                            tileRect.y = 0
+                            var center = delegateRoot.mapToItem(tabsGrid.contentItem, delegateRoot.width / 2, delegateRoot.height / 2)
+                            var targetIndex = tabsGrid.indexAt(center.x, center.y)
+                            if (targetIndex >= 0 && targetIndex !== index) {
+                                tabModel.moveTab(index, targetIndex)
+                            }
+                        }
+                    }
+                }
+
+                Image {
+                    id: menuIcon
+                    anchors {
+                        top: parent.top
+                        left: parent.left
+                        margins: Theme.itemSpacingSmall
+                    }
+                    width: Theme.itemHeightExtraSmall
+                    height: Theme.itemHeightExtraSmall
+                    source: "image://theme/menu"
+                    z: 2
+                    MouseArea {
+                        anchors.fill: parent
+                        onClicked: tabActionMenu.open(index)
+                    }
                 }
 
                 Image {
@@ -125,6 +189,7 @@ Page {
                     width: Theme.itemHeightExtraSmall
                     height: Theme.itemHeightExtraSmall
                     source: "image://theme/times"
+                    z: 2
                     MouseArea {
                         anchors.fill: parent
                         onClicked: tabModel.removeTab(index)

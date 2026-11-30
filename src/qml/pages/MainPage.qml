@@ -168,34 +168,56 @@ Page {
 
         model: tabModel
 
-        delegate: WebContentView {
-            id: webContent
+        delegate: Loader {
+            id: tabLoader
             width: tabRepeater.width
             height: tabRepeater.height
             anchors.top: findBar.bottom
-            url: model.url
-            tabIndex: index
-            isPrivate: model.isPrivate
-            webProfile: model.isPrivate && typeof privateProfile !== "undefined" ? privateProfile : WebEngineProfile.defaultProfile
+            active: index === tabModel.currentIndex || hasBeenActive
             visible: index === tabModel.currentIndex
-            onFindRequested: {
-                mainPage.findVisible = true
-                findField.forceActiveFocus()
+
+            property bool hasBeenActive: index === tabModel.currentIndex
+            property string tabUrl: model.url
+            property bool tabPrivate: model.isPrivate
+
+            Connections {
+                target: tabModel
+                function onCurrentIndexChanged(idx) {
+                    if (index === idx) tabLoader.hasBeenActive = true
+                }
             }
-            onBookmarkRequested: function(url, title, icon) {
-                pageStack.push(Qt.resolvedUrl("Bookmarks.qml"), {
-                    bookmarksModel: bookmarksModel,
-                    addUrl: url,
-                    addTitle: title,
-                    addIcon: icon
-                })
+
+            sourceComponent: WebContentView {
+                id: webContent
+                width: tabLoader.width
+                height: tabLoader.height
+                url: model.url
+                tabIndex: index
+                isPrivate: model.isPrivate
+                webProfile: model.isPrivate && typeof privateProfile !== "undefined" ? privateProfile : WebEngineProfile.defaultProfile
+                onFindRequested: {
+                    mainPage.findVisible = true
+                    findField.forceActiveFocus()
+                }
+                onBookmarkRequested: function(url, title, icon) {
+                    pageStack.push(Qt.resolvedUrl("Bookmarks.qml"), {
+                        bookmarksModel: bookmarksModel,
+                        addUrl: url,
+                        addTitle: title,
+                        addIcon: icon
+                    })
+                }
             }
         }
     }
 
     Binding {
         target: addressLine; property: "addressLineText";
-        value: (tabRepeater.itemAt(tabModel.currentIndex) !== null) ?  tabRepeater.itemAt(tabModel.currentIndex).url : '';
+        value: {
+            var ldr = tabRepeater.itemAt(tabModel.currentIndex)
+            if (ldr && ldr.item) return ldr.item.url
+            return (tabModel.currentIndex >= 0) ? tabModel.data(tabModel.index(tabModel.currentIndex, 0), 256) : ''
+        }
     }
 
     Binding {

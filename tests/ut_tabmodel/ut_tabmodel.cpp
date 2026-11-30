@@ -1,12 +1,11 @@
-#include <QtTest/QtTest>
 #include <QSettings>
 #include <QSignalSpy>
 #include <QTemporaryDir>
+#include <QtTest/QtTest>
 
 #include "tabmodel.h"
 
-class Ut_TabModel : public QObject
-{
+class Ut_TabModel : public QObject {
     Q_OBJECT
 
 private slots:
@@ -30,9 +29,10 @@ private slots:
     void testBackgroundTab();
     void testCloseTabsToSides();
     void testTabMeta();
+    void testClosedTabsPersistence();
 };
 
-static QTemporaryDir *s_configDir = nullptr;
+static QTemporaryDir* s_configDir = nullptr;
 
 void Ut_TabModel::initTestCase()
 {
@@ -243,6 +243,23 @@ void Ut_TabModel::testTabMeta()
     model.setTabMeta(1, QStringLiteral("Title"), QStringLiteral("icon.png"));
     QCOMPARE(model.data(model.index(1), Qt::UserRole + 2).toString(), QStringLiteral("Title"));
     QCOMPARE(model.data(model.index(1), Qt::UserRole + 3).toString(), QStringLiteral("icon.png"));
+}
+
+void Ut_TabModel::testClosedTabsPersistence()
+{
+    {
+        TabModel model;
+        model.addTab(QStringLiteral("https://a.com"));
+        model.addTab(QStringLiteral("https://b.com"));
+        model.removeTab(2);
+        QVERIFY(model.canReopenTab());
+    }
+    {
+        TabModel model;
+        QVERIFY(model.canReopenTab());
+        model.reopenLastTab();
+        QCOMPARE(model.data(model.index(model.rowCount() - 1), Qt::UserRole).toString(), QStringLiteral("https://b.com"));
+    }
 }
 
 QTEST_MAIN(Ut_TabModel)

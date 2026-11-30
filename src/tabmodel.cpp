@@ -47,7 +47,8 @@ void TabModel::removeTab(int idx)
     const Tab closed = m_tabList.at(idx);
     if (!closed.isPrivate) {
         m_closedTabs.prepend(closed);
-        while (m_closedTabs.count() > 10) m_closedTabs.removeLast();
+        while (m_closedTabs.count() > 10)
+            m_closedTabs.removeLast();
         emit canReopenTabChanged();
     }
 
@@ -110,13 +111,15 @@ void TabModel::closeOtherTabs(int idx)
     }
 
     for (int i = m_tabList.count() - 1; i >= 0; --i) {
-        if (i == idx) continue;
+        if (i == idx)
+            continue;
         const Tab closed = m_tabList.at(i);
         if (!closed.isPrivate) {
             m_closedTabs.prepend(closed);
         }
     }
-    while (m_closedTabs.count() > 10) m_closedTabs.removeLast();
+    while (m_closedTabs.count() > 10)
+        m_closedTabs.removeLast();
     emit canReopenTabChanged();
 
     const Tab keep = m_tabList.at(idx);
@@ -137,15 +140,18 @@ void TabModel::closeTabsToLeft(int idx)
     }
     for (int i = idx - 1; i >= 0; --i) {
         const Tab closed = m_tabList.at(i);
-        if (!closed.isPrivate) m_closedTabs.prepend(closed);
+        if (!closed.isPrivate)
+            m_closedTabs.prepend(closed);
     }
-    while (m_closedTabs.count() > 10) m_closedTabs.removeLast();
+    while (m_closedTabs.count() > 10)
+        m_closedTabs.removeLast();
     emit canReopenTabChanged();
 
     beginResetModel();
     m_tabList = m_tabList.mid(idx);
     m_currentIndex = 0;
-    if (m_currentIndex >= m_tabList.count()) m_currentIndex = m_tabList.count() - 1;
+    if (m_currentIndex >= m_tabList.count())
+        m_currentIndex = m_tabList.count() - 1;
     endResetModel();
     emit rowCountChanged();
     emit currentIndexChanged(m_currentIndex);
@@ -159,14 +165,17 @@ void TabModel::closeTabsToRight(int idx)
     }
     for (int i = m_tabList.count() - 1; i > idx; --i) {
         const Tab closed = m_tabList.at(i);
-        if (!closed.isPrivate) m_closedTabs.prepend(closed);
+        if (!closed.isPrivate)
+            m_closedTabs.prepend(closed);
     }
-    while (m_closedTabs.count() > 10) m_closedTabs.removeLast();
+    while (m_closedTabs.count() > 10)
+        m_closedTabs.removeLast();
     emit canReopenTabChanged();
 
     beginResetModel();
     m_tabList = m_tabList.mid(0, idx + 1);
-    if (m_currentIndex >= m_tabList.count()) m_currentIndex = m_tabList.count() - 1;
+    if (m_currentIndex >= m_tabList.count())
+        m_currentIndex = m_tabList.count() - 1;
     endResetModel();
     emit rowCountChanged();
     emit currentIndexChanged(m_currentIndex);
@@ -246,6 +255,16 @@ void TabModel::closeAllTabs()
     if (m_tabList.isEmpty()) {
         return;
     }
+    for (int i = m_tabList.count() - 1; i >= 0; --i) {
+        const Tab& closed = m_tabList.at(i);
+        if (!closed.isPrivate) {
+            m_closedTabs.prepend(closed);
+        }
+    }
+    while (m_closedTabs.count() > 10)
+        m_closedTabs.removeLast();
+    emit canReopenTabChanged();
+
     beginResetModel();
     m_tabList.clear();
     m_currentIndex = -1;
@@ -334,6 +353,16 @@ void TabModel::saveState()
         savedCurrentIndex = qBound(0, m_currentIndex, savedIndex - 1);
     }
     settings.setValue(QStringLiteral("currentTabIndex"), savedCurrentIndex);
+
+    settings.beginWriteArray(QStringLiteral("closedTabs"));
+    const int closedCount = qMin(m_closedTabs.count(), 10);
+    for (int i = 0; i < closedCount; ++i) {
+        settings.setArrayIndex(i);
+        settings.setValue(QStringLiteral("url"), m_closedTabs.at(i).url);
+        settings.setValue(QStringLiteral("title"), m_closedTabs.at(i).title);
+        settings.setValue(QStringLiteral("icon"), m_closedTabs.at(i).icon);
+    }
+    settings.endArray();
 }
 
 void TabModel::loadState()
@@ -357,6 +386,21 @@ void TabModel::loadState()
     }
     settings.endArray();
 
+    const int closedSize = settings.beginReadArray(QStringLiteral("closedTabs"));
+    m_closedTabs.clear();
+    for (int i = 0; i < closedSize && i < 10; ++i) {
+        settings.setArrayIndex(i);
+        Tab tab;
+        tab.url = settings.value(QStringLiteral("url")).toString();
+        tab.title = settings.value(QStringLiteral("title")).toString();
+        tab.icon = settings.value(QStringLiteral("icon")).toString();
+        tab.isPrivate = false;
+        if (!tab.url.isEmpty()) {
+            m_closedTabs.append(tab);
+        }
+    }
+    settings.endArray();
+
     if (tabs.isEmpty()) {
         tabs.append({ m_defaultTabUrl.isEmpty() ? QStringLiteral("https://duckduckgo.com") : m_defaultTabUrl, false });
     }
@@ -365,6 +409,7 @@ void TabModel::loadState()
     m_tabList = tabs;
     m_currentIndex = qBound(0, settings.value(QStringLiteral("currentTabIndex"), 0).toInt(), m_tabList.count() - 1);
     endResetModel();
+    emit canReopenTabChanged();
 
     saveState();
 }

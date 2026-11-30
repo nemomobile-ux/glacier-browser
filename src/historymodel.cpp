@@ -11,6 +11,7 @@ HistoryModel::HistoryModel(QObject* parent)
 {
     hash.insert(Qt::UserRole, QByteArray("title"));
     hash.insert(Qt::UserRole + 1, QByteArray("url"));
+    hash.insert(Qt::UserRole + 2, QByteArray("timestamp"));
 }
 
 QVariant HistoryModel::data(const QModelIndex& index, int role) const
@@ -25,6 +26,8 @@ QVariant HistoryModel::data(const QModelIndex& index, int role) const
         return item.title;
     case Qt::UserRole + 1:
         return item.url;
+    case Qt::UserRole + 2:
+        return item.timestamp;
     default:
         return QVariant();
     }
@@ -60,9 +63,9 @@ void HistoryModel::p_setHistorySearch(QString historySearch)
     m_historySearchResult.clear();
 
     QSqlQuery query(DbAdapter::instance().database());
-    query.prepare(QStringLiteral("SELECT DISTINCT title, url FROM history "
+    query.prepare(QStringLiteral("SELECT title, url, timestamp FROM history "
                                  "WHERE `title` LIKE :pattern OR `url` LIKE :pattern "
-                                 "ORDER BY id DESC"));
+                                 "ORDER BY timestamp DESC, id DESC"));
     query.bindValue(QStringLiteral(":pattern"), QStringLiteral("%") + historySearch + QStringLiteral("%"));
 
     if (!query.exec()) {
@@ -72,6 +75,7 @@ void HistoryModel::p_setHistorySearch(QString historySearch)
             HistoryItem item;
             item.title = query.value(0).toString();
             item.url = query.value(1).toString();
+            item.timestamp = query.value(2).toLongLong();
             m_historySearchResult.append(item);
         }
     }
@@ -122,6 +126,9 @@ void HistoryModel::removeFromHistory(QString url)
                 endRemoveRows();
             }
         }
+        if (m_historySearchResult.isEmpty()) {
+            reload();
+        }
     }
 }
 
@@ -130,6 +137,40 @@ void HistoryModel::searchClear()
     if (m_historySearchResult.isEmpty()) {
         return;
     }
+    beginResetModel();
+    m_historySearchResult.clear();
+    endResetModel();
+}
+
+void HistoryModel::reload()
+{
+    beginResetModel();
+    m_historySearchResult.clear();
+
+    QSqlQuery query(DbAdapter::instance().database());
+    if (!query.exec(QStringLiteral("SELECT title, url, timestamp FROM history ORDER BY timestamp DESC, id DESC"))) {
+        qWarning() << "Failed to load history:" << query.lastError().text();
+    } else {
+        while (query.next()) {
+            HistoryItem item;
+            item.title = query.value(0).toString();
+            item.url = query.value(1).toString();
+            item.timestamp = query.value(2).toLongLong();
+            m_historySearchResult.append(item);
+        }
+    }
+
+    endResetModel();
+}
+
+void HistoryModel::clearHistory()
+{
+    QSqlQuery query(DbAdapter::instance().database());
+    if (!query.exec(QStringLiteral("DELETE FROM history"))) {
+        qWarning() << "Failed to clear history:" << query.lastError().text();
+        return;
+    }
+
     beginResetModel();
     m_historySearchResult.clear();
     endResetModel();

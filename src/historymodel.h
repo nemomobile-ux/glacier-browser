@@ -11,6 +11,7 @@ class HistoryModel : public QAbstractListModel {
     struct HistoryItem {
         QString title;
         QString url;
+        qint64 timestamp = 0;
     };
 
 public:
@@ -18,7 +19,9 @@ public:
 
     Q_INVOKABLE void insertToHistory(QString url, QString title);
     Q_INVOKABLE void removeFromHistory(QString url);
+    Q_INVOKABLE void clearHistory();
     Q_INVOKABLE void searchClear();
+    Q_INVOKABLE void reload();
 
     QVariant data(const QModelIndex& index, int role = Qt::DisplayRole) const override;
     QHash<int, QByteArray> roleNames() const override { return hash; }

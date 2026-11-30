@@ -31,7 +31,18 @@ Page {
             showNext: false
             iconVisible: false
 
+            onClicked: {
+                if (isFinished && state === 2) {
+                    Qt.openUrlExternally("file://" + downloadDirectory + "/" + fileName)
+                }
+            }
+
             actions: [
+                ActionButton {
+                    iconSource: "image://theme/folder"
+                    visible: isFinished && state === 2
+                    onClicked: Qt.openUrlExternally("file://" + downloadDirectory)
+                },
                 ActionButton {
                     iconSource: isPaused ? "image://theme/play" : "image://theme/pause"
                     visible: !isFinished

@@ -351,6 +351,18 @@
         <source>New private tab</source>
         <translation>Nowa karta prywatna</translation>
     </message>
+    <message>
+        <location filename="../src/qml/pages/TabPage.qml" line="90"/>
+        <source>Reopen closed tab</source>
+        <translation>Otwórz ponownie zamkniętą kartę</translation>
+    </message>
+    <message>
+        <location filename="../src/qml/pages/TabPage.qml" line="100"/>
+        <source>Close all tabs</source>
+        <translation>Zamknij wszystkie karty</translation>
+    </message>
+
+
 
 
 

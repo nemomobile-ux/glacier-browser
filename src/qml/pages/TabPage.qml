@@ -71,7 +71,7 @@ Page {
         }
     }
 
-    Row {
+    Column {
         id: newTabButtons
         anchors {
             left: parent.left
@@ -79,32 +79,58 @@ Page {
             bottom: parent.bottom
             margins: Theme.itemSpacingLarge
         }
-        spacing: Theme.itemSpacingLarge
+        spacing: Theme.itemSpacingSmall
 
-        Button {
-            width: (parent.width - Theme.itemSpacingLarge) / 2
-            text: qsTr("New tab")
-            onClicked: {
-                var homeUrl = (typeof searchEngineModel !== "undefined" && searchEngineModel.defaultHomeUrl)
-                        ? searchEngineModel.defaultHomeUrl()
-                        : "https://duckduckgo.com"
-                tabModel.addTab(homeUrl, false)
-                if (stackView) {
-                    stackView.pop()
+        Row {
+            width: parent.width
+            spacing: Theme.itemSpacingLarge
+
+            Button {
+                width: (parent.width - Theme.itemSpacingLarge) / 2
+                text: qsTr("Reopen closed tab")
+                enabled: tabModel.canReopenTab
+                onClicked: {
+                    tabModel.reopenLastTab()
+                    if (stackView) stackView.pop()
                 }
+            }
+
+            Button {
+                width: (parent.width - Theme.itemSpacingLarge) / 2
+                text: qsTr("Close all tabs")
+                onClicked: tabModel.closeAllTabs()
             }
         }
 
-        Button {
-            width: (parent.width - Theme.itemSpacingLarge) / 2
-            text: qsTr("New private tab")
-            onClicked: {
-                var homeUrl = (typeof searchEngineModel !== "undefined" && searchEngineModel.defaultHomeUrl)
-                        ? searchEngineModel.defaultHomeUrl()
-                        : "https://duckduckgo.com"
-                tabModel.addTab(homeUrl, true)
-                if (stackView) {
-                    stackView.pop()
+        Row {
+            width: parent.width
+            spacing: Theme.itemSpacingLarge
+
+            Button {
+                width: (parent.width - Theme.itemSpacingLarge) / 2
+                text: qsTr("New tab")
+                onClicked: {
+                    var homeUrl = (typeof searchEngineModel !== "undefined" && searchEngineModel.defaultHomeUrl)
+                            ? searchEngineModel.defaultHomeUrl()
+                            : "https://duckduckgo.com"
+                    tabModel.addTab(homeUrl, false)
+                    if (stackView) {
+                        stackView.pop()
+                    }
+                }
+            }
+
+            Button {
+                width: (parent.width - Theme.itemSpacingLarge) / 2
+                text: qsTr("New private tab")
+                onClicked: {
+                    var homeUrl = (typeof searchEngineModel !== "undefined" && searchEngineModel.defaultHomeUrl)
+                            ? searchEngineModel.defaultHomeUrl()
+                            : "https://duckduckgo.com"
+                    tabModel.addTab(homeUrl, true)
+                    if (stackView) {
+                        stackView.pop()
+                    }
                 }
             }
         }

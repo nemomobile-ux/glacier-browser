@@ -351,6 +351,18 @@
         <source>New private tab</source>
         <translation>Нова приватна вкладка</translation>
     </message>
+    <message>
+        <location filename="../src/qml/pages/TabPage.qml" line="90"/>
+        <source>Reopen closed tab</source>
+        <translation>Відкрити закриту вкладку знову</translation>
+    </message>
+    <message>
+        <location filename="../src/qml/pages/TabPage.qml" line="100"/>
+        <source>Close all tabs</source>
+        <translation>Закрити всі вкладки</translation>
+    </message>
+
+
 
 
 

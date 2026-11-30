@@ -351,6 +351,18 @@
         <source>New private tab</source>
         <translation>新建隐私标签页</translation>
     </message>
+    <message>
+        <location filename="../src/qml/pages/TabPage.qml" line="90"/>
+        <source>Reopen closed tab</source>
+        <translation>重新打开关闭的标签页</translation>
+    </message>
+    <message>
+        <location filename="../src/qml/pages/TabPage.qml" line="100"/>
+        <source>Close all tabs</source>
+        <translation>关闭所有标签页</translation>
+    </message>
+
+
 
 
 

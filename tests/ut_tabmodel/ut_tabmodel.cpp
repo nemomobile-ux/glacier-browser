@@ -22,6 +22,8 @@ private slots:
     void testPrivateTabNotSaved();
     void testDefaultTabUrl();
     void testDataRoles();
+    void testReopenClosedTab();
+    void testCloseAllTabs();
 };
 
 static QTemporaryDir *s_configDir = nullptr;
@@ -143,6 +145,35 @@ void Ut_TabModel::testDataRoles()
     QCOMPARE(model.data(idx, Qt::UserRole).toString(), QStringLiteral("https://example.com"));
     QCOMPARE(model.data(idx, Qt::UserRole + 1).toBool(), true);
     QVERIFY(!model.data(QModelIndex(), Qt::UserRole).isValid());
+}
+
+void Ut_TabModel::testReopenClosedTab()
+{
+    TabModel model;
+    model.addTab(QStringLiteral("https://example.com"));
+    QCOMPARE(model.rowCount(), 2);
+    QVERIFY(!model.canReopenTab());
+
+    model.removeTab(1);
+    QCOMPARE(model.rowCount(), 1);
+    QVERIFY(model.canReopenTab());
+
+    model.reopenLastTab();
+    QCOMPARE(model.rowCount(), 2);
+    QCOMPARE(model.data(model.index(1), Qt::UserRole).toString(), QStringLiteral("https://example.com"));
+    QVERIFY(!model.canReopenTab());
+}
+
+void Ut_TabModel::testCloseAllTabs()
+{
+    TabModel model;
+    model.addTab(QStringLiteral("https://a.com"));
+    model.addTab(QStringLiteral("https://b.com"));
+    QCOMPARE(model.rowCount(), 3);
+
+    model.closeAllTabs();
+    QCOMPARE(model.rowCount(), 1);
+    QCOMPARE(model.data(model.index(0), Qt::UserRole).toString(), model.defaultTabUrl());
 }
 
 QTEST_MAIN(Ut_TabModel)

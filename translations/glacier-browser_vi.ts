@@ -351,6 +351,18 @@
         <source>New private tab</source>
         <translation>Thẻ riêng tư mới</translation>
     </message>
+    <message>
+        <location filename="../src/qml/pages/TabPage.qml" line="90"/>
+        <source>Reopen closed tab</source>
+        <translation>Mở lại thẻ đã đóng</translation>
+    </message>
+    <message>
+        <location filename="../src/qml/pages/TabPage.qml" line="100"/>
+        <source>Close all tabs</source>
+        <translation>Đóng tất cả các thẻ</translation>
+    </message>
+
+
 
 
 

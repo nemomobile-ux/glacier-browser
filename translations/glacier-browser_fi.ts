@@ -351,6 +351,18 @@
         <source>New private tab</source>
         <translation>Uusi yksityinen välilehti</translation>
     </message>
+    <message>
+        <location filename="../src/qml/pages/TabPage.qml" line="90"/>
+        <source>Reopen closed tab</source>
+        <translation>Avaa suljettu välilehti uudelleen</translation>
+    </message>
+    <message>
+        <location filename="../src/qml/pages/TabPage.qml" line="100"/>
+        <source>Close all tabs</source>
+        <translation>Sulje kaikki välilehdet</translation>
+    </message>
+
+
 
 
 

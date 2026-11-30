@@ -351,6 +351,18 @@
         <source>New private tab</source>
         <translation>새 비공개 탭</translation>
     </message>
+    <message>
+        <location filename="../src/qml/pages/TabPage.qml" line="90"/>
+        <source>Reopen closed tab</source>
+        <translation>닫힌 탭 다시 열기</translation>
+    </message>
+    <message>
+        <location filename="../src/qml/pages/TabPage.qml" line="100"/>
+        <source>Close all tabs</source>
+        <translation>모든 탭 닫기</translation>
+    </message>
+
+
 
 
 

@@ -36,6 +36,13 @@ void TabModel::removeTab(int idx)
         return;
     }
 
+    const Tab closed = m_tabList.at(idx);
+    if (!closed.isPrivate) {
+        m_closedTabs.prepend(closed);
+        while (m_closedTabs.count() > 10) m_closedTabs.removeLast();
+        emit canReopenTabChanged();
+    }
+
     beginRemoveRows(QModelIndex(), idx, idx);
     m_tabList.removeAt(idx);
     endRemoveRows();
@@ -76,6 +83,29 @@ void TabModel::changeTab(int idx, QString url)
     emit dataChanged(modelIndex, modelIndex, { Qt::UserRole });
     emit tabChanged(idx, url);
     saveState();
+}
+
+void TabModel::reopenLastTab()
+{
+    if (m_closedTabs.isEmpty()) {
+        return;
+    }
+    const Tab tab = m_closedTabs.takeFirst();
+    emit canReopenTabChanged();
+    addTab(tab.url, tab.isPrivate);
+}
+
+void TabModel::closeAllTabs()
+{
+    if (m_tabList.isEmpty()) {
+        return;
+    }
+    beginResetModel();
+    m_tabList.clear();
+    m_currentIndex = -1;
+    endResetModel();
+    emit rowCountChanged();
+    addTab(m_defaultTabUrl.isEmpty() ? QStringLiteral("https://duckduckgo.com") : m_defaultTabUrl);
 }
 
 QVariant TabModel::data(const QModelIndex& index, int role) const

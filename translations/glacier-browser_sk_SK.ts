@@ -351,6 +351,18 @@
         <source>New private tab</source>
         <translation>Nová súkromná karta</translation>
     </message>
+    <message>
+        <location filename="../src/qml/pages/TabPage.qml" line="90"/>
+        <source>Reopen closed tab</source>
+        <translation>Znova otvoriť zatvorenú kartu</translation>
+    </message>
+    <message>
+        <location filename="../src/qml/pages/TabPage.qml" line="100"/>
+        <source>Close all tabs</source>
+        <translation>Zatvoriť všetky karty</translation>
+    </message>
+
+
 
 
 

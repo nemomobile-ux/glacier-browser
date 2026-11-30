@@ -351,6 +351,18 @@
         <source>New private tab</source>
         <translation>Nuova scheda privata</translation>
     </message>
+    <message>
+        <location filename="../src/qml/pages/TabPage.qml" line="90"/>
+        <source>Reopen closed tab</source>
+        <translation>Riapri scheda chiusa</translation>
+    </message>
+    <message>
+        <location filename="../src/qml/pages/TabPage.qml" line="100"/>
+        <source>Close all tabs</source>
+        <translation>Chiudi tutte le schede</translation>
+    </message>
+
+
 
 
 

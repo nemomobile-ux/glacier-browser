@@ -351,6 +351,18 @@
         <source>New private tab</source>
         <translation>Neuer privater Tab</translation>
     </message>
+    <message>
+        <location filename="../src/qml/pages/TabPage.qml" line="90"/>
+        <source>Reopen closed tab</source>
+        <translation>Geschlossenen Tab wieder öffnen</translation>
+    </message>
+    <message>
+        <location filename="../src/qml/pages/TabPage.qml" line="100"/>
+        <source>Close all tabs</source>
+        <translation>Alle Tabs schließen</translation>
+    </message>
+
+
 
 
 

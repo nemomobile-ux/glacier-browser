@@ -351,6 +351,18 @@
         <source>New private tab</source>
         <translation>علامة تبويب خاصة جديدة</translation>
     </message>
+    <message>
+        <location filename="../src/qml/pages/TabPage.qml" line="90"/>
+        <source>Reopen closed tab</source>
+        <translation>إعادة فتح علامة التبويب المغلقة</translation>
+    </message>
+    <message>
+        <location filename="../src/qml/pages/TabPage.qml" line="100"/>
+        <source>Close all tabs</source>
+        <translation>إغلاق جميع علامات التبويب</translation>
+    </message>
+
+
 
 
 

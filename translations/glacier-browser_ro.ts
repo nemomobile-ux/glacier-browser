@@ -18,12 +18,38 @@
     </message>
 </context>
 <context>
+    <name>HistoryPage</name>
+    <message>
+        <location filename="../src/qml/pages/HistoryPage.qml" line="9"/>
+        <source>History</source>
+        <translation>Istoric</translation>
+    </message>
+    <message>
+        <location filename="../src/qml/pages/HistoryPage.qml" line="54"/>
+        <source>No history</source>
+        <translation>Fără istoric</translation>
+    </message>
+
+</context>
+<context>
     <name>MainPage</name>
     <message>
         <location filename="../src/qml/pages/MainPage.qml" line="12"/>
         <source>Browser</source>
         <translation>Browser</translation>
     </message>
+    <message>
+        <location filename="../src/qml/pages/MainPage.qml" line="84"/>
+        <source>Find on page</source>
+        <translation>Găsește în pagină</translation>
+    </message>
+    <message>
+        <location filename="../src/qml/pages/MainPage.qml" line="93"/>
+        <source>Close</source>
+        <translation>Închide</translation>
+    </message>
+
+
 </context>
 <context>
     <name>WebContentView</name>
@@ -37,6 +63,54 @@
         <source>Reload</source>
         <translation>Reîncarcă</translation>
     </message>
+    <message>
+        <location filename="../src/qml/components/WebContentView.qml" line="178"/>
+        <source>Open link in new tab</source>
+        <translation>Deschide linkul într-o filă nouă</translation>
+    </message>
+    <message>
+        <location filename="../src/qml/components/WebContentView.qml" line="184"/>
+        <source>Open link in private tab</source>
+        <translation>Deschide linkul într-o filă privată</translation>
+    </message>
+    <message>
+        <location filename="../src/qml/components/WebContentView.qml" line="190"/>
+        <source>Copy text</source>
+        <translation>Copiază textul</translation>
+    </message>
+    <message>
+        <location filename="../src/qml/components/WebContentView.qml" line="200"/>
+        <source>Go back</source>
+        <translation>Înapoi</translation>
+    </message>
+    <message>
+        <location filename="../src/qml/components/WebContentView.qml" line="206"/>
+        <source>Go forward</source>
+        <translation>Înainte</translation>
+    </message>
+    <message>
+        <location filename="../src/qml/components/WebContentView.qml" line="260"/>
+        <source>Allow this site to use the requested feature?</source>
+        <translation>Permiteți acestui site să utilizeze funcția solicitată?</translation>
+    </message>
+    <message>
+        <location filename="../src/qml/components/WebContentView.qml" line="267"/>
+        <source>Deny</source>
+        <translation>Refuză</translation>
+    </message>
+    <message>
+        <location filename="../src/qml/components/WebContentView.qml" line="271"/>
+        <source>Allow</source>
+        <translation>Permite</translation>
+    </message>
+
+
+
+
+
+
+
+
 
 </context>
 <context>
@@ -165,6 +239,18 @@
         <source>New tab</source>
         <translation>Filă nouă</translation>
     </message>
+    <message>
+        <location filename="../src/qml/pages/TabPage.qml" line="47"/>
+        <source>Private: </source>
+        <translation>Privat: </translation>
+    </message>
+    <message>
+        <location filename="../src/qml/pages/TabPage.qml" line="100"/>
+        <source>New private tab</source>
+        <translation>Filă privată nouă</translation>
+    </message>
+
+
 
 </context>
 </TS>

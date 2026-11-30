@@ -18,12 +18,38 @@
     </message>
 </context>
 <context>
+    <name>HistoryPage</name>
+    <message>
+        <location filename="../src/qml/pages/HistoryPage.qml" line="9"/>
+        <source>History</source>
+        <translation>Historique</translation>
+    </message>
+    <message>
+        <location filename="../src/qml/pages/HistoryPage.qml" line="54"/>
+        <source>No history</source>
+        <translation>Aucun historique</translation>
+    </message>
+
+</context>
+<context>
     <name>MainPage</name>
     <message>
         <location filename="../src/qml/pages/MainPage.qml" line="12"/>
         <source>Browser</source>
         <translation>Navigateur</translation>
     </message>
+    <message>
+        <location filename="../src/qml/pages/MainPage.qml" line="84"/>
+        <source>Find on page</source>
+        <translation>Rechercher dans la page</translation>
+    </message>
+    <message>
+        <location filename="../src/qml/pages/MainPage.qml" line="93"/>
+        <source>Close</source>
+        <translation>Fermer</translation>
+    </message>
+
+
 </context>
 <context>
     <name>WebContentView</name>
@@ -37,6 +63,54 @@
         <source>Reload</source>
         <translation>Recharger</translation>
     </message>
+    <message>
+        <location filename="../src/qml/components/WebContentView.qml" line="178"/>
+        <source>Open link in new tab</source>
+        <translation>Ouvrir le lien dans un nouvel onglet</translation>
+    </message>
+    <message>
+        <location filename="../src/qml/components/WebContentView.qml" line="184"/>
+        <source>Open link in private tab</source>
+        <translation>Ouvrir le lien dans un onglet privé</translation>
+    </message>
+    <message>
+        <location filename="../src/qml/components/WebContentView.qml" line="190"/>
+        <source>Copy text</source>
+        <translation>Copier le texte</translation>
+    </message>
+    <message>
+        <location filename="../src/qml/components/WebContentView.qml" line="200"/>
+        <source>Go back</source>
+        <translation>Retour</translation>
+    </message>
+    <message>
+        <location filename="../src/qml/components/WebContentView.qml" line="206"/>
+        <source>Go forward</source>
+        <translation>Avancer</translation>
+    </message>
+    <message>
+        <location filename="../src/qml/components/WebContentView.qml" line="260"/>
+        <source>Allow this site to use the requested feature?</source>
+        <translation>Autoriser ce site à utiliser la fonctionnalité demandée ?</translation>
+    </message>
+    <message>
+        <location filename="../src/qml/components/WebContentView.qml" line="267"/>
+        <source>Deny</source>
+        <translation>Refuser</translation>
+    </message>
+    <message>
+        <location filename="../src/qml/components/WebContentView.qml" line="271"/>
+        <source>Allow</source>
+        <translation>Autoriser</translation>
+    </message>
+
+
+
+
+
+
+
+
 
 </context>
 <context>
@@ -165,6 +239,18 @@
         <source>New tab</source>
         <translation>Nouvel onglet</translation>
     </message>
+    <message>
+        <location filename="../src/qml/pages/TabPage.qml" line="47"/>
+        <source>Private: </source>
+        <translation>Privé : </translation>
+    </message>
+    <message>
+        <location filename="../src/qml/pages/TabPage.qml" line="100"/>
+        <source>New private tab</source>
+        <translation>Nouvel onglet privé</translation>
+    </message>
+
+
 
 </context>
 </TS>

@@ -18,12 +18,38 @@
     </message>
 </context>
 <context>
+    <name>HistoryPage</name>
+    <message>
+        <location filename="../src/qml/pages/HistoryPage.qml" line="9"/>
+        <source>History</source>
+        <translation>기록</translation>
+    </message>
+    <message>
+        <location filename="../src/qml/pages/HistoryPage.qml" line="54"/>
+        <source>No history</source>
+        <translation>기록 없음</translation>
+    </message>
+
+</context>
+<context>
     <name>MainPage</name>
     <message>
         <location filename="../src/qml/pages/MainPage.qml" line="12"/>
         <source>Browser</source>
         <translation>브라우저</translation>
     </message>
+    <message>
+        <location filename="../src/qml/pages/MainPage.qml" line="84"/>
+        <source>Find on page</source>
+        <translation>페이지에서 찾기</translation>
+    </message>
+    <message>
+        <location filename="../src/qml/pages/MainPage.qml" line="93"/>
+        <source>Close</source>
+        <translation>닫기</translation>
+    </message>
+
+
 </context>
 <context>
     <name>WebContentView</name>
@@ -37,6 +63,54 @@
         <source>Reload</source>
         <translation>새로고침</translation>
     </message>
+    <message>
+        <location filename="../src/qml/components/WebContentView.qml" line="178"/>
+        <source>Open link in new tab</source>
+        <translation>링크를 새 탭에서 열기</translation>
+    </message>
+    <message>
+        <location filename="../src/qml/components/WebContentView.qml" line="184"/>
+        <source>Open link in private tab</source>
+        <translation>링크를 비공개 탭에서 열기</translation>
+    </message>
+    <message>
+        <location filename="../src/qml/components/WebContentView.qml" line="190"/>
+        <source>Copy text</source>
+        <translation>텍스트 복사</translation>
+    </message>
+    <message>
+        <location filename="../src/qml/components/WebContentView.qml" line="200"/>
+        <source>Go back</source>
+        <translation>뒤로</translation>
+    </message>
+    <message>
+        <location filename="../src/qml/components/WebContentView.qml" line="206"/>
+        <source>Go forward</source>
+        <translation>앞으로</translation>
+    </message>
+    <message>
+        <location filename="../src/qml/components/WebContentView.qml" line="260"/>
+        <source>Allow this site to use the requested feature?</source>
+        <translation>이 사이트에서 요청한 기능을 사용하도록 허용하시겠습니까?</translation>
+    </message>
+    <message>
+        <location filename="../src/qml/components/WebContentView.qml" line="267"/>
+        <source>Deny</source>
+        <translation>거부</translation>
+    </message>
+    <message>
+        <location filename="../src/qml/components/WebContentView.qml" line="271"/>
+        <source>Allow</source>
+        <translation>허용</translation>
+    </message>
+
+
+
+
+
+
+
+
 
 </context>
 <context>
@@ -165,6 +239,18 @@
         <source>New tab</source>
         <translation>새 탭</translation>
     </message>
+    <message>
+        <location filename="../src/qml/pages/TabPage.qml" line="47"/>
+        <source>Private: </source>
+        <translation>비공개: </translation>
+    </message>
+    <message>
+        <location filename="../src/qml/pages/TabPage.qml" line="100"/>
+        <source>New private tab</source>
+        <translation>새 비공개 탭</translation>
+    </message>
+
+
 
 </context>
 </TS>

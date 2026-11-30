@@ -18,12 +18,38 @@
     </message>
 </context>
 <context>
+    <name>HistoryPage</name>
+    <message>
+        <location filename="../src/qml/pages/HistoryPage.qml" line="9"/>
+        <source>History</source>
+        <translation>السجل</translation>
+    </message>
+    <message>
+        <location filename="../src/qml/pages/HistoryPage.qml" line="54"/>
+        <source>No history</source>
+        <translation>لا يوجد سجل</translation>
+    </message>
+
+</context>
+<context>
     <name>MainPage</name>
     <message>
         <location filename="../src/qml/pages/MainPage.qml" line="12"/>
         <source>Browser</source>
         <translation>المتصفح</translation>
     </message>
+    <message>
+        <location filename="../src/qml/pages/MainPage.qml" line="84"/>
+        <source>Find on page</source>
+        <translation>بحث في الصفحة</translation>
+    </message>
+    <message>
+        <location filename="../src/qml/pages/MainPage.qml" line="93"/>
+        <source>Close</source>
+        <translation>إغلاق</translation>
+    </message>
+
+
 </context>
 <context>
     <name>WebContentView</name>
@@ -37,6 +63,54 @@
         <source>Reload</source>
         <translation>إعادة تحميل</translation>
     </message>
+    <message>
+        <location filename="../src/qml/components/WebContentView.qml" line="178"/>
+        <source>Open link in new tab</source>
+        <translation>فتح الرابط في علامة تبويب جديدة</translation>
+    </message>
+    <message>
+        <location filename="../src/qml/components/WebContentView.qml" line="184"/>
+        <source>Open link in private tab</source>
+        <translation>فتح الرابط في علامة تبويب خاصة</translation>
+    </message>
+    <message>
+        <location filename="../src/qml/components/WebContentView.qml" line="190"/>
+        <source>Copy text</source>
+        <translation>نسخ النص</translation>
+    </message>
+    <message>
+        <location filename="../src/qml/components/WebContentView.qml" line="200"/>
+        <source>Go back</source>
+        <translation>رجوع</translation>
+    </message>
+    <message>
+        <location filename="../src/qml/components/WebContentView.qml" line="206"/>
+        <source>Go forward</source>
+        <translation>إلى الأمام</translation>
+    </message>
+    <message>
+        <location filename="../src/qml/components/WebContentView.qml" line="260"/>
+        <source>Allow this site to use the requested feature?</source>
+        <translation>السماح لهذا الموقع باستخدام الميزة المطلوبة؟</translation>
+    </message>
+    <message>
+        <location filename="../src/qml/components/WebContentView.qml" line="267"/>
+        <source>Deny</source>
+        <translation>رفض</translation>
+    </message>
+    <message>
+        <location filename="../src/qml/components/WebContentView.qml" line="271"/>
+        <source>Allow</source>
+        <translation>سماح</translation>
+    </message>
+
+
+
+
+
+
+
+
 
 </context>
 <context>
@@ -165,6 +239,18 @@
         <source>New tab</source>
         <translation>علامة تبويب جديدة</translation>
     </message>
+    <message>
+        <location filename="../src/qml/pages/TabPage.qml" line="47"/>
+        <source>Private: </source>
+        <translation>خاص: </translation>
+    </message>
+    <message>
+        <location filename="../src/qml/pages/TabPage.qml" line="100"/>
+        <source>New private tab</source>
+        <translation>علامة تبويب خاصة جديدة</translation>
+    </message>
+
+
 
 </context>
 </TS>

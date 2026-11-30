@@ -18,12 +18,38 @@
     </message>
 </context>
 <context>
+    <name>HistoryPage</name>
+    <message>
+        <location filename="../src/qml/pages/HistoryPage.qml" line="9"/>
+        <source>History</source>
+        <translation>Historia</translation>
+    </message>
+    <message>
+        <location filename="../src/qml/pages/HistoryPage.qml" line="54"/>
+        <source>No history</source>
+        <translation>Ei historiaa</translation>
+    </message>
+
+</context>
+<context>
     <name>MainPage</name>
     <message>
         <location filename="../src/qml/pages/MainPage.qml" line="12"/>
         <source>Browser</source>
         <translation>Selain</translation>
     </message>
+    <message>
+        <location filename="../src/qml/pages/MainPage.qml" line="84"/>
+        <source>Find on page</source>
+        <translation>Etsi sivulta</translation>
+    </message>
+    <message>
+        <location filename="../src/qml/pages/MainPage.qml" line="93"/>
+        <source>Close</source>
+        <translation>Sulje</translation>
+    </message>
+
+
 </context>
 <context>
     <name>WebContentView</name>
@@ -37,6 +63,54 @@
         <source>Reload</source>
         <translation>Lataa uudelleen</translation>
     </message>
+    <message>
+        <location filename="../src/qml/components/WebContentView.qml" line="178"/>
+        <source>Open link in new tab</source>
+        <translation>Avaa linkki uuteen välilehteen</translation>
+    </message>
+    <message>
+        <location filename="../src/qml/components/WebContentView.qml" line="184"/>
+        <source>Open link in private tab</source>
+        <translation>Avaa linkki yksityiseen välilehteen</translation>
+    </message>
+    <message>
+        <location filename="../src/qml/components/WebContentView.qml" line="190"/>
+        <source>Copy text</source>
+        <translation>Kopioi teksti</translation>
+    </message>
+    <message>
+        <location filename="../src/qml/components/WebContentView.qml" line="200"/>
+        <source>Go back</source>
+        <translation>Takaisin</translation>
+    </message>
+    <message>
+        <location filename="../src/qml/components/WebContentView.qml" line="206"/>
+        <source>Go forward</source>
+        <translation>Eteenpäin</translation>
+    </message>
+    <message>
+        <location filename="../src/qml/components/WebContentView.qml" line="260"/>
+        <source>Allow this site to use the requested feature?</source>
+        <translation>Sallitaanko tämän sivuston käyttää pyydettyä ominaisuutta?</translation>
+    </message>
+    <message>
+        <location filename="../src/qml/components/WebContentView.qml" line="267"/>
+        <source>Deny</source>
+        <translation>Estä</translation>
+    </message>
+    <message>
+        <location filename="../src/qml/components/WebContentView.qml" line="271"/>
+        <source>Allow</source>
+        <translation>Salli</translation>
+    </message>
+
+
+
+
+
+
+
+
 
 </context>
 <context>
@@ -165,6 +239,18 @@
         <source>New tab</source>
         <translation>Uusi välilehti</translation>
     </message>
+    <message>
+        <location filename="../src/qml/pages/TabPage.qml" line="47"/>
+        <source>Private: </source>
+        <translation>Yksityinen: </translation>
+    </message>
+    <message>
+        <location filename="../src/qml/pages/TabPage.qml" line="100"/>
+        <source>New private tab</source>
+        <translation>Uusi yksityinen välilehti</translation>
+    </message>
+
+
 
 </context>
 </TS>

@@ -7,6 +7,8 @@ import "../components"
 Page {
     id: mainPage
 
+    property bool findVisible: false
+
     headerTools: HeaderToolsLayout {
         id: tools
         title: (tabRepeater.itemAt(tabModel.currentIndex) !== null) ? tabRepeater.itemAt(tabModel.currentIndex).title : qsTr("Browser")
@@ -32,6 +34,19 @@ Page {
                 }
             },
             ToolButton {
+                iconSource: "image://theme/history"
+                onClicked: {
+                    pageStack.push(Qt.resolvedUrl("HistoryPage.qml"))
+                }
+            },
+            ToolButton {
+                iconSource: "image://theme/search"
+                onClicked: {
+                    mainPage.findVisible = !mainPage.findVisible
+                    if (mainPage.findVisible) findField.forceActiveFocus()
+                }
+            },
+            ToolButton {
                 iconSource: "image://theme/cog"
                 onClicked: {
                     pageStack.push(Qt.resolvedUrl("Settings.qml"))
@@ -49,15 +64,53 @@ Page {
         }
     }
 
+    Rectangle {
+        id: findBar
+        visible: mainPage.findVisible
+        height: visible ? Theme.itemHeightExtraLarge : 0
+        width: parent.width
+        color: Theme.backgroundColor
+        z: historySearch.z + 1
+        anchors.top: addressLine.bottom
+
+        Row {
+            anchors.fill: parent
+            anchors.margins: Theme.itemSpacingSmall
+            spacing: Theme.itemSpacingSmall
+
+            TextField {
+                id: findField
+                width: parent.width - closeFindButton.width - Theme.itemSpacingSmall * 3
+                placeholderText: qsTr("Find on page")
+                onTextChanged: {
+                    var item = tabRepeater.itemAt(tabModel.currentIndex)
+                    if (item) item.findInPage(text, false)
+                }
+            }
+
+            Button {
+                id: closeFindButton
+                text: qsTr("Close")
+                width: Theme.itemHeightExtraLarge * 1.5
+                onClicked: {
+                    mainPage.findVisible = false
+                    findField.text = ""
+                    var item = tabRepeater.itemAt(tabModel.currentIndex)
+                    if (item) item.stopFind()
+                }
+            }
+        }
+    }
+
     ListView{
         id: historySearch
         model: historyModel
         anchors{
-            top: addressLine.bottom
+            top: findBar.bottom
         }
         z: 1000
         width: parent.width
-        height: parent.height-addressLine.height
+        height: parent.height-addressLine.height-findBar.height
         visible: (historySearch.count > 0)
 
         delegate: ListViewItemWithActions {
@@ -93,7 +146,7 @@ Page {
     Repeater {
         id: tabRepeater
         width: parent.width
-        height: parent.height - addressLine.height
+        height: parent.height - addressLine.height - findBar.height
         z: 1
 
         model: tabModel
@@ -102,9 +155,10 @@ Page {
             id: webContent
             width: tabRepeater.width
             height: tabRepeater.height
-            anchors.top: addressLine.bottom
+            anchors.top: findBar.bottom
             url: model.url
             tabIndex: index
+            isPrivate: model.isPrivate
             visible: index === tabModel.currentIndex
         }
     }

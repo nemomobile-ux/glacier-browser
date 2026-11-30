@@ -1,4 +1,5 @@
 import QtQuick
+import QtWebEngine
 import Nemo.Controls
 import org.glacier.browser
 
@@ -29,6 +30,15 @@ ApplicationWindow{
 
     BrowserSettings {
         id: browserSettings
+    }
+
+    WebEngineProfile {
+        id: privateProfile
+        offTheRecord: true
+        storageName: "glacier-browser-private"
+        onDownloadRequested: function(download) {
+            download.accept()
+        }
     }
 
     Binding {

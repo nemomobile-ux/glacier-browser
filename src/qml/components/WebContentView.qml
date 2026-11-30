@@ -11,6 +11,13 @@ Item {
     property int tabIndex: -1
     property string _lastRequestedUrl: ""
     property bool tabCrashed: false
+    property bool isPrivate: false
+    property bool contextMenuVisible: false
+    property string contextLinkUrl: ""
+    property string contextSelectedText: ""
+    property bool permissionVisible: false
+    property var pendingPermissionOrigin
+    property int pendingPermissionFeature: -1
     property alias title: realWeb.title
     property alias icon: realWeb.icon
     property alias loading: realWeb.loading
@@ -57,6 +64,14 @@ Item {
         }
     }
 
+    function findInPage(text, backward) {
+        realWeb.findText(text, backward ? WebEngineView.FindBackward : 0)
+    }
+
+    function stopFind() {
+        realWeb.findText("")
+    }
+
     onUrlChanged: {
         if (url.length > 0 && url !== _lastRequestedUrl) {
             loadUrl(url)
@@ -75,6 +90,7 @@ Item {
     WebEngineView {
         id: realWeb
         anchors.fill: parent
+        profile: webWrapper.isPrivate && typeof privateProfile !== "undefined" ? privateProfile : WebEngineProfile.defaultProfile
 
         onUrlChanged: {
             var currentUrl = realWeb.url.toString()
@@ -89,7 +105,7 @@ Item {
         }
 
         onLoadingChanged: function(loadRequest) {
-            if (!loading && realWeb.url.toString().length > 0) {
+            if (!loading && realWeb.url.toString().length > 0 && !webWrapper.isPrivate) {
                 var pageTitle = realWeb.title.length > 0 ? realWeb.title : realWeb.url.toString()
                 historyModel.insertToHistory(realWeb.url.toString(), pageTitle)
             }
@@ -98,6 +114,24 @@ Item {
         onRenderProcessTerminated: function(terminationStatus, exitCode) {
             console.warn("Web render process terminated", terminationStatus, exitCode)
             webWrapper.tabCrashed = true
+        }
+
+        onContextMenuRequested: function(request) {
+            request.accepted = true
+            webWrapper.contextLinkUrl = request.linkUrl ? request.linkUrl.toString() : ""
+            webWrapper.contextSelectedText = request.selectedText || ""
+            webWrapper.contextMenuVisible = true
+        }
+
+        onFeaturePermissionRequested: function(securityOrigin, feature) {
+            webWrapper.pendingPermissionOrigin = securityOrigin
+            webWrapper.pendingPermissionFeature = feature
+            webWrapper.permissionVisible = true
+        }
+
+        onCertificateError: function(error) {
+            console.warn("Certificate error:", error.description)
+            error.rejectCertificate()
         }
     }
 
@@ -131,6 +165,112 @@ Item {
                 onClicked: {
                     webWrapper.tabCrashed = false
                     realWeb.reload()
+                }
+            }
+        }
+    }
+
+    Rectangle {
+        anchors.fill: parent
+        visible: webWrapper.contextMenuVisible
+        color: "#80000000"
+        z: 4
+
+        MouseArea {
+            anchors.fill: parent
+            onClicked: webWrapper.contextMenuVisible = false
+        }
+
+        Rectangle {
+            width: parent.width - Theme.itemSpacingLarge * 2
+            anchors.centerIn: parent
+            radius: Theme.dp(4)
+            color: Theme.backgroundColor
+            height: menuColumn.height + Theme.itemSpacingLarge * 2
+
+            Column {
+                id: menuColumn
+                width: parent.width - Theme.itemSpacingLarge * 2
+                anchors.centerIn: parent
+                spacing: Theme.itemSpacingSmall
+
+                Label {
+                    width: parent.width
+                    visible: webWrapper.contextLinkUrl.length > 0
+                    text: qsTr("Open link in new tab")
+                    MouseArea { anchors.fill: parent; onClicked: { tabModel.addTab(webWrapper.contextLinkUrl, false); webWrapper.contextMenuVisible = false } }
+                }
+                Label {
+                    width: parent.width
+                    visible: webWrapper.contextLinkUrl.length > 0
+                    text: qsTr("Open link in private tab")
+                    MouseArea { anchors.fill: parent; onClicked: { tabModel.addTab(webWrapper.contextLinkUrl, true); webWrapper.contextMenuVisible = false } }
+                }
+                Label {
+                    width: parent.width
+                    visible: webWrapper.contextSelectedText.length > 0
+                    text: qsTr("Copy text")
+                    MouseArea { anchors.fill: parent; onClicked: { realWeb.triggerWebAction(WebEngineView.Copy); webWrapper.contextMenuVisible = false } }
+                }
+                Label {
+                    width: parent.width
+                    text: qsTr("Reload")
+                    MouseArea { anchors.fill: parent; onClicked: { realWeb.reload(); webWrapper.contextMenuVisible = false } }
+                }
+                Label {
+                    width: parent.width
+                    text: realWeb.canGoBack ? qsTr("Go back") : ""
+                    visible: realWeb.canGoBack
+                    MouseArea { anchors.fill: parent; onClicked: { realWeb.goBack(); webWrapper.contextMenuVisible = false } }
+                }
+                Label {
+                    width: parent.width
+                    text: realWeb.canGoForward ? qsTr("Go forward") : ""
+                    visible: realWeb.canGoForward
+                    MouseArea { anchors.fill: parent; onClicked: { realWeb.goForward(); webWrapper.contextMenuVisible = false } }
+                }
+            }
+        }
+    }
+
+    Rectangle {
+        anchors.fill: parent
+        visible: webWrapper.permissionVisible
+        color: "#80000000"
+        z: 5
+
+        MouseArea { anchors.fill: parent; onClicked: { realWeb.grantFeaturePermission(webWrapper.pendingPermissionOrigin, webWrapper.pendingPermissionFeature, false); webWrapper.permissionVisible = false } }
+
+        Rectangle {
+            width: parent.width - Theme.itemSpacingLarge * 2
+            anchors.centerIn: parent
+            radius: Theme.dp(4)
+            color: Theme.backgroundColor
+            height: permColumn.height + Theme.itemSpacingLarge * 2
+
+            Column {
+                id: permColumn
+                width: parent.width - Theme.itemSpacingLarge * 2
+                anchors.centerIn: parent
+                spacing: Theme.itemSpacingLarge
+
+                Label {
+                    width: parent.width
+                    wrapMode: Text.WordWrap
+                    text: qsTr("Allow this site to use the requested feature?")
+                }
+
+                Row {
+                    spacing: Theme.itemSpacingLarge
+                    anchors.horizontalCenter: parent.horizontalCenter
+                    Button {
+                        text: qsTr("Deny")
+                        onClicked: { realWeb.grantFeaturePermission(webWrapper.pendingPermissionOrigin, webWrapper.pendingPermissionFeature, false); webWrapper.permissionVisible = false }
+                    }
+                    Button {
+                        text: qsTr("Allow")
+                        onClicked: { realWeb.grantFeaturePermission(webWrapper.pendingPermissionOrigin, webWrapper.pendingPermissionFeature, true); webWrapper.permissionVisible = false }
+                    }
                 }
             }
         }

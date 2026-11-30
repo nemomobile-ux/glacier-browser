@@ -5,6 +5,7 @@
 #include <QObject>
 #include <QPointer>
 #include <QQuickWebEngineDownloadRequest>
+#include <QSettings>
 
 class DownloadModel : public QAbstractListModel {
     Q_OBJECT
@@ -57,6 +58,8 @@ private:
 
     void updateItem(int row);
     int indexOfRequest(QQuickWebEngineDownloadRequest* download) const;
+    void saveState() const;
+    void loadState();
 
     QList<DownloadItem> m_items;
 };

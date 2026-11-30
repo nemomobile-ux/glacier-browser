@@ -5,6 +5,7 @@
 DownloadModel::DownloadModel(QObject* parent)
     : QAbstractListModel(parent)
 {
+    loadState();
 }
 
 int DownloadModel::rowCount(const QModelIndex& parent) const
@@ -102,6 +103,7 @@ void DownloadModel::addDownload(QQuickWebEngineDownloadRequest* download)
     m_items.append(item);
     endInsertRows();
     emit activeCountChanged();
+    saveState();
 
     connect(download, &QQuickWebEngineDownloadRequest::receivedBytesChanged, this, [this, download]() {
         updateItem(indexOfRequest(download));
@@ -134,6 +136,10 @@ void DownloadModel::updateItem(int row)
         return;
     }
 
+    const bool wasFinished = item.isFinished;
+    const bool wasPaused = item.isPaused;
+    const int oldState = item.state;
+
     item.fileName = download->downloadFileName();
     item.url = download->url().toString();
     item.state = static_cast<int>(download->state());
@@ -146,6 +152,9 @@ void DownloadModel::updateItem(int row)
     const QModelIndex idx = index(row);
     emit dataChanged(idx, idx);
     emit activeCountChanged();
+    if (wasFinished != item.isFinished || wasPaused != item.isPaused || oldState != item.state) {
+        saveState();
+    }
 }
 
 int DownloadModel::indexOfRequest(QQuickWebEngineDownloadRequest* download) const
@@ -200,4 +209,62 @@ void DownloadModel::remove(int row)
     m_items.removeAt(row);
     endRemoveRows();
     emit activeCountChanged();
+    saveState();
+}
+
+void DownloadModel::saveState() const
+{
+    QSettings settings;
+    settings.beginWriteArray(QStringLiteral("downloads"));
+    const int maxItems = 50;
+    const int start = m_items.count() > maxItems ? m_items.count() - maxItems : 0;
+    int saved = 0;
+    for (int i = start; i < m_items.count(); ++i) {
+        const DownloadItem& item = m_items.at(i);
+        settings.setArrayIndex(saved);
+        settings.setValue(QStringLiteral("fileName"), item.fileName);
+        settings.setValue(QStringLiteral("url"), item.url);
+        settings.setValue(QStringLiteral("state"), item.state);
+        settings.setValue(QStringLiteral("receivedBytes"), item.receivedBytes);
+        settings.setValue(QStringLiteral("totalBytes"), item.totalBytes);
+        settings.setValue(QStringLiteral("downloadDirectory"), item.downloadDirectory);
+        settings.setValue(QStringLiteral("isFinished"), item.isFinished);
+        settings.setValue(QStringLiteral("isPaused"), item.isPaused);
+        ++saved;
+    }
+    settings.endArray();
+}
+
+void DownloadModel::loadState()
+{
+    QSettings settings;
+    const int count = settings.beginReadArray(QStringLiteral("downloads"));
+    QList<DownloadItem> loaded;
+    for (int i = 0; i < count; ++i) {
+        settings.setArrayIndex(i);
+        DownloadItem item;
+        item.fileName = settings.value(QStringLiteral("fileName")).toString();
+        item.url = settings.value(QStringLiteral("url")).toString();
+        item.state = settings.value(QStringLiteral("state")).toInt();
+        item.receivedBytes = settings.value(QStringLiteral("receivedBytes")).toLongLong();
+        item.totalBytes = settings.value(QStringLiteral("totalBytes")).toLongLong();
+        item.downloadDirectory = settings.value(QStringLiteral("downloadDirectory")).toString();
+        item.isFinished = settings.value(QStringLiteral("isFinished")).toBool();
+        item.isPaused = settings.value(QStringLiteral("isPaused")).toBool();
+        if (!item.fileName.isEmpty()) {
+            if (!item.isFinished) {
+                item.isFinished = true;
+                item.isPaused = false;
+                item.state = 4; // Interrupted
+            }
+            loaded.append(item);
+        }
+    }
+    settings.endArray();
+
+    if (!loaded.isEmpty()) {
+        beginResetModel();
+        m_items = loaded;
+        endResetModel();
+    }
 }

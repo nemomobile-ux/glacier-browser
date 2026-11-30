@@ -1,18 +1,41 @@
-#include <QtTest/QtTest>
+#include <QCoreApplication>
+#include <QSettings>
 #include <QSignalSpy>
+#include <QTemporaryDir>
+#include <QtTest/QtTest>
 
 #include "downloadmodel.h"
 
-class Ut_DownloadModel : public QObject
-{
+class Ut_DownloadModel : public QObject {
     Q_OBJECT
 
 private slots:
+    void initTestCase();
+    void cleanup();
     void testEmptyModel();
     void testRoleNames();
     void testInvalidOperations();
     void testDataInvalidIndex();
 };
+
+static QTemporaryDir* s_configDir = nullptr;
+
+void Ut_DownloadModel::initTestCase()
+{
+    s_configDir = new QTemporaryDir();
+    QVERIFY(s_configDir->isValid());
+    QCoreApplication::setOrganizationName(QStringLiteral("NemoMobile"));
+    QCoreApplication::setApplicationName(QStringLiteral("glacier-browser-test"));
+    QSettings::setDefaultFormat(QSettings::IniFormat);
+    QSettings::setPath(QSettings::IniFormat, QSettings::UserScope, s_configDir->path());
+}
+
+void Ut_DownloadModel::cleanup()
+{
+    QSettings settings;
+    settings.clear();
+    settings.sync();
+}
 
 void Ut_DownloadModel::testEmptyModel()
 {

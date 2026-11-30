@@ -52,4 +52,12 @@ ApplicationWindow{
         value: searchEngineModel.defaultHomeUrl
     }
 
+    function openUrl(url) {
+        var value = (url || "").toString()
+        if (value.length === 0) return
+        tabModel.addTab(value)
+        main.raise()
+        main.requestActivate()
+    }
+
 }

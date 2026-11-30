@@ -1,4 +1,5 @@
 set(SRC bookmarksmodel.cpp
+    browseradaptor.cpp
     browsersettings.cpp
     dbadapter.cpp
     downloadmodel.cpp
@@ -19,6 +20,7 @@ target_link_libraries(glacier-browser
 	Qt6::WebEngineQuick
 	Qt6::Sql
 	Qt6::Network
+	Qt6::DBus
 	Glacier::App)
 
 install(TARGETS glacier-browser RUNTIME

@@ -4,6 +4,7 @@
 
 #include <QGuiApplication>
 #include <QIcon>
+#include <QQmlApplicationEngine>
 #include <QQmlEngine>
 #include <QQuickWindow>
 #include <QtWebEngineQuick>
@@ -11,6 +12,7 @@
 #include <glacierapp.h>
 
 #include "bookmarksmodel.h"
+#include "browseradaptor.h"
 #include "browsersettings.h"
 #include "downloadmodel.h"
 #include "historymodel.h"
@@ -35,6 +37,23 @@ Q_DECL_EXPORT int main(int argc, char* argv[])
     if (window) {
         window->setTitle(QObject::tr("Browser"));
         window->setIcon(QIcon(QStringLiteral("/usr/share/glacier-browser/icons/glacier-browser.png")));
+
+        auto* adaptor = new BrowserAdaptor(window);
+        QObject::connect(adaptor, &BrowserAdaptor::urlRequested, window, [window](const QString& url) {
+            QMetaObject::invokeMethod(window, "openUrl", Q_ARG(QVariant, url));
+        });
+        QObject::connect(adaptor, &BrowserAdaptor::activateRequested, window, [window]() {
+            window->raise();
+            window->requestActivate();
+        });
+
+        const QStringList args = app->arguments();
+        for (int i = 1; i < args.count(); ++i) {
+            const QString arg = args.at(i);
+            if (!arg.startsWith(QLatin1Char('-')) && !arg.isEmpty()) {
+                QMetaObject::invokeMethod(window, "openUrl", Q_ARG(QVariant, arg));
+            }
+        }
     }
 
     return app->exec();

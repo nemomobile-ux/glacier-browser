@@ -250,6 +250,48 @@
 
 
 
+
+    <message>
+        <location filename="../src/qml/pages/Settings.qml" line="86"/>
+        <source>Downloads</source>
+        <translation>Descărcări</translation>
+    </message>
+
+    <message>
+        <location filename="../src/qml/pages/Settings.qml" line="87"/>
+        <source>View downloaded files</source>
+        <translation>Vezi fișierele descărcate</translation>
+    </message>
+
+    <message>
+        <location filename="../src/qml/pages/Settings.qml" line="96"/>
+        <source>Privacy</source>
+        <translation>Confidențialitate</translation>
+    </message>
+
+    <message>
+        <location filename="../src/qml/pages/Settings.qml" line="107"/>
+        <source>Clear history</source>
+        <translation>Șterge istoricul</translation>
+    </message>
+
+    <message>
+        <location filename="../src/qml/pages/Settings.qml" line="116"/>
+        <source>Clear cookies</source>
+        <translation>Șterge cookie-urile</translation>
+    </message>
+
+    <message>
+        <location filename="../src/qml/pages/Settings.qml" line="125"/>
+        <source>Clear cache</source>
+        <translation>Șterge memoria cache</translation>
+    </message>
+
+    <message>
+        <location filename="../src/qml/pages/Settings.qml" line="134"/>
+        <source>Clear all browsing data</source>
+        <translation>Șterge toate datele de navigare</translation>
+    </message>
 </context>
 <context>
     <name>TabPage</name>
@@ -276,5 +318,49 @@
 
 
 
+</context>
+<context>
+    <name>DownloadsPage</name>
+    <message>
+        <location filename="../src/qml/pages/DownloadsPage.qml" line="9"/>
+        <source>Downloads</source>
+        <translation>Descărcări</translation>
+    </message>
+
+    <message>
+        <location filename="../src/qml/pages/DownloadsPage.qml" line="24"/>
+        <source>Completed</source>
+        <translation>Finalizat</translation>
+    </message>
+
+    <message>
+        <location filename="../src/qml/pages/DownloadsPage.qml" line="25"/>
+        <source>Cancelled</source>
+        <translation>Anulat</translation>
+    </message>
+
+    <message>
+        <location filename="../src/qml/pages/DownloadsPage.qml" line="26"/>
+        <source>Interrupted</source>
+        <translation>Întrerupt</translation>
+    </message>
+
+    <message>
+        <location filename="../src/qml/pages/DownloadsPage.qml" line="27"/>
+        <source>Paused</source>
+        <translation>În pauză</translation>
+    </message>
+
+    <message>
+        <location filename="../src/qml/pages/DownloadsPage.qml" line="29"/>
+        <source>Downloading</source>
+        <translation>Se descarcă</translation>
+    </message>
+
+    <message>
+        <location filename="../src/qml/pages/DownloadsPage.qml" line="53"/>
+        <source>No downloads</source>
+        <translation>Nicio descărcare</translation>
+    </message>
 </context>
 </TS>

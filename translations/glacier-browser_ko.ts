@@ -250,6 +250,48 @@
 
 
 
+
+    <message>
+        <location filename="../src/qml/pages/Settings.qml" line="86"/>
+        <source>Downloads</source>
+        <translation>다운로드</translation>
+    </message>
+
+    <message>
+        <location filename="../src/qml/pages/Settings.qml" line="87"/>
+        <source>View downloaded files</source>
+        <translation>다운로드한 파일 보기</translation>
+    </message>
+
+    <message>
+        <location filename="../src/qml/pages/Settings.qml" line="96"/>
+        <source>Privacy</source>
+        <translation>개인정보</translation>
+    </message>
+
+    <message>
+        <location filename="../src/qml/pages/Settings.qml" line="107"/>
+        <source>Clear history</source>
+        <translation>기록 지우기</translation>
+    </message>
+
+    <message>
+        <location filename="../src/qml/pages/Settings.qml" line="116"/>
+        <source>Clear cookies</source>
+        <translation>쿠키 지우기</translation>
+    </message>
+
+    <message>
+        <location filename="../src/qml/pages/Settings.qml" line="125"/>
+        <source>Clear cache</source>
+        <translation>캐시 지우기</translation>
+    </message>
+
+    <message>
+        <location filename="../src/qml/pages/Settings.qml" line="134"/>
+        <source>Clear all browsing data</source>
+        <translation>모든 탐색 데이터 지우기</translation>
+    </message>
 </context>
 <context>
     <name>TabPage</name>
@@ -276,5 +318,49 @@
 
 
 
+</context>
+<context>
+    <name>DownloadsPage</name>
+    <message>
+        <location filename="../src/qml/pages/DownloadsPage.qml" line="9"/>
+        <source>Downloads</source>
+        <translation>다운로드</translation>
+    </message>
+
+    <message>
+        <location filename="../src/qml/pages/DownloadsPage.qml" line="24"/>
+        <source>Completed</source>
+        <translation>완료됨</translation>
+    </message>
+
+    <message>
+        <location filename="../src/qml/pages/DownloadsPage.qml" line="25"/>
+        <source>Cancelled</source>
+        <translation>취소됨</translation>
+    </message>
+
+    <message>
+        <location filename="../src/qml/pages/DownloadsPage.qml" line="26"/>
+        <source>Interrupted</source>
+        <translation>중단됨</translation>
+    </message>
+
+    <message>
+        <location filename="../src/qml/pages/DownloadsPage.qml" line="27"/>
+        <source>Paused</source>
+        <translation>일시 중지됨</translation>
+    </message>
+
+    <message>
+        <location filename="../src/qml/pages/DownloadsPage.qml" line="29"/>
+        <source>Downloading</source>
+        <translation>다운로드 중</translation>
+    </message>
+
+    <message>
+        <location filename="../src/qml/pages/DownloadsPage.qml" line="53"/>
+        <source>No downloads</source>
+        <translation>다운로드 없음</translation>
+    </message>
 </context>
 </TS>

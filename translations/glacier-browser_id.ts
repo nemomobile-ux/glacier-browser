@@ -250,6 +250,48 @@
 
 
 
+
+    <message>
+        <location filename="../src/qml/pages/Settings.qml" line="86"/>
+        <source>Downloads</source>
+        <translation>Unduhan</translation>
+    </message>
+
+    <message>
+        <location filename="../src/qml/pages/Settings.qml" line="87"/>
+        <source>View downloaded files</source>
+        <translation>Lihat file yang diunduh</translation>
+    </message>
+
+    <message>
+        <location filename="../src/qml/pages/Settings.qml" line="96"/>
+        <source>Privacy</source>
+        <translation>Privasi</translation>
+    </message>
+
+    <message>
+        <location filename="../src/qml/pages/Settings.qml" line="107"/>
+        <source>Clear history</source>
+        <translation>Hapus riwayat</translation>
+    </message>
+
+    <message>
+        <location filename="../src/qml/pages/Settings.qml" line="116"/>
+        <source>Clear cookies</source>
+        <translation>Hapus cookie</translation>
+    </message>
+
+    <message>
+        <location filename="../src/qml/pages/Settings.qml" line="125"/>
+        <source>Clear cache</source>
+        <translation>Hapus cache</translation>
+    </message>
+
+    <message>
+        <location filename="../src/qml/pages/Settings.qml" line="134"/>
+        <source>Clear all browsing data</source>
+        <translation>Hapus semua data penjelajahan</translation>
+    </message>
 </context>
 <context>
     <name>TabPage</name>
@@ -276,5 +318,49 @@
 
 
 
+</context>
+<context>
+    <name>DownloadsPage</name>
+    <message>
+        <location filename="../src/qml/pages/DownloadsPage.qml" line="9"/>
+        <source>Downloads</source>
+        <translation>Unduhan</translation>
+    </message>
+
+    <message>
+        <location filename="../src/qml/pages/DownloadsPage.qml" line="24"/>
+        <source>Completed</source>
+        <translation>Selesai</translation>
+    </message>
+
+    <message>
+        <location filename="../src/qml/pages/DownloadsPage.qml" line="25"/>
+        <source>Cancelled</source>
+        <translation>Dibatalkan</translation>
+    </message>
+
+    <message>
+        <location filename="../src/qml/pages/DownloadsPage.qml" line="26"/>
+        <source>Interrupted</source>
+        <translation>Terganggu</translation>
+    </message>
+
+    <message>
+        <location filename="../src/qml/pages/DownloadsPage.qml" line="27"/>
+        <source>Paused</source>
+        <translation>Dijeda</translation>
+    </message>
+
+    <message>
+        <location filename="../src/qml/pages/DownloadsPage.qml" line="29"/>
+        <source>Downloading</source>
+        <translation>Mengunduh</translation>
+    </message>
+
+    <message>
+        <location filename="../src/qml/pages/DownloadsPage.qml" line="53"/>
+        <source>No downloads</source>
+        <translation>Tidak ada unduhan</translation>
+    </message>
 </context>
 </TS>

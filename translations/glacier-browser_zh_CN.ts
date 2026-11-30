@@ -250,6 +250,48 @@
 
 
 
+
+    <message>
+        <location filename="../src/qml/pages/Settings.qml" line="86"/>
+        <source>Downloads</source>
+        <translation>下载</translation>
+    </message>
+
+    <message>
+        <location filename="../src/qml/pages/Settings.qml" line="87"/>
+        <source>View downloaded files</source>
+        <translation>查看已下载文件</translation>
+    </message>
+
+    <message>
+        <location filename="../src/qml/pages/Settings.qml" line="96"/>
+        <source>Privacy</source>
+        <translation>隐私</translation>
+    </message>
+
+    <message>
+        <location filename="../src/qml/pages/Settings.qml" line="107"/>
+        <source>Clear history</source>
+        <translation>清除历史记录</translation>
+    </message>
+
+    <message>
+        <location filename="../src/qml/pages/Settings.qml" line="116"/>
+        <source>Clear cookies</source>
+        <translation>清除 Cookie</translation>
+    </message>
+
+    <message>
+        <location filename="../src/qml/pages/Settings.qml" line="125"/>
+        <source>Clear cache</source>
+        <translation>清除缓存</translation>
+    </message>
+
+    <message>
+        <location filename="../src/qml/pages/Settings.qml" line="134"/>
+        <source>Clear all browsing data</source>
+        <translation>清除所有浏览数据</translation>
+    </message>
 </context>
 <context>
     <name>TabPage</name>
@@ -276,5 +318,49 @@
 
 
 
+</context>
+<context>
+    <name>DownloadsPage</name>
+    <message>
+        <location filename="../src/qml/pages/DownloadsPage.qml" line="9"/>
+        <source>Downloads</source>
+        <translation>下载</translation>
+    </message>
+
+    <message>
+        <location filename="../src/qml/pages/DownloadsPage.qml" line="24"/>
+        <source>Completed</source>
+        <translation>已完成</translation>
+    </message>
+
+    <message>
+        <location filename="../src/qml/pages/DownloadsPage.qml" line="25"/>
+        <source>Cancelled</source>
+        <translation>已取消</translation>
+    </message>
+
+    <message>
+        <location filename="../src/qml/pages/DownloadsPage.qml" line="26"/>
+        <source>Interrupted</source>
+        <translation>已中断</translation>
+    </message>
+
+    <message>
+        <location filename="../src/qml/pages/DownloadsPage.qml" line="27"/>
+        <source>Paused</source>
+        <translation>已暂停</translation>
+    </message>
+
+    <message>
+        <location filename="../src/qml/pages/DownloadsPage.qml" line="29"/>
+        <source>Downloading</source>
+        <translation>下载中</translation>
+    </message>
+
+    <message>
+        <location filename="../src/qml/pages/DownloadsPage.qml" line="53"/>
+        <source>No downloads</source>
+        <translation>无下载</translation>
+    </message>
 </context>
 </TS>

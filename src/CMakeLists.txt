@@ -1,6 +1,7 @@
 set(SRC bookmarksmodel.cpp
     browsersettings.cpp
     dbadapter.cpp
+    downloadmodel.cpp
     historymodel.cpp
     main.cpp
     searchenginemodel.cpp

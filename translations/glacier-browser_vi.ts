@@ -250,6 +250,48 @@
 
 
 
+
+    <message>
+        <location filename="../src/qml/pages/Settings.qml" line="86"/>
+        <source>Downloads</source>
+        <translation>Tải xuống</translation>
+    </message>
+
+    <message>
+        <location filename="../src/qml/pages/Settings.qml" line="87"/>
+        <source>View downloaded files</source>
+        <translation>Xem tệp đã tải xuống</translation>
+    </message>
+
+    <message>
+        <location filename="../src/qml/pages/Settings.qml" line="96"/>
+        <source>Privacy</source>
+        <translation>Riêng tư</translation>
+    </message>
+
+    <message>
+        <location filename="../src/qml/pages/Settings.qml" line="107"/>
+        <source>Clear history</source>
+        <translation>Xóa lịch sử</translation>
+    </message>
+
+    <message>
+        <location filename="../src/qml/pages/Settings.qml" line="116"/>
+        <source>Clear cookies</source>
+        <translation>Xóa cookie</translation>
+    </message>
+
+    <message>
+        <location filename="../src/qml/pages/Settings.qml" line="125"/>
+        <source>Clear cache</source>
+        <translation>Xóa bộ nhớ đệm</translation>
+    </message>
+
+    <message>
+        <location filename="../src/qml/pages/Settings.qml" line="134"/>
+        <source>Clear all browsing data</source>
+        <translation>Xóa tất cả dữ liệu duyệt web</translation>
+    </message>
 </context>
 <context>
     <name>TabPage</name>
@@ -276,5 +318,49 @@
 
 
 
+</context>
+<context>
+    <name>DownloadsPage</name>
+    <message>
+        <location filename="../src/qml/pages/DownloadsPage.qml" line="9"/>
+        <source>Downloads</source>
+        <translation>Tải xuống</translation>
+    </message>
+
+    <message>
+        <location filename="../src/qml/pages/DownloadsPage.qml" line="24"/>
+        <source>Completed</source>
+        <translation>Hoàn tất</translation>
+    </message>
+
+    <message>
+        <location filename="../src/qml/pages/DownloadsPage.qml" line="25"/>
+        <source>Cancelled</source>
+        <translation>Đã hủy</translation>
+    </message>
+
+    <message>
+        <location filename="../src/qml/pages/DownloadsPage.qml" line="26"/>
+        <source>Interrupted</source>
+        <translation>Bị gián đoạn</translation>
+    </message>
+
+    <message>
+        <location filename="../src/qml/pages/DownloadsPage.qml" line="27"/>
+        <source>Paused</source>
+        <translation>Tạm dừng</translation>
+    </message>
+
+    <message>
+        <location filename="../src/qml/pages/DownloadsPage.qml" line="29"/>
+        <source>Downloading</source>
+        <translation>Đang tải xuống</translation>
+    </message>
+
+    <message>
+        <location filename="../src/qml/pages/DownloadsPage.qml" line="53"/>
+        <source>No downloads</source>
+        <translation>Không có tải xuống</translation>
+    </message>
 </context>
 </TS>

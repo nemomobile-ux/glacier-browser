@@ -28,8 +28,13 @@ ApplicationWindow{
         id: searchEngineModel
     }
 
+    DownloadModel {
+        id: downloadModel
+    }
+
     BrowserSettings {
         id: browserSettings
+        downloadModel: downloadModel
     }
 
     WebEngineProfile {
@@ -37,7 +42,7 @@ ApplicationWindow{
         offTheRecord: true
         storageName: "glacier-browser-private"
         onDownloadRequested: function(download) {
-            download.accept()
+            downloadModel.addDownload(download)
         }
     }
 

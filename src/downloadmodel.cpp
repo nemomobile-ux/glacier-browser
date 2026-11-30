@@ -1,0 +1,203 @@
+#include "downloadmodel.h"
+
+#include <QUrl>
+
+DownloadModel::DownloadModel(QObject* parent)
+    : QAbstractListModel(parent)
+{
+}
+
+int DownloadModel::rowCount(const QModelIndex& parent) const
+{
+    if (parent.isValid()) {
+        return 0;
+    }
+    return m_items.count();
+}
+
+QVariant DownloadModel::data(const QModelIndex& index, int role) const
+{
+    if (!index.isValid() || index.row() < 0 || index.row() >= m_items.count()) {
+        return {};
+    }
+
+    const DownloadItem& item = m_items.at(index.row());
+    switch (role) {
+    case FileNameRole:
+        return item.fileName;
+    case UrlRole:
+        return item.url;
+    case StateRole:
+        return item.state;
+    case ReceivedBytesRole:
+        return item.receivedBytes;
+    case TotalBytesRole:
+        return item.totalBytes;
+    case DownloadDirectoryRole:
+        return item.downloadDirectory;
+    case IsFinishedRole:
+        return item.isFinished;
+    case IsPausedRole:
+        return item.isPaused;
+    default:
+        return {};
+    }
+}
+
+QHash<int, QByteArray> DownloadModel::roleNames() const
+{
+    return {
+        { FileNameRole, "fileName" },
+        { UrlRole, "url" },
+        { StateRole, "state" },
+        { ReceivedBytesRole, "receivedBytes" },
+        { TotalBytesRole, "totalBytes" },
+        { DownloadDirectoryRole, "downloadDirectory" },
+        { IsFinishedRole, "isFinished" },
+        { IsPausedRole, "isPaused" }
+    };
+}
+
+int DownloadModel::activeCount() const
+{
+    int count = 0;
+    for (const DownloadItem& item : m_items) {
+        if (!item.isFinished) {
+            ++count;
+        }
+    }
+    return count;
+}
+
+void DownloadModel::acceptDownload(QQuickWebEngineDownloadRequest* download)
+{
+    if (download) {
+        download->accept();
+    }
+}
+
+void DownloadModel::addDownload(QQuickWebEngineDownloadRequest* download)
+{
+    if (!download) {
+        return;
+    }
+
+    if (indexOfRequest(download) >= 0) {
+        return;
+    }
+
+    DownloadItem item;
+    item.request = download;
+    item.fileName = download->downloadFileName();
+    item.url = download->url().toString();
+    item.state = static_cast<int>(download->state());
+    item.receivedBytes = download->receivedBytes();
+    item.totalBytes = download->totalBytes();
+    item.downloadDirectory = download->downloadDirectory();
+    item.isFinished = download->isFinished();
+    item.isPaused = download->isPaused();
+
+    const int row = m_items.count();
+    beginInsertRows(QModelIndex(), row, row);
+    m_items.append(item);
+    endInsertRows();
+    emit activeCountChanged();
+
+    connect(download, &QQuickWebEngineDownloadRequest::receivedBytesChanged, this, [this, download]() {
+        updateItem(indexOfRequest(download));
+    });
+    connect(download, &QQuickWebEngineDownloadRequest::totalBytesChanged, this, [this, download]() {
+        updateItem(indexOfRequest(download));
+    });
+    connect(download, &QQuickWebEngineDownloadRequest::stateChanged, this, [this, download]() {
+        updateItem(indexOfRequest(download));
+    });
+    connect(download, &QQuickWebEngineDownloadRequest::isFinishedChanged, this, [this, download]() {
+        updateItem(indexOfRequest(download));
+    });
+    connect(download, &QQuickWebEngineDownloadRequest::isPausedChanged, this, [this, download]() {
+        updateItem(indexOfRequest(download));
+    });
+
+    download->accept();
+}
+
+void DownloadModel::updateItem(int row)
+{
+    if (row < 0 || row >= m_items.count()) {
+        return;
+    }
+
+    DownloadItem& item = m_items[row];
+    QQuickWebEngineDownloadRequest* download = item.request.data();
+    if (!download) {
+        return;
+    }
+
+    item.fileName = download->downloadFileName();
+    item.url = download->url().toString();
+    item.state = static_cast<int>(download->state());
+    item.receivedBytes = download->receivedBytes();
+    item.totalBytes = download->totalBytes();
+    item.downloadDirectory = download->downloadDirectory();
+    item.isFinished = download->isFinished();
+    item.isPaused = download->isPaused();
+
+    const QModelIndex idx = index(row);
+    emit dataChanged(idx, idx);
+    emit activeCountChanged();
+}
+
+int DownloadModel::indexOfRequest(QQuickWebEngineDownloadRequest* download) const
+{
+    for (int i = 0; i < m_items.count(); ++i) {
+        if (m_items.at(i).request.data() == download) {
+            return i;
+        }
+    }
+    return -1;
+}
+
+void DownloadModel::cancel(int row)
+{
+    if (row < 0 || row >= m_items.count()) {
+        return;
+    }
+    QQuickWebEngineDownloadRequest* download = m_items.at(row).request.data();
+    if (download) {
+        download->cancel();
+    }
+}
+
+void DownloadModel::pause(int row)
+{
+    if (row < 0 || row >= m_items.count()) {
+        return;
+    }
+    QQuickWebEngineDownloadRequest* download = m_items.at(row).request.data();
+    if (download) {
+        download->pause();
+    }
+}
+
+void DownloadModel::resume(int row)
+{
+    if (row < 0 || row >= m_items.count()) {
+        return;
+    }
+    QQuickWebEngineDownloadRequest* download = m_items.at(row).request.data();
+    if (download) {
+        download->resume();
+    }
+}
+
+void DownloadModel::remove(int row)
+{
+    if (row < 0 || row >= m_items.count()) {
+        return;
+    }
+    beginRemoveRows(QModelIndex(), row, row);
+    m_items.removeAt(row);
+    endRemoveRows();
+    emit activeCountChanged();
+}

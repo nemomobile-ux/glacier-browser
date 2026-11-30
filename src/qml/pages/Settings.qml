@@ -81,6 +81,66 @@ Page {
                 height: Theme.itemHeightLarge
                 onClicked: pageStack.push(Qt.resolvedUrl("HistoryPage.qml"))
             }
+
+            ListViewItemWithActions {
+                label: qsTr("Downloads")
+                description: qsTr("View downloaded files")
+                showNext: true
+                iconVisible: false
+                width: parent.width
+                height: Theme.itemHeightLarge
+                onClicked: pageStack.push(Qt.resolvedUrl("DownloadsPage.qml"))
+            }
+
+            Label {
+                text: qsTr("Privacy")
+                font.pixelSize: Theme.fontSizeLarge
+                anchors {
+                    left: parent.left
+                    leftMargin: Theme.itemSpacingLarge
+                    right: parent.right
+                    rightMargin: Theme.itemSpacingLarge
+                }
+            }
+
+            ListViewItemWithActions {
+                label: qsTr("Clear history")
+                showNext: false
+                iconVisible: false
+                width: parent.width
+                height: Theme.itemHeightLarge
+                onClicked: historyModel.clearHistory()
+            }
+
+            ListViewItemWithActions {
+                label: qsTr("Clear cookies")
+                showNext: false
+                iconVisible: false
+                width: parent.width
+                height: Theme.itemHeightLarge
+                onClicked: browserSettings.clearCookies()
+            }
+
+            ListViewItemWithActions {
+                label: qsTr("Clear cache")
+                showNext: false
+                iconVisible: false
+                width: parent.width
+                height: Theme.itemHeightLarge
+                onClicked: browserSettings.clearCache()
+            }
+
+            ListViewItemWithActions {
+                label: qsTr("Clear all browsing data")
+                showNext: false
+                iconVisible: false
+                width: parent.width
+                height: Theme.itemHeightLarge
+                onClicked: {
+                    historyModel.clearHistory()
+                    browserSettings.clearBrowsingData()
+                }
+            }
         }
     }
 }

@@ -3,6 +3,7 @@
         <file>components/AddressLine.qml</file>
         <file>components/WebContentView.qml</file>
         <file>pages/Bookmarks.qml</file>
+        <file>pages/DownloadsPage.qml</file>
         <file>pages/HistoryPage.qml</file>
         <file>pages/MainPage.qml</file>
         <file>pages/SearchEngines.qml</file>

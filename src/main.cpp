@@ -12,6 +12,7 @@
 
 #include "bookmarksmodel.h"
 #include "browsersettings.h"
+#include "downloadmodel.h"
 #include "historymodel.h"
 #include "searchenginemodel.h"
 #include "tabmodel.h"
@@ -25,6 +26,7 @@ Q_DECL_EXPORT int main(int argc, char* argv[])
 
     qmlRegisterType<BookmarksModel>("org.glacier.browser", 1, 0, "BookmarksModel");
     qmlRegisterType<BrowserSettings>("org.glacier.browser", 1, 0, "BrowserSettings");
+    qmlRegisterType<DownloadModel>("org.glacier.browser", 1, 0, "DownloadModel");
     qmlRegisterType<HistoryModel>("org.glacier.browser", 1, 0, "HistoryModel");
     qmlRegisterType<SearchEngineModel>("org.glacier.browser", 1, 0, "SearchEngineModel");
     qmlRegisterType<TabModel>("org.glacier.browser", 1, 0, "TabModel");

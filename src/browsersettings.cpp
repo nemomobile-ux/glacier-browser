@@ -1,4 +1,5 @@
 #include "browsersettings.h"
+#include "downloadmodel.h"
 
 #include <QGuiApplication>
 #include <QQuickWebEngineDownloadRequest>
@@ -6,6 +7,7 @@
 #include <QScreen>
 #include <QSettings>
 #include <QStandardPaths>
+#include <QWebEngineCookieStore>
 #include <QtMath>
 
 BrowserSettings::BrowserSettings(QObject* parent)
@@ -16,12 +18,16 @@ BrowserSettings::BrowserSettings(QObject* parent)
     applyUserAgent();
 
     QQuickWebEngineProfile* profile = QQuickWebEngineProfile::defaultProfile();
-    profile->setDownloadPath(QStandardPaths::writableLocation(QStandardPaths::DownloadLocation));
-    connect(profile, &QQuickWebEngineProfile::downloadRequested, this, [](QQuickWebEngineDownloadRequest* download) {
-        if (download) {
-            download->accept();
-        }
-    });
+    if (profile) {
+        profile->setDownloadPath(QStandardPaths::writableLocation(QStandardPaths::DownloadLocation));
+        connect(profile, &QQuickWebEngineProfile::downloadRequested, this, [this](QQuickWebEngineDownloadRequest* download) {
+            if (m_downloadModel) {
+                m_downloadModel->addDownload(download);
+            } else if (download) {
+                download->accept();
+            }
+        });
+    }
 }
 
 void BrowserSettings::setUserAgentMode(const QString& mode)
@@ -43,7 +49,41 @@ void BrowserSettings::setUserAgentMode(const QString& mode)
 
 void BrowserSettings::applyUserAgent()
 {
-    QQuickWebEngineProfile::defaultProfile()->setHttpUserAgent(resolveUserAgent());
+    QQuickWebEngineProfile* profile = QQuickWebEngineProfile::defaultProfile();
+    if (profile) {
+        profile->setHttpUserAgent(resolveUserAgent());
+    }
+}
+
+void BrowserSettings::setDownloadModel(DownloadModel* model)
+{
+    if (m_downloadModel == model) {
+        return;
+    }
+    m_downloadModel = model;
+    emit downloadModelChanged();
+}
+
+void BrowserSettings::clearCookies()
+{
+    QQuickWebEngineProfile* profile = QQuickWebEngineProfile::defaultProfile();
+    if (profile && profile->cookieStore()) {
+        profile->cookieStore()->deleteAllCookies();
+    }
+}
+
+void BrowserSettings::clearCache()
+{
+    QQuickWebEngineProfile* profile = QQuickWebEngineProfile::defaultProfile();
+    if (profile) {
+        profile->clearHttpCache();
+    }
+}
+
+void BrowserSettings::clearBrowsingData()
+{
+    clearCookies();
+    clearCache();
 }
 
 QString BrowserSettings::resolveUserAgent() const

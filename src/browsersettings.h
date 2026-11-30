@@ -3,9 +3,14 @@
 
 #include <QObject>
 
+#include "downloadmodel.h"
+
+class QQuickWebEngineDownloadRequest;
+
 class BrowserSettings : public QObject {
     Q_OBJECT
     Q_PROPERTY(QString userAgentMode READ userAgentMode WRITE setUserAgentMode NOTIFY userAgentModeChanged)
+    Q_PROPERTY(DownloadModel* downloadModel READ downloadModel WRITE setDownloadModel NOTIFY downloadModelChanged)
 
 public:
     explicit BrowserSettings(QObject* parent = nullptr);
@@ -14,12 +19,21 @@ public:
     Q_INVOKABLE void setUserAgentMode(const QString& mode);
     Q_INVOKABLE void applyUserAgent();
 
+    DownloadModel* downloadModel() const { return m_downloadModel; }
+    void setDownloadModel(DownloadModel* model);
+
+    Q_INVOKABLE void clearCookies();
+    Q_INVOKABLE void clearCache();
+    Q_INVOKABLE void clearBrowsingData();
+
 signals:
     void userAgentModeChanged();
+    void downloadModelChanged();
 
 private:
     QString resolveUserAgent() const;
     QString m_userAgentMode;
+    DownloadModel* m_downloadModel = nullptr;
 };
 
 #endif // BROWSERSETTINGS_H

@@ -5,6 +5,7 @@
 TabModel::TabModel(QObject* parent)
     : QAbstractListModel(parent)
     , m_currentIndex(-1)
+    , m_defaultTabUrl(QStringLiteral("https://duckduckgo.com"))
 {
     hash.insert(Qt::UserRole, QByteArray("url"));
     loadState();
@@ -40,7 +41,7 @@ void TabModel::removeTab(int idx)
     emit rowCountChanged();
 
     if (m_tabList.isEmpty()) {
-        addTab(QStringLiteral("https://duckduckgo.com"));
+        addTab(m_defaultTabUrl.isEmpty() ? QStringLiteral("https://duckduckgo.com") : m_defaultTabUrl);
         return;
     }
 
@@ -108,6 +109,16 @@ void TabModel::setCurrentIndex(int idx)
     saveState();
 }
 
+void TabModel::setDefaultTabUrl(const QString& url)
+{
+    const QString trimmed = url.trimmed();
+    if (trimmed.isEmpty() || trimmed == m_defaultTabUrl) {
+        return;
+    }
+    m_defaultTabUrl = trimmed;
+    emit defaultTabUrlChanged();
+}
+
 void TabModel::saveState()
 {
     QSettings settings;
@@ -136,7 +147,7 @@ void TabModel::loadState()
     settings.endArray();
 
     if (tabs.isEmpty()) {
-        tabs.append(QStringLiteral("https://duckduckgo.com"));
+        tabs.append(m_defaultTabUrl.isEmpty() ? QStringLiteral("https://duckduckgo.com") : m_defaultTabUrl);
     }
 
     beginResetModel();

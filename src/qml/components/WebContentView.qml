@@ -32,6 +32,9 @@ Item {
             return "https://" + value
         }
 
+        if (typeof searchEngineModel !== "undefined" && searchEngineModel.searchUrl) {
+            return searchEngineModel.searchUrl(value)
+        }
         return "https://duckduckgo.com/?q=" + encodeURIComponent(value) + "&t=nemomobile&ia=web"
     }
 

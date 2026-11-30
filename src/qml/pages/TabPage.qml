@@ -81,7 +81,10 @@ Page {
             margins: Theme.itemSpacingLarge
         }
         onClicked: {
-            tabModel.addTab("https://duckduckgo.com")
+            var homeUrl = (typeof searchEngineModel !== "undefined" && searchEngineModel.defaultHomeUrl)
+                    ? searchEngineModel.defaultHomeUrl()
+                    : "https://duckduckgo.com"
+            tabModel.addTab(homeUrl)
             if (stackView) {
                 stackView.pop()
             }

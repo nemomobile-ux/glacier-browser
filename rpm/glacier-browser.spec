@@ -18,6 +18,7 @@ BuildRequires:  pkgconfig(Qt6Core)
 BuildRequires:  pkgconfig(Qt6Gui)
 BuildRequires:  pkgconfig(Qt6Qml)
 BuildRequires:  pkgconfig(Qt6Quick)
+BuildRequires:  pkgconfig(Qt6Network)
 BuildRequires:  pkgconfig(Qt6Sql)
 BuildRequires:  pkgconfig(Qt6WebEngineQuick)
 BuildRequires:  qt6-linguist

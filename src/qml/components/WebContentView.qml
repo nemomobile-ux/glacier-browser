@@ -18,6 +18,7 @@ Item {
     property string contextSelectedText: ""
     property string contextMediaUrl: ""
     property bool contextIsImage: false
+    property string openSearchUrl: ""
     property bool permissionVisible: false
     property var pendingPermissionOrigin
     property int pendingPermissionFeature: -1
@@ -111,9 +112,17 @@ Item {
         }
 
         onLoadingChanged: function(loadRequest) {
-            if (!loading && realWeb.url.toString().length > 0 && !webWrapper.isPrivate) {
-                var pageTitle = realWeb.title.length > 0 ? realWeb.title : realWeb.url.toString()
-                historyModel.insertToHistory(realWeb.url.toString(), pageTitle)
+            if (!loading && realWeb.url.toString().length > 0) {
+                if (!webWrapper.isPrivate) {
+                    var pageTitle = realWeb.title.length > 0 ? realWeb.title : realWeb.url.toString()
+                    historyModel.insertToHistory(realWeb.url.toString(), pageTitle)
+                }
+                realWeb.runJavaScript(
+                    "(function(){var l=document.querySelector('link[rel=\"search\"][type=\"application/opensearchdescription+xml\"]'); return l ? l.href : '';})()",
+                    function(result) { webWrapper.openSearchUrl = result ? result.toString() : "" }
+                )
+            } else if (loading) {
+                webWrapper.openSearchUrl = ""
             }
         }
 
@@ -279,6 +288,18 @@ Item {
                         onClicked: {
                             webWrapper.contextMenuVisible = false
                             webWrapper.findRequested()
+                        }
+                    }
+                }
+                Label {
+                    width: parent.width
+                    visible: webWrapper.openSearchUrl.length > 0
+                    text: qsTr("Add search engine")
+                    MouseArea {
+                        anchors.fill: parent
+                        onClicked: {
+                            searchEngineModel.addEngineFromOpenSearchUrl(webWrapper.openSearchUrl)
+                            webWrapper.contextMenuVisible = false
                         }
                     }
                 }

@@ -142,6 +142,12 @@
 
 
 
+
+    <message>
+        <location filename="../src/qml/components/WebContentView.qml" line="297"/>
+        <source>Add search engine</source>
+        <translation>खोज इंजन जोड़ें</translation>
+    </message>
 </context>
 <context>
     <name>QObject</name>

@@ -86,6 +86,23 @@ void BrowserSettings::clearBrowsingData()
     clearCache();
 }
 
+int BrowserSettings::sitePermission(const QString& origin, int feature) const
+{
+    QSettings settings;
+    const QString key = QStringLiteral("permissions/%1/%2").arg(origin, QString::number(feature));
+    if (!settings.contains(key)) {
+        return -1;
+    }
+    return settings.value(key).toBool() ? 1 : 0;
+}
+
+void BrowserSettings::setSitePermission(const QString& origin, int feature, bool allowed)
+{
+    QSettings settings;
+    const QString key = QStringLiteral("permissions/%1/%2").arg(origin, QString::number(feature));
+    settings.setValue(key, allowed);
+}
+
 QString BrowserSettings::resolveUserAgent() const
 {
     bool mobile = true;

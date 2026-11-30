@@ -169,6 +169,12 @@ Page {
         value: (tabRepeater.itemAt(tabModel.currentIndex) !== null) ?  tabRepeater.itemAt(tabModel.currentIndex).url : '';
     }
 
+    Binding {
+        target: addressLine
+        property: "secure"
+        value: addressLine.addressLineText.toString().toLower().startsWith("https://")
+    }
+
 
 
 

@@ -16,6 +16,8 @@ Item {
     property bool contextMenuVisible: false
     property string contextLinkUrl: ""
     property string contextSelectedText: ""
+    property string contextMediaUrl: ""
+    property bool contextIsImage: false
     property bool permissionVisible: false
     property var pendingPermissionOrigin
     property int pendingPermissionFeature: -1
@@ -124,10 +126,22 @@ Item {
             request.accepted = true
             webWrapper.contextLinkUrl = request.linkUrl ? request.linkUrl.toString() : ""
             webWrapper.contextSelectedText = request.selectedText || ""
+            webWrapper.contextMediaUrl = request.mediaUrl ? request.mediaUrl.toString() : ""
+            webWrapper.contextIsImage = (request.mediaType === WebEngineContextMenuRequest.MediaTypeImage)
             webWrapper.contextMenuVisible = true
         }
 
         onFeaturePermissionRequested: function(securityOrigin, feature) {
+            var origin = securityOrigin.scheme + "://" + securityOrigin.host
+            var stored = (typeof browserSettings !== "undefined") ? browserSettings.sitePermission(origin, feature) : -1
+            if (stored === 1) {
+                realWeb.grantFeaturePermission(securityOrigin, feature, true)
+                return
+            }
+            if (stored === 0) {
+                realWeb.grantFeaturePermission(securityOrigin, feature, false)
+                return
+            }
             webWrapper.pendingPermissionOrigin = securityOrigin
             webWrapper.pendingPermissionFeature = feature
             webWrapper.permissionVisible = true
@@ -212,6 +226,36 @@ Item {
                 }
                 Label {
                     width: parent.width
+                    visible: webWrapper.contextLinkUrl.length > 0
+                    text: qsTr("Copy link address")
+                    MouseArea {
+                        anchors.fill: parent
+                        onClicked: {
+                            realWeb.triggerWebAction(WebEngineView.CopyLinkToClipboard)
+                            webWrapper.contextMenuVisible = false
+                        }
+                    }
+                }
+                Label {
+                    width: parent.width
+                    visible: webWrapper.contextIsImage && webWrapper.contextMediaUrl.length > 0
+                    text: qsTr("Open image in new tab")
+                    MouseArea { anchors.fill: parent; onClicked: { tabModel.addTab(webWrapper.contextMediaUrl, false); webWrapper.contextMenuVisible = false } }
+                }
+                Label {
+                    width: parent.width
+                    visible: webWrapper.contextIsImage && webWrapper.contextMediaUrl.length > 0
+                    text: qsTr("Copy image address")
+                    MouseArea {
+                        anchors.fill: parent
+                        onClicked: {
+                            realWeb.triggerWebAction(WebEngineView.CopyImageUrlToClipboard)
+                            webWrapper.contextMenuVisible = false
+                        }
+                    }
+                }
+                Label {
+                    width: parent.width
                     visible: webWrapper.contextSelectedText.length > 0
                     text: qsTr("Copy text")
                     MouseArea { anchors.fill: parent; onClicked: { realWeb.triggerWebAction(WebEngineView.Copy); webWrapper.contextMenuVisible = false } }
@@ -265,7 +309,16 @@ Item {
         color: "#80000000"
         z: 5
 
-        MouseArea { anchors.fill: parent; onClicked: { realWeb.grantFeaturePermission(webWrapper.pendingPermissionOrigin, webWrapper.pendingPermissionFeature, false); webWrapper.permissionVisible = false } }
+        MouseArea {
+            anchors.fill: parent
+            onClicked: {
+                var origin = webWrapper.pendingPermissionOrigin ? (webWrapper.pendingPermissionOrigin.scheme + "://" + webWrapper.pendingPermissionOrigin.host) : ""
+                if (origin.length > 0 && typeof browserSettings !== "undefined")
+                    browserSettings.setSitePermission(origin, webWrapper.pendingPermissionFeature, false)
+                realWeb.grantFeaturePermission(webWrapper.pendingPermissionOrigin, webWrapper.pendingPermissionFeature, false)
+                webWrapper.permissionVisible = false
+            }
+        }
 
         Rectangle {
             width: parent.width - Theme.itemSpacingLarge * 2
@@ -291,11 +344,23 @@ Item {
                     anchors.horizontalCenter: parent.horizontalCenter
                     Button {
                         text: qsTr("Deny")
-                        onClicked: { realWeb.grantFeaturePermission(webWrapper.pendingPermissionOrigin, webWrapper.pendingPermissionFeature, false); webWrapper.permissionVisible = false }
+                        onClicked: {
+                            var origin = webWrapper.pendingPermissionOrigin ? (webWrapper.pendingPermissionOrigin.scheme + "://" + webWrapper.pendingPermissionOrigin.host) : ""
+                            if (origin.length > 0 && typeof browserSettings !== "undefined")
+                                browserSettings.setSitePermission(origin, webWrapper.pendingPermissionFeature, false)
+                            realWeb.grantFeaturePermission(webWrapper.pendingPermissionOrigin, webWrapper.pendingPermissionFeature, false)
+                            webWrapper.permissionVisible = false
+                        }
                     }
                     Button {
                         text: qsTr("Allow")
-                        onClicked: { realWeb.grantFeaturePermission(webWrapper.pendingPermissionOrigin, webWrapper.pendingPermissionFeature, true); webWrapper.permissionVisible = false }
+                        onClicked: {
+                            var origin = webWrapper.pendingPermissionOrigin ? (webWrapper.pendingPermissionOrigin.scheme + "://" + webWrapper.pendingPermissionOrigin.host) : ""
+                            if (origin.length > 0 && typeof browserSettings !== "undefined")
+                                browserSettings.setSitePermission(origin, webWrapper.pendingPermissionFeature, true)
+                            realWeb.grantFeaturePermission(webWrapper.pendingPermissionOrigin, webWrapper.pendingPermissionFeature, true)
+                            webWrapper.permissionVisible = false
+                        }
                     }
                 }
             }

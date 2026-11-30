@@ -26,6 +26,9 @@ public:
     Q_INVOKABLE void clearCache();
     Q_INVOKABLE void clearBrowsingData();
 
+    Q_INVOKABLE int sitePermission(const QString& origin, int feature) const;
+    Q_INVOKABLE void setSitePermission(const QString& origin, int feature, bool allowed);
+
 signals:
     void userAgentModeChanged();
     void downloadModelChanged();

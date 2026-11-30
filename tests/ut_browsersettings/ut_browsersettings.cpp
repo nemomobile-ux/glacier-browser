@@ -19,6 +19,7 @@ private slots:
     void testSetUserAgentMode();
     void testInvalidUserAgentMode();
     void testDownloadModelProperty();
+    void testSitePermissions();
 };
 
 static QTemporaryDir *s_configDir = nullptr;
@@ -73,6 +74,16 @@ void Ut_BrowserSettings::testDownloadModelProperty()
     settings.setDownloadModel(&model);
     QCOMPARE(settings.downloadModel(), &model);
     QCOMPARE(spy.count(), 1);
+}
+
+void Ut_BrowserSettings::testSitePermissions()
+{
+    BrowserSettings settings;
+    QCOMPARE(settings.sitePermission(QStringLiteral("https://example.com"), 1), -1);
+    settings.setSitePermission(QStringLiteral("https://example.com"), 1, true);
+    QCOMPARE(settings.sitePermission(QStringLiteral("https://example.com"), 1), 1);
+    settings.setSitePermission(QStringLiteral("https://example.com"), 1, false);
+    QCOMPARE(settings.sitePermission(QStringLiteral("https://example.com"), 1), 0);
 }
 
 int main(int argc, char** argv)

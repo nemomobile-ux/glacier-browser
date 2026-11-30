@@ -7,16 +7,30 @@ Item {
     width: parent.width
 
     property alias addressLineText: urlLine.text
+    property bool secure: false
 
     height: urlLine.height + Theme.itemSpacingLarge * 2
+
+    Image {
+        id: lockIcon
+        source: "image://theme/lock"
+        width: Theme.itemHeightExtraSmall
+        height: Theme.itemHeightExtraSmall
+        visible: addressLine.secure
+        anchors {
+            left: parent.left
+            leftMargin: Theme.itemSpacingLarge
+            verticalCenter: parent.verticalCenter
+        }
+    }
 
     TextField {
         id: urlLine
         anchors {
-            left: parent.left
+            left: lockIcon.visible ? lockIcon.right : parent.left
             right: parent.right
             verticalCenter: parent.verticalCenter
-            leftMargin: Theme.itemSpacingLarge
+            leftMargin: lockIcon.visible ? Theme.itemSpacingSmall : Theme.itemSpacingLarge
             rightMargin: Theme.itemSpacingLarge
         }
         inputMethodHints: Qt.ImhNoAutoUppercase

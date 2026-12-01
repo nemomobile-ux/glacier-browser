@@ -291,6 +291,8 @@ Page {
                 tabIndex: index
                 isPrivate: model.isPrivate
                 webProfile: model.isPrivate && typeof privateProfile !== "undefined" ? privateProfile : WebEngineProfile.defaultProfile
+                onCanGoBackChanged: if (index === tabModel.currentIndex) mainPage.updateCanGoBack()
+                Component.onCompleted: if (index === tabModel.currentIndex) mainPage.updateCanGoBack()
                 onFindRequested: {
                     mainPage.findVisible = true
                     findField.forceActiveFocus()
@@ -378,6 +380,18 @@ Page {
         property: "secure"
         value: addressLine.addressLineText.toString().toLowerCase().startsWith("https://")
     }
+
+    function updateCanGoBack() {
+        var ldr = tabRepeater.itemAt(tabModel.currentIndex)
+        addressLine.canGoBack = (ldr && ldr.item) ? ldr.item.canGoBack : false
+    }
+
+    Connections {
+        target: tabModel
+        function onCurrentIndexChanged() { mainPage.updateCanGoBack() }
+    }
+
+    Component.onCompleted: updateCanGoBack()
 
 
 

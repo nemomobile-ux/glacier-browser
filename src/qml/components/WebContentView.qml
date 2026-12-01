@@ -27,12 +27,16 @@ Item {
     property var pendingCertError: null
     property string certErrorText: ""
     property alias title: realWeb.title
+    property alias canGoBack: realWeb.canGoBack
 
     signal findRequested()
     signal bookmarkRequested(string url, string title, var icon)
     property alias icon: realWeb.icon
     property alias loading: realWeb.loading
     property alias loadProgress: realWeb.loadProgress
+    function goBackPage() {
+        if (realWeb.canGoBack) Qt.callLater(function() { if (realWeb && realWeb.canGoBack) realWeb.goBack() })
+    }
 
     function normalizeUrl(inputUrl) {
         var value = (inputUrl || "").toString().trim()

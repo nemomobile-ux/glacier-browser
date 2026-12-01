@@ -9,10 +9,31 @@ Item {
     property alias addressLineText: urlLine.text
     property alias inputActive: urlLine.activeFocus
     property bool secure: false
+    property bool canGoBack: false
 
     signal securityInfoRequested()
+    signal backRequested()
 
     height: urlLine.height + Theme.itemSpacingLarge * 2
+
+    Image {
+        id: backButton
+        source: "image://theme/angle-left"
+        width: Theme.itemHeightExtraSmall
+        height: Theme.itemHeightExtraSmall
+        visible: addressLine.canGoBack
+        anchors {
+            left: parent.left
+            leftMargin: Theme.itemSpacingLarge
+            verticalCenter: parent.verticalCenter
+        }
+
+        MouseArea {
+            anchors.fill: parent
+            anchors.margins: -Theme.itemSpacingSmall
+            onClicked: addressLine.backRequested()
+        }
+    }
 
     Image {
         id: lockIcon
@@ -21,8 +42,8 @@ Item {
         height: Theme.itemHeightExtraSmall
         visible: addressLine.secure
         anchors {
-            left: parent.left
-            leftMargin: Theme.itemSpacingLarge
+            left: backButton.visible ? backButton.right : parent.left
+            leftMargin: backButton.visible ? Theme.itemSpacingSmall : Theme.itemSpacingLarge
             verticalCenter: parent.verticalCenter
         }
 
@@ -36,10 +57,10 @@ Item {
     TextField {
         id: urlLine
         anchors {
-            left: lockIcon.visible ? lockIcon.right : parent.left
+            left: lockIcon.visible ? lockIcon.right : (backButton.visible ? backButton.right : parent.left)
             right: parent.right
             verticalCenter: parent.verticalCenter
-            leftMargin: lockIcon.visible ? Theme.itemSpacingSmall : Theme.itemSpacingLarge
+            leftMargin: (lockIcon.visible || backButton.visible) ? Theme.itemSpacingSmall : Theme.itemSpacingLarge
             rightMargin: Theme.itemSpacingLarge
         }
         inputMethodHints: Qt.ImhNoAutoUppercase

@@ -1,6 +1,7 @@
 import QtQuick
 import Nemo
 import Nemo.Controls
+import Qt.labs.platform as Platform
 
 Page {
 
@@ -17,25 +18,11 @@ Page {
         tools: [
             ToolButton {
                 iconSource: "image://theme/download"
-                onClicked: {
-                    if (bookmarksModel) {
-                        var ok = bookmarksModel.importFromHtml("")
-                        bookmarksStatus.text = ok ? qsTr("Bookmarks imported") : qsTr("Import failed")
-                        bookmarksStatus.visible = true
-                        statusTimer.restart()
-                    }
-                }
+                onClicked: importDialog.open()
             },
             ToolButton {
                 iconSource: "image://theme/upload"
-                onClicked: {
-                    if (bookmarksModel) {
-                        var ok = bookmarksModel.exportToHtml("")
-                        bookmarksStatus.text = ok ? qsTr("Bookmarks exported") : qsTr("Export failed")
-                        bookmarksStatus.visible = true
-                        statusTimer.restart()
-                    }
-                }
+                onClicked: exportDialog.open()
             },
             ToolButton {
                 iconSource: "image://theme/plus"
@@ -167,4 +154,38 @@ Page {
         }
     }
 
+    Platform.FileDialog {
+        id: exportDialog
+        title: qsTr("Export bookmarks")
+        fileMode: Platform.FileDialog.SaveFile
+        nameFilters: [qsTr("HTML bookmarks (*.html)"), qsTr("All files (*)")]
+        defaultSuffix: "html"
+        currentFile: "file://" + (bookmarksModel ? bookmarksModel.defaultBookmarksPath() : "bookmarks.html")
+        onAccepted: {
+            if (bookmarksModel) {
+                var path = selectedFile.toString().replace(/^file:\/\//, "")
+                var ok = bookmarksModel.exportToHtml(path)
+                bookmarksStatus.text = ok ? qsTr("Bookmarks exported") : qsTr("Export failed")
+                bookmarksStatus.visible = true
+                statusTimer.restart()
+            }
+        }
+    }
+
+    Platform.FileDialog {
+        id: importDialog
+        title: qsTr("Import bookmarks")
+        fileMode: Platform.FileDialog.OpenFile
+        nameFilters: [qsTr("HTML bookmarks (*.html *.htm)"), qsTr("All files (*)")]
+        currentFile: "file://" + (bookmarksModel ? bookmarksModel.defaultBookmarksPath() : "bookmarks.html")
+        onAccepted: {
+            if (bookmarksModel) {
+                var path = selectedFile.toString().replace(/^file:\/\//, "")
+                var ok = bookmarksModel.importFromHtml(path)
+                bookmarksStatus.text = ok ? qsTr("Bookmarks imported") : qsTr("Import failed")
+                bookmarksStatus.visible = true
+                statusTimer.restart()
+            }
+        }
+    }
 }

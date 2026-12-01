@@ -48,6 +48,8 @@ QVariant DownloadModel::data(const QModelIndex& index, int role) const
         return item.isFinished;
     case IsPausedRole:
         return item.isPaused;
+    case MimeTypeRole:
+        return item.mimeType;
     default:
         return {};
     }
@@ -63,7 +65,8 @@ QHash<int, QByteArray> DownloadModel::roleNames() const
         { TotalBytesRole, "totalBytes" },
         { DownloadDirectoryRole, "downloadDirectory" },
         { IsFinishedRole, "isFinished" },
-        { IsPausedRole, "isPaused" }
+        { IsPausedRole, "isPaused" },
+        { MimeTypeRole, "mimeType" }
     };
 }
 
@@ -99,6 +102,7 @@ void DownloadModel::addDownload(QQuickWebEngineDownloadRequest* download)
     item.request = download;
     item.fileName = download->downloadFileName();
     item.url = download->url().toString();
+    item.mimeType = download->mimeType();
     item.state = static_cast<int>(download->state());
     item.receivedBytes = download->receivedBytes();
     item.totalBytes = download->totalBytes();
@@ -174,6 +178,9 @@ void DownloadModel::updateItem(int row)
 
     item.fileName = download->downloadFileName();
     item.url = download->url().toString();
+    if (!download->mimeType().isEmpty()) {
+        item.mimeType = download->mimeType();
+    }
     item.state = static_cast<int>(download->state());
     item.receivedBytes = download->receivedBytes();
     item.totalBytes = download->totalBytes();
@@ -337,6 +344,7 @@ void DownloadModel::saveState() const
         settings.setArrayIndex(saved);
         settings.setValue(QStringLiteral("fileName"), item.fileName);
         settings.setValue(QStringLiteral("url"), item.url);
+        settings.setValue(QStringLiteral("mimeType"), item.mimeType);
         settings.setValue(QStringLiteral("state"), item.state);
         settings.setValue(QStringLiteral("receivedBytes"), item.receivedBytes);
         settings.setValue(QStringLiteral("totalBytes"), item.totalBytes);
@@ -358,6 +366,7 @@ void DownloadModel::loadState()
         DownloadItem item;
         item.fileName = settings.value(QStringLiteral("fileName")).toString();
         item.url = settings.value(QStringLiteral("url")).toString();
+        item.mimeType = settings.value(QStringLiteral("mimeType")).toString();
         item.state = settings.value(QStringLiteral("state")).toInt();
         item.receivedBytes = settings.value(QStringLiteral("receivedBytes")).toLongLong();
         item.totalBytes = settings.value(QStringLiteral("totalBytes")).toLongLong();

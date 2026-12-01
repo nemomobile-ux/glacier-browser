@@ -42,12 +42,16 @@ Page {
                     var mb = totalBytes / (1024 * 1024)
                     sizeText = mb >= 1 ? mb.toFixed(1) + " MB" : Math.round(totalBytes / 1024) + " KB"
                 }
-                if (isFinished && state === 2) return qsTr("Completed") + (sizeText.length > 0 ? " · " + sizeText : "")
-                if (isFinished && state === 3) return qsTr("Cancelled")
-                if (isFinished && state === 4) return qsTr("Interrupted")
-                if (isPaused) return qsTr("Paused") + (totalBytes > 0 ? " · " + Math.round(receivedBytes * 100 / totalBytes) + "%" : "")
-                if (totalBytes > 0) return Math.round(receivedBytes * 100 / totalBytes) + "%" + (sizeText.length > 0 ? " · " + sizeText : "")
-                return qsTr("Downloading")
+                var mimeText = (typeof mimeType !== "undefined" && mimeType.length > 0) ? mimeType : ""
+                var extra = ""
+                if (sizeText.length > 0) extra += sizeText
+                if (mimeText.length > 0) extra += (extra.length > 0 ? " · " : "") + mimeText
+                if (isFinished && state === 2) return qsTr("Completed") + (extra.length > 0 ? " · " + extra : "")
+                if (isFinished && state === 3) return qsTr("Cancelled") + (extra.length > 0 ? " · " + extra : "")
+                if (isFinished && state === 4) return qsTr("Interrupted") + (extra.length > 0 ? " · " + extra : "")
+                if (isPaused) return qsTr("Paused") + (totalBytes > 0 ? " · " + Math.round(receivedBytes * 100 / totalBytes) + "%" : "") + (extra.length > 0 ? " · " + extra : "")
+                if (totalBytes > 0) return Math.round(receivedBytes * 100 / totalBytes) + "%" + (extra.length > 0 ? " · " + extra : "")
+                return qsTr("Downloading") + (extra.length > 0 ? " · " + extra : "")
             }
             showNext: false
             iconVisible: false

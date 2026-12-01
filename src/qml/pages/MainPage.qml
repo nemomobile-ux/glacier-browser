@@ -380,6 +380,84 @@ Page {
         }
     }
 
+    Connections {
+        target: typeof browserSettings !== "undefined" ? browserSettings : null
+        function onDownloadPromptRequested(suggestedName, suggestedDir, mimeType) {
+            downloadPromptName.text = suggestedName
+            downloadPromptDir.text = suggestedDir
+            downloadPromptMime.text = mimeType
+            downloadPrompt.visible = true
+            downloadPromptName.forceActiveFocus()
+        }
+    }
+
+    Rectangle {
+        id: downloadPrompt
+        anchors.fill: parent
+        visible: false
+        color: "#80000000"
+        z: 20
+
+        MouseArea { anchors.fill: parent; onClicked: {} }
+
+        Rectangle {
+            width: parent.width - Theme.itemSpacingLarge * 2
+            height: downloadPromptColumn.height + Theme.itemSpacingLarge * 2
+            anchors.centerIn: parent
+            color: Theme.backgroundColor
+            radius: Theme.dp(4)
+
+            Column {
+                id: downloadPromptColumn
+                width: parent.width - Theme.itemSpacingLarge * 2
+                anchors.centerIn: parent
+                spacing: Theme.itemSpacingLarge
+
+                Label { text: qsTr("Save download"); width: parent.width; font.pixelSize: Theme.fontSizeMedium }
+
+                Label {
+                    id: downloadPromptMime
+                    width: parent.width
+                    font.pixelSize: Theme.fontSizeSmall
+                    color: Theme.textColor
+                    visible: text.length > 0
+                }
+
+                TextField {
+                    id: downloadPromptName
+                    width: parent.width
+                    placeholderText: qsTr("File name")
+                }
+
+                TextField {
+                    id: downloadPromptDir
+                    width: parent.width
+                    placeholderText: qsTr("Download directory")
+                }
+
+                Row {
+                    spacing: Theme.itemSpacingLarge
+                    anchors.horizontalCenter: parent.horizontalCenter
+                    Button {
+                        text: qsTr("Cancel")
+                        onClicked: {
+                            downloadPrompt.visible = false
+                            if (typeof browserSettings !== "undefined") browserSettings.rejectPendingDownload()
+                        }
+                    }
+                    Button {
+                        text: qsTr("Save")
+                        onClicked: {
+                            downloadPrompt.visible = false
+                            if (typeof browserSettings !== "undefined")
+                                browserSettings.acceptPendingDownload(downloadPromptDir.text, downloadPromptName.text)
+                        }
+                    }
+                }
+            }
+        }
+    }
+
     Component.onCompleted: updateCanGoBack()
 
 

@@ -88,6 +88,14 @@ Page {
                 }
             }
 
+            RightCheckBox {
+                label: qsTr("Ask where to save downloads")
+                checked: typeof browserSettings !== "undefined" && browserSettings.askDownloadLocation
+                onCheckedChanged: {
+                    if (typeof browserSettings !== "undefined") browserSettings.askDownloadLocation = checked
+                }
+            }
+
             ListViewItemWithActions {
                 label: qsTr("Downloads")
                 description: qsTr("View downloaded files")

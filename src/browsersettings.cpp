@@ -26,15 +26,27 @@ BrowserSettings::BrowserSettings(QObject* parent)
     QSettings settings;
     m_userAgentMode = settings.value(QStringLiteral("userAgentMode"), QStringLiteral("auto")).toString();
     m_openAfterDownload = settings.value(QStringLiteral("openAfterDownload"), false).toBool();
+    m_askDownloadLocation = settings.value(QStringLiteral("askDownloadLocation"), false).toBool();
     applyUserAgent();
 
     QQuickWebEngineProfile* profile = QQuickWebEngineProfile::defaultProfile();
     if (profile) {
         profile->setDownloadPath(QStandardPaths::writableLocation(QStandardPaths::DownloadLocation));
         connect(profile, &QQuickWebEngineProfile::downloadRequested, this, [this](QQuickWebEngineDownloadRequest* download) {
+            if (!download) {
+                return;
+            }
+            if (m_askDownloadLocation) {
+                m_pendingDownload = download;
+                const QString suggestedName = download->downloadFileName();
+                const QString suggestedDir = download->downloadDirectory();
+                const QString mime = download->mimeType();
+                emit downloadPromptRequested(suggestedName, suggestedDir, mime);
+                return;
+            }
             if (m_downloadModel) {
                 m_downloadModel->addDownload(download);
-            } else if (download) {
+            } else {
                 download->accept();
             }
         });
@@ -84,6 +96,46 @@ void BrowserSettings::setOpenAfterDownload(bool enabled)
     QSettings settings;
     settings.setValue(QStringLiteral("openAfterDownload"), m_openAfterDownload);
     emit openAfterDownloadChanged();
+}
+
+void BrowserSettings::setAskDownloadLocation(bool enabled)
+{
+    if (m_askDownloadLocation == enabled) {
+        return;
+    }
+    m_askDownloadLocation = enabled;
+    QSettings settings;
+    settings.setValue(QStringLiteral("askDownloadLocation"), m_askDownloadLocation);
+    emit askDownloadLocationChanged();
+}
+
+void BrowserSettings::acceptPendingDownload(const QString& directory, const QString& fileName)
+{
+    QQuickWebEngineDownloadRequest* download = m_pendingDownload.data();
+    m_pendingDownload.clear();
+    if (!download) {
+        return;
+    }
+    if (!directory.trimmed().isEmpty()) {
+        download->setDownloadDirectory(directory.trimmed());
+    }
+    if (!fileName.trimmed().isEmpty()) {
+        download->setDownloadFileName(fileName.trimmed());
+    }
+    if (m_downloadModel) {
+        m_downloadModel->addDownload(download);
+    } else {
+        download->accept();
+    }
+}
+
+void BrowserSettings::rejectPendingDownload()
+{
+    QQuickWebEngineDownloadRequest* download = m_pendingDownload.data();
+    m_pendingDownload.clear();
+    if (download) {
+        download->cancel();
+    }
 }
 
 void BrowserSettings::clearCookies()

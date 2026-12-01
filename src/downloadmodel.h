@@ -24,7 +24,8 @@ public:
         TotalBytesRole,
         DownloadDirectoryRole,
         IsFinishedRole,
-        IsPausedRole
+        IsPausedRole,
+        MimeTypeRole
     };
 
     explicit DownloadModel(QObject* parent = nullptr);
@@ -59,6 +60,7 @@ private:
         QPointer<QQuickWebEngineDownloadRequest> request;
         QString fileName;
         QString url;
+        QString mimeType;
         int state = 0;
         qint64 receivedBytes = 0;
         qint64 totalBytes = 0;

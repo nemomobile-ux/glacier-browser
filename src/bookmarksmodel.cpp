@@ -3,8 +3,14 @@
 
 #include <QDateTime>
 #include <QDebug>
+#include <QDir>
+#include <QFile>
+#include <QRegularExpression>
+#include <QSet>
 #include <QSqlError>
 #include <QSqlQuery>
+#include <QStandardPaths>
+#include <QTextStream>
 
 BookmarksModel::BookmarksModel(QObject* parent)
     : QAbstractListModel(parent)
@@ -158,4 +164,115 @@ void BookmarksModel::updateBookmark(const QString& oldUrl, const QString& title,
         }
     }
     rebuild();
+}
+
+QString BookmarksModel::defaultBookmarksPath() const
+{
+    QString dir = QStandardPaths::writableLocation(QStandardPaths::DocumentsLocation);
+    if (dir.isEmpty()) {
+        dir = QStandardPaths::writableLocation(QStandardPaths::HomeLocation);
+    }
+    QDir().mkpath(dir);
+    return dir + QStringLiteral("/glacier-browser-bookmarks.html");
+}
+
+bool BookmarksModel::exportToHtml(const QString& path)
+{
+    const QString outPath = path.isEmpty() ? defaultBookmarksPath() : path;
+    QFile file(outPath);
+    if (!file.open(QIODevice::WriteOnly | QIODevice::Text | QIODevice::Truncate)) {
+        qWarning() << "Failed to export bookmarks:" << outPath << file.errorString();
+        return false;
+    }
+
+    QTextStream out(&file);
+    out.setEncoding(QStringConverter::Utf8);
+    out << "<!DOCTYPE NETSCAPE-Bookmark-file-1>\n";
+    out << "<META HTTP-EQUIV=\"Content-Type\" CONTENT=\"text/html; charset=UTF-8\">\n";
+    out << "<TITLE>Bookmarks</TITLE>\n<H1>Bookmarks</H1>\n<DL><p>\n";
+    for (const BookmarksItem& item : m_allBookmarks) {
+        QString title = item.title.toHtmlEscaped();
+        QString url = item.url.toHtmlEscaped();
+        QString icon = item.favicon.toHtmlEscaped();
+        out << "    <DT><A HREF=\"" << url << "\"";
+        if (!icon.isEmpty()) {
+            out << " ICON=\"" << icon << "\"";
+        }
+        out << ">" << title << "</A>\n";
+    }
+    out << "</DL><p>\n";
+    file.close();
+    return true;
+}
+
+bool BookmarksModel::importFromHtml(const QString& path)
+{
+    const QString inPath = path.isEmpty() ? defaultBookmarksPath() : path;
+    QFile file(inPath);
+    if (!file.open(QIODevice::ReadOnly | QIODevice::Text)) {
+        qWarning() << "Failed to import bookmarks:" << inPath << file.errorString();
+        return false;
+    }
+
+    const QString content = QString::fromUtf8(file.readAll());
+    file.close();
+
+    QRegularExpression re(QString("<A\\s+[^>]*HREF\\s*=\\s*\"([^\"]+)\"[^>]*>(.*?)</A>"),
+        QRegularExpression::CaseInsensitiveOption | QRegularExpression::DotMatchesEverythingOption);
+    QRegularExpression iconRe(QString("\\bICON\\s*=\\s*\"([^\"]*)\""),
+        QRegularExpression::CaseInsensitiveOption);
+
+    QSet<QString> existing;
+    for (const BookmarksItem& item : m_allBookmarks) {
+        existing.insert(item.url);
+    }
+
+    bool changed = false;
+    QSqlDatabase db = DbAdapter::instance().database();
+    db.transaction();
+
+    QRegularExpressionMatchIterator it = re.globalMatch(content);
+    while (it.hasNext()) {
+        const QRegularExpressionMatch m = it.next();
+        QString url = m.captured(1).trimmed();
+        QString title = m.captured(2).trimmed();
+        title.replace(QRegularExpression(QStringLiteral("<[^>]+>")), QString());
+        title = title.trimmed();
+
+        QString icon;
+        const QRegularExpressionMatch im = iconRe.match(m.captured(0));
+        if (im.hasMatch()) {
+            icon = im.captured(1).trimmed();
+        }
+
+        if (url.isEmpty() || title.isEmpty() || existing.contains(url)) {
+            continue;
+        }
+
+        QSqlQuery query(db);
+        query.prepare(QStringLiteral("INSERT INTO bookmarks (`title`, `url`, `favicon`, `timestamp`) "
+                                     "VALUES (:title, :url, :favicon, :timestamp)"));
+        query.bindValue(QStringLiteral(":title"), title);
+        query.bindValue(QStringLiteral(":url"), url);
+        query.bindValue(QStringLiteral(":favicon"), icon);
+        query.bindValue(QStringLiteral(":timestamp"), QDateTime::currentDateTime().toMSecsSinceEpoch());
+        if (!query.exec()) {
+            qWarning() << "Failed to import bookmark:" << query.lastError().text();
+            continue;
+        }
+
+        BookmarksItem item;
+        item.title = title;
+        item.url = url;
+        item.favicon = icon;
+        m_allBookmarks.append(item);
+        existing.insert(url);
+        changed = true;
+    }
+
+    db.commit();
+    if (changed) {
+        rebuild();
+    }
+    return true;
 }

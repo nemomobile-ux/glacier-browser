@@ -20,6 +20,9 @@ public:
     Q_INVOKABLE void insertToBookmarks(QString url = "", QString title = "", QString favicon = "");
     Q_INVOKABLE void removeFromBookmarks(QString url = "");
     Q_INVOKABLE void updateBookmark(const QString& oldUrl, const QString& title, const QString& url, const QString& favicon = QString());
+    Q_INVOKABLE bool exportToHtml(const QString& path = QString());
+    Q_INVOKABLE bool importFromHtml(const QString& path = QString());
+    Q_INVOKABLE QString defaultBookmarksPath() const;
 
     QString filter() const { return m_filter; }
     void setFilter(const QString& filter);

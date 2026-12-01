@@ -16,13 +16,54 @@ Page {
         showBackButton: true
         tools: [
             ToolButton {
+                iconSource: "image://theme/download"
+                onClicked: {
+                    if (bookmarksModel) {
+                        var ok = bookmarksModel.importFromHtml("")
+                        bookmarksStatus.text = ok ? qsTr("Bookmarks imported") : qsTr("Import failed")
+                        bookmarksStatus.visible = true
+                        statusTimer.restart()
+                    }
+                }
+            },
+            ToolButton {
+                iconSource: "image://theme/upload"
+                onClicked: {
+                    if (bookmarksModel) {
+                        var ok = bookmarksModel.exportToHtml("")
+                        bookmarksStatus.text = ok ? qsTr("Bookmarks exported") : qsTr("Export failed")
+                        bookmarksStatus.visible = true
+                        statusTimer.restart()
+                    }
+                }
+            },
+            ToolButton {
                 iconSource: "image://theme/plus"
                 onClicked: {
-                    console.log("add bookmark: " + addUrl + " " + bookmarksModel + " " + addIcon)
-                    bookmarksModel.insertToBookmarks(addUrl, addTitle, addIcon)
+                    if (bookmarksModel)
+                        bookmarksModel.insertToBookmarks(addUrl, addTitle, addIcon)
                 }
             }
         ]
+    }
+
+    Timer {
+        id: statusTimer
+        interval: 2500
+        onTriggered: bookmarksStatus.visible = false
+    }
+
+    Label {
+        id: bookmarksStatus
+        visible: false
+        anchors {
+            horizontalCenter: parent.horizontalCenter
+            bottom: parent.bottom
+            bottomMargin: Theme.itemSpacingLarge * 2
+        }
+        z: 20
+        font.pixelSize: Theme.fontSizeSmall
+        color: Theme.accentColor
     }
 
 
@@ -44,18 +85,10 @@ Page {
             height: Theme.itemHeightLarge
 
             onClicked: {
-                console.log("Bookmarks - load web page: " + title + " " + url);
-
-//                if (tabModel.rowCount === 0) {
-                    tabModel.addTab(url)
-//                } else {
-//                    tabModel.changeTab(tabModel.currentIndex, url)
-//                }
-
-                if (stackView) {
-                    stackView.pop()
+                tabModel.addTab(url)
+                if (pageStack) {
+                    pageStack.pop()
                 }
-
             }
 
             actions:[

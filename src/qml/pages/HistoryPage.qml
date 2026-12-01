@@ -41,6 +41,30 @@ Page {
         }
         clip: true
         model: historyModel
+        section.property: "section"
+        section.criteria: ViewSection.FullString
+        section.delegate: Rectangle {
+            width: (parent != null) ? parent.width : 0
+            height: Theme.itemHeightExtraSmall
+            color: "transparent"
+            Label {
+                anchors {
+                    left: parent.left
+                    leftMargin: Theme.itemSpacingLarge
+                    verticalCenter: parent.verticalCenter
+                }
+                text: {
+                    if (section === "Today") return qsTr("Today")
+                    if (section === "Yesterday") return qsTr("Yesterday")
+                    if (section === "Last 7 days") return qsTr("Last 7 days")
+                    if (section === "Last 30 days") return qsTr("Last 30 days")
+                    if (section === "Older") return qsTr("Older")
+                    return qsTr("Unknown")
+                }
+                font.pixelSize: Theme.fontSizeSmall
+                color: Theme.accentColor
+            }
+        }
 
         delegate: ListViewItemWithActions {
             label: title

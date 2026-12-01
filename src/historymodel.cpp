@@ -1,6 +1,7 @@
 #include "historymodel.h"
 #include "dbadapter.h"
 
+#include <QDate>
 #include <QDateTime>
 #include <QDebug>
 #include <QSqlError>
@@ -12,6 +13,29 @@ HistoryModel::HistoryModel(QObject* parent)
     hash.insert(Qt::UserRole, QByteArray("title"));
     hash.insert(Qt::UserRole + 1, QByteArray("url"));
     hash.insert(Qt::UserRole + 2, QByteArray("timestamp"));
+    hash.insert(Qt::UserRole + 3, QByteArray("section"));
+}
+
+static QString historySection(qint64 timestamp)
+{
+    if (timestamp <= 0) {
+        return QStringLiteral("Unknown");
+    }
+    const QDate date = QDateTime::fromMSecsSinceEpoch(timestamp).date();
+    const QDate today = QDate::currentDate();
+    if (date == today) {
+        return QStringLiteral("Today");
+    }
+    if (date == today.addDays(-1)) {
+        return QStringLiteral("Yesterday");
+    }
+    if (date >= today.addDays(-7)) {
+        return QStringLiteral("Last 7 days");
+    }
+    if (date >= today.addDays(-30)) {
+        return QStringLiteral("Last 30 days");
+    }
+    return QStringLiteral("Older");
 }
 
 QVariant HistoryModel::data(const QModelIndex& index, int role) const
@@ -28,6 +52,8 @@ QVariant HistoryModel::data(const QModelIndex& index, int role) const
         return item.url;
     case Qt::UserRole + 2:
         return item.timestamp;
+    case Qt::UserRole + 3:
+        return historySection(item.timestamp);
     default:
         return QVariant();
     }

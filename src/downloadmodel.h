@@ -51,7 +51,7 @@ public slots:
 signals:
     void activeCountChanged();
     void retryRequested(const QString& url);
-    void downloadFinished(const QString& fileName, bool success);
+    void downloadFinished(const QString& fileName, const QString& path, bool success);
     void downloadProgress(const QString& fileName, qint64 received, qint64 total);
 
 private:

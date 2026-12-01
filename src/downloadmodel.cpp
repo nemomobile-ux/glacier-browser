@@ -206,7 +206,10 @@ void DownloadModel::updateItem(int row)
             m_transferClient->finishTransfer(item.transferId, status, success ? QString() : item.fileName);
         }
 #endif
-        emit downloadFinished(item.fileName, success);
+        const QString fullPath = item.downloadDirectory.isEmpty()
+            ? item.fileName
+            : item.downloadDirectory + QStringLiteral("/") + item.fileName;
+        emit downloadFinished(item.fileName, fullPath, success);
     }
 }
 

@@ -371,6 +371,15 @@ Page {
         function onCurrentIndexChanged() { mainPage.updateCanGoBack() }
     }
 
+    Connections {
+        target: typeof downloadModel !== "undefined" ? downloadModel : null
+        function onDownloadFinished(fileName, path, success) {
+            if (success && typeof browserSettings !== "undefined" && browserSettings.openAfterDownload) {
+                Qt.openUrlExternally("file://" + path)
+            }
+        }
+    }
+
     Component.onCompleted: updateCanGoBack()
 
 

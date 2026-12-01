@@ -1,6 +1,7 @@
 import QtQuick
 import Nemo
 import Nemo.Controls
+import Glacier.Controls.Settings 1.0
 
 Page {
     id: settingsPage
@@ -77,6 +78,14 @@ Page {
                 width: parent.width
                 height: Theme.itemHeightLarge
                 onClicked: pageStack.push(Qt.resolvedUrl("HistoryPage.qml"))
+            }
+
+            RightCheckBox {
+                label: qsTr("Open downloads automatically")
+                checked: typeof browserSettings !== "undefined" && browserSettings.openAfterDownload
+                onCheckedChanged: {
+                    if (typeof browserSettings !== "undefined") browserSettings.openAfterDownload = checked
+                }
             }
 
             ListViewItemWithActions {

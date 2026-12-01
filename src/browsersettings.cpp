@@ -25,6 +25,7 @@ BrowserSettings::BrowserSettings(QObject* parent)
 {
     QSettings settings;
     m_userAgentMode = settings.value(QStringLiteral("userAgentMode"), QStringLiteral("auto")).toString();
+    m_openAfterDownload = settings.value(QStringLiteral("openAfterDownload"), false).toBool();
     applyUserAgent();
 
     QQuickWebEngineProfile* profile = QQuickWebEngineProfile::defaultProfile();
@@ -72,6 +73,17 @@ void BrowserSettings::setDownloadModel(DownloadModel* model)
     }
     m_downloadModel = model;
     emit downloadModelChanged();
+}
+
+void BrowserSettings::setOpenAfterDownload(bool enabled)
+{
+    if (m_openAfterDownload == enabled) {
+        return;
+    }
+    m_openAfterDownload = enabled;
+    QSettings settings;
+    settings.setValue(QStringLiteral("openAfterDownload"), m_openAfterDownload);
+    emit openAfterDownloadChanged();
 }
 
 void BrowserSettings::clearCookies()

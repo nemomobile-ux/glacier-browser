@@ -11,6 +11,7 @@ class BrowserSettings : public QObject {
     Q_OBJECT
     Q_PROPERTY(QString userAgentMode READ userAgentMode WRITE setUserAgentMode NOTIFY userAgentModeChanged)
     Q_PROPERTY(DownloadModel* downloadModel READ downloadModel WRITE setDownloadModel NOTIFY downloadModelChanged)
+    Q_PROPERTY(bool openAfterDownload READ openAfterDownload WRITE setOpenAfterDownload NOTIFY openAfterDownloadChanged)
 
 public:
     explicit BrowserSettings(QObject* parent = nullptr);
@@ -21,6 +22,9 @@ public:
 
     DownloadModel* downloadModel() const { return m_downloadModel; }
     void setDownloadModel(DownloadModel* model);
+
+    bool openAfterDownload() const { return m_openAfterDownload; }
+    Q_INVOKABLE void setOpenAfterDownload(bool enabled);
 
     Q_INVOKABLE void clearCookies();
     Q_INVOKABLE void clearCache();
@@ -34,11 +38,13 @@ public:
 signals:
     void userAgentModeChanged();
     void downloadModelChanged();
+    void openAfterDownloadChanged();
 
 private:
     QString resolveUserAgent() const;
     QString m_userAgentMode;
     DownloadModel* m_downloadModel = nullptr;
+    bool m_openAfterDownload = false;
 };
 
 #endif // BROWSERSETTINGS_H

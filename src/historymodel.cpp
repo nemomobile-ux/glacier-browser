@@ -6,6 +6,7 @@
 #include <QDebug>
 #include <QSqlError>
 #include <QSqlQuery>
+#include <QTime>
 
 HistoryModel::HistoryModel(QObject* parent)
     : QAbstractListModel(parent)
@@ -67,6 +68,21 @@ int HistoryModel::rowCount(const QModelIndex& parent) const
     return m_historySearchResult.count();
 }
 
+qint64 HistoryModel::periodMinTimestamp() const
+{
+    const QDate today = QDate::currentDate();
+    if (m_periodFilter == QStringLiteral("today")) {
+        return QDateTime(today, QTime(0, 0)).toMSecsSinceEpoch();
+    }
+    if (m_periodFilter == QStringLiteral("week")) {
+        return QDateTime(today.addDays(-7), QTime(0, 0)).toMSecsSinceEpoch();
+    }
+    if (m_periodFilter == QStringLiteral("month")) {
+        return QDateTime(today.addDays(-30), QTime(0, 0)).toMSecsSinceEpoch();
+    }
+    return 0;
+}
+
 void HistoryModel::setHistorySearch(QString historySearch)
 {
     if (historySearch == m_historySearch) {
@@ -83,16 +99,39 @@ void HistoryModel::setHistorySearch(QString historySearch)
     }
 }
 
+void HistoryModel::setPeriodFilter(const QString& periodFilter)
+{
+    const QString normalized = periodFilter.trimmed().toLower();
+    if (m_periodFilter == normalized) {
+        return;
+    }
+    m_periodFilter = normalized;
+    emit periodFilterChanged();
+    if (m_historySearch.length() > 2) {
+        p_setHistorySearch(m_historySearch);
+    } else {
+        reload();
+    }
+}
+
 void HistoryModel::p_setHistorySearch(QString historySearch)
 {
     beginResetModel();
     m_historySearchResult.clear();
 
     QSqlQuery query(DbAdapter::instance().database());
-    query.prepare(QStringLiteral("SELECT title, url, timestamp FROM history "
-                                 "WHERE `title` LIKE :pattern OR `url` LIKE :pattern "
-                                 "ORDER BY timestamp DESC, id DESC"));
+    const qint64 minTs = periodMinTimestamp();
+    QString sql = QStringLiteral("SELECT title, url, timestamp FROM history "
+                                 "WHERE (`title` LIKE :pattern OR `url` LIKE :pattern)");
+    if (minTs > 0) {
+        sql += QStringLiteral(" AND timestamp >= :minTs");
+    }
+    sql += QStringLiteral(" ORDER BY timestamp DESC, id DESC");
+    query.prepare(sql);
     query.bindValue(QStringLiteral(":pattern"), QStringLiteral("%") + historySearch + QStringLiteral("%"));
+    if (minTs > 0) {
+        query.bindValue(QStringLiteral(":minTs"), minTs);
+    }
 
     if (!query.exec()) {
         qWarning() << "Failed to search history:" << query.lastError().text();
@@ -174,16 +213,29 @@ void HistoryModel::reload()
     m_historySearchResult.clear();
 
     QSqlQuery query(DbAdapter::instance().database());
-    if (!query.exec(QStringLiteral("SELECT title, url, timestamp FROM history ORDER BY timestamp DESC, id DESC"))) {
-        qWarning() << "Failed to load history:" << query.lastError().text();
-    } else {
-        while (query.next()) {
-            HistoryItem item;
-            item.title = query.value(0).toString();
-            item.url = query.value(1).toString();
-            item.timestamp = query.value(2).toLongLong();
-            m_historySearchResult.append(item);
+    const qint64 minTs = periodMinTimestamp();
+    if (minTs > 0) {
+        query.prepare(QStringLiteral("SELECT title, url, timestamp FROM history WHERE timestamp >= :minTs ORDER BY timestamp DESC, id DESC"));
+        query.bindValue(QStringLiteral(":minTs"), minTs);
+        if (!query.exec()) {
+            qWarning() << "Failed to load history:" << query.lastError().text();
+            endResetModel();
+            return;
         }
+    } else {
+        if (!query.exec(QStringLiteral("SELECT title, url, timestamp FROM history ORDER BY timestamp DESC, id DESC"))) {
+            qWarning() << "Failed to load history:" << query.lastError().text();
+            endResetModel();
+            return;
+        }
+    }
+
+    while (query.next()) {
+        HistoryItem item;
+        item.title = query.value(0).toString();
+        item.url = query.value(1).toString();
+        item.timestamp = query.value(2).toLongLong();
+        m_historySearchResult.append(item);
     }
 
     endResetModel();

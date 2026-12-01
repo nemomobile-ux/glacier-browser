@@ -7,6 +7,7 @@
 class HistoryModel : public QAbstractListModel {
     Q_OBJECT
     Q_PROPERTY(QString historySearch READ historySearch WRITE setHistorySearch NOTIFY historySearchChanged)
+    Q_PROPERTY(QString periodFilter READ periodFilter WRITE setPeriodFilter NOTIFY periodFilterChanged)
 
     struct HistoryItem {
         QString title;
@@ -27,17 +28,22 @@ public:
     QHash<int, QByteArray> roleNames() const override { return hash; }
 
     QString historySearch() const { return m_historySearch; }
+    QString periodFilter() const { return m_periodFilter; }
     int rowCount(const QModelIndex& parent = QModelIndex()) const override;
 
 public slots:
     void setHistorySearch(QString historySearch);
+    void setPeriodFilter(const QString& periodFilter);
 
 signals:
     void historySearchChanged(QString historySearch);
+    void periodFilterChanged();
 
 private:
+    qint64 periodMinTimestamp() const;
     QHash<int, QByteArray> hash;
     QString m_historySearch;
+    QString m_periodFilter = QStringLiteral("all");
     QList<HistoryItem> m_historySearchResult;
 
     void p_setHistorySearch(QString historySearch);

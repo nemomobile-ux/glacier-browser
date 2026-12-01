@@ -30,10 +30,52 @@ Page {
         onTextChanged: historyModel.historySearch = text
     }
 
+    Row {
+        id: periodFilterRow
+        anchors {
+            top: historySearchField.bottom
+            left: parent.left
+            right: parent.right
+            margins: Theme.itemSpacingLarge
+        }
+        spacing: Theme.itemSpacingSmall
+
+        property var periods: [
+            { label: qsTr("All"), value: "all" },
+            { label: qsTr("Today"), value: "today" },
+            { label: qsTr("7 days"), value: "week" },
+            { label: qsTr("30 days"), value: "month" }
+        ]
+
+        Repeater {
+            model: periodFilterRow.periods
+            delegate: Rectangle {
+                radius: Theme.dp(4)
+                color: historyModel.periodFilter === modelData.value ? Theme.accentColor : "transparent"
+                border.color: Theme.accentColor
+                border.width: 1
+                height: Theme.itemHeightExtraSmall
+                width: (periodFilterRow.width - Theme.itemSpacingSmall * 3) / 4
+
+                Label {
+                    anchors.centerIn: parent
+                    text: modelData.label
+                    font.pixelSize: Theme.fontSizeSmall
+                    color: historyModel.periodFilter === modelData.value ? Theme.backgroundColor : Theme.textColor
+                }
+
+                MouseArea {
+                    anchors.fill: parent
+                    onClicked: historyModel.periodFilter = modelData.value
+                }
+            }
+        }
+    }
+
     ListView {
         id: historyView
         anchors {
-            top: historySearchField.bottom
+            top: periodFilterRow.bottom
             left: parent.left
             right: parent.right
             bottom: parent.bottom

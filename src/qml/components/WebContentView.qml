@@ -3,7 +3,6 @@ import QtWebEngine
 
 import Nemo
 import Nemo.Controls
-import Nemo.Notifications
 
 Item {
     id: webWrapper
@@ -124,18 +123,6 @@ Item {
         value: realWeb.loadProgress / 100
         visible: realWeb.loading
         z: 2
-    }
-
-    TextEdit {
-        id: clipboardHelper
-        visible: false
-        width: 0
-        height: 0
-    }
-
-    Notification {
-        id: shareNotification
-        appName: qsTr("Browser")
     }
 
     WebEngineView {
@@ -352,13 +339,11 @@ Item {
                     MouseArea {
                         anchors.fill: parent
                         onClicked: {
-                            clipboardHelper.text = webWrapper.contextLinkUrl
-                            clipboardHelper.selectAll()
-                            clipboardHelper.copy()
-                            shareNotification.summary = qsTr("Link copied")
-                            shareNotification.body = webWrapper.contextLinkUrl
-                            shareNotification.publish()
+                            var linkUrl = webWrapper.contextLinkUrl
                             webWrapper.contextMenuVisible = false
+                            if (typeof browserSettings !== "undefined")
+                                browserSettings.share(linkUrl, "")
+                            webWrapper.showToast(qsTr("Link copied"))
                         }
                     }
                 }
@@ -426,10 +411,9 @@ Item {
                     MouseArea {
                         anchors.fill: parent
                         onClicked: {
-                            clipboardHelper.text = realWeb.url.toString()
-                            clipboardHelper.selectAll()
-                            clipboardHelper.copy()
                             webWrapper.contextMenuVisible = false
+                            if (typeof browserSettings !== "undefined") browserSettings.copyToClipboard(realWeb.url.toString())
+                            webWrapper.showToast(qsTr("Link copied"))
                         }
                     }
                 }
@@ -440,13 +424,10 @@ Item {
                         anchors.fill: parent
                         onClicked: {
                             var pageUrl = realWeb.url.toString()
-                            clipboardHelper.text = pageUrl
-                            clipboardHelper.selectAll()
-                            clipboardHelper.copy()
-                            shareNotification.summary = qsTr("Page link copied")
-                            shareNotification.body = realWeb.title.length > 0 ? realWeb.title : pageUrl
-                            shareNotification.publish()
                             webWrapper.contextMenuVisible = false
+                            if (typeof browserSettings !== "undefined")
+                                browserSettings.share(pageUrl, realWeb.title)
+                            webWrapper.showToast(qsTr("Page link copied"))
                         }
                     }
                 }
@@ -588,5 +569,41 @@ Item {
                 }
             }
         }
+    }
+
+    Timer {
+        id: toastTimer
+        interval: 2000
+        onTriggered: toastLabel.visible = false
+    }
+
+    Rectangle {
+        id: toastLabel
+        visible: false
+        anchors.horizontalCenter: parent.horizontalCenter
+        anchors.bottom: parent.bottom
+        anchors.bottomMargin: Theme.itemSpacingLarge * 2
+        z: 20
+        radius: Theme.dp(4)
+        color: Theme.backgroundAccentColor
+        height: toastText.height + Theme.itemSpacingSmall * 2
+        width: Math.min(parent.width - Theme.itemSpacingLarge * 2, toastText.implicitWidth + Theme.itemSpacingLarge * 2)
+
+        property alias text: toastText.text
+
+        Label {
+            id: toastText
+            anchors.centerIn: parent
+            width: parent.width - Theme.itemSpacingLarge * 2
+            horizontalAlignment: Text.AlignHCenter
+            wrapMode: Text.WordWrap
+            font.pixelSize: Theme.fontSizeSmall
+        }
+    }
+
+    function showToast(msg) {
+        toastLabel.text = msg
+        toastLabel.visible = true
+        toastTimer.restart()
     }
 }

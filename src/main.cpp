@@ -42,6 +42,9 @@ Q_DECL_EXPORT int main(int argc, char* argv[])
         auto* adaptor = new BrowserAdaptor(window);
         if (auto* engine = GlacierApp::engine()) {
             engine->rootContext()->setContextProperty(QStringLiteral("browserAdaptor"), adaptor);
+            if (auto* settings = window->findChild<BrowserSettings*>()) {
+                engine->rootContext()->setContextProperty(QStringLiteral("browserSettings"), settings);
+            }
         }
         QObject::connect(adaptor, &BrowserAdaptor::urlRequested, window, [window](const QString& url) {
             QMetaObject::invokeMethod(window, "openUrl", Q_ARG(QVariant, url));

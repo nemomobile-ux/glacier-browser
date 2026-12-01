@@ -1,15 +1,15 @@
-#include <QtTest/QtTest>
+#include <QClipboard>
 #include <QGuiApplication>
 #include <QSettings>
 #include <QSignalSpy>
 #include <QTemporaryDir>
+#include <QtTest/QtTest>
 #include <QtWebEngineQuick>
 
 #include "browsersettings.h"
 #include "downloadmodel.h"
 
-class Ut_BrowserSettings : public QObject
-{
+class Ut_BrowserSettings : public QObject {
     Q_OBJECT
 
 private slots:
@@ -20,9 +20,10 @@ private slots:
     void testInvalidUserAgentMode();
     void testDownloadModelProperty();
     void testSitePermissions();
+    void testCopyToClipboard();
 };
 
-static QTemporaryDir *s_configDir = nullptr;
+static QTemporaryDir* s_configDir = nullptr;
 
 void Ut_BrowserSettings::initTestCase()
 {
@@ -84,6 +85,16 @@ void Ut_BrowserSettings::testSitePermissions()
     QCOMPARE(settings.sitePermission(QStringLiteral("https://example.com"), 1), 1);
     settings.setSitePermission(QStringLiteral("https://example.com"), 1, false);
     QCOMPARE(settings.sitePermission(QStringLiteral("https://example.com"), 1), 0);
+}
+
+void Ut_BrowserSettings::testCopyToClipboard()
+{
+    BrowserSettings settings;
+    const QString text = QStringLiteral("https://example.com/share");
+    settings.copyToClipboard(text);
+    QClipboard* clipboard = QGuiApplication::clipboard();
+    QVERIFY(clipboard);
+    QCOMPARE(clipboard->text(), text);
 }
 
 int main(int argc, char** argv)

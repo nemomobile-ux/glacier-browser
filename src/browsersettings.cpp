@@ -1,7 +1,17 @@
 #include "browsersettings.h"
 #include "downloadmodel.h"
 
+#include <QClipboard>
 #include <QGuiApplication>
+
+#ifdef HAVE_NEMO_TRANSFERENGINE
+#include <QDBusConnection>
+#include <QVariantMap>
+#include <sharingcontenthints.h>
+#include <sharingmethodinfo.h>
+#include <sharingpluginloader.h>
+#include <transferengineinterface.h>
+#endif
 #include <QQuickWebEngineDownloadRequest>
 #include <QQuickWebEngineProfile>
 #include <QScreen>
@@ -101,6 +111,62 @@ void BrowserSettings::setSitePermission(const QString& origin, int feature, bool
     QSettings settings;
     const QString key = QStringLiteral("permissions/%1/%2").arg(origin, QString::number(feature));
     settings.setValue(key, allowed);
+}
+
+void BrowserSettings::copyToClipboard(const QString& text) const
+{
+    if (QClipboard* clipboard = QGuiApplication::clipboard()) {
+        clipboard->setText(text);
+    }
+}
+
+bool BrowserSettings::share(const QString& url, const QString& title)
+{
+    copyToClipboard(url);
+
+#ifdef HAVE_NEMO_TRANSFERENGINE
+    auto* loader = new SharingPluginLoader(this);
+    connect(loader, &SharingPluginLoader::sharingMethodsInfoReady, this, [this, loader, url, title]() {
+        const QList<SharingMethodInfo> methods = loader->sharingMethods();
+        QString serviceId;
+        for (const SharingMethodInfo& m : methods) {
+            const QStringList caps = m.capabilities();
+            for (const QString& cap : caps) {
+                if (cap.startsWith(QStringLiteral("text/x-url")) || cap.startsWith(QStringLiteral("text/*"))
+                    || cap.startsWith(QStringLiteral("*"))) {
+                    serviceId = m.methodId();
+                    break;
+                }
+            }
+            if (!serviceId.isEmpty())
+                break;
+        }
+
+        if (!serviceId.isEmpty()) {
+            TransferEngineInterface te(QStringLiteral("org.nemo.transferengine"),
+                QStringLiteral("/org/nemo/transferengine"),
+                QDBusConnection::sessionBus());
+            QVariantMap content;
+            content.insert(QStringLiteral("data"), url);
+            content.insert(QStringLiteral("name"), title.isEmpty() ? url : title);
+            content.insert(QStringLiteral("type"), QStringLiteral("text/x-url"));
+            QVariantMap userData;
+            userData.insert(QStringLiteral("title"), title.isEmpty() ? url : title);
+            te.uploadMediaItemContent(content, serviceId, userData);
+        }
+        loader->deleteLater();
+    });
+    connect(loader, &SharingPluginLoader::pluginsChanged, loader, [loader]() {
+        SharingContentHints hints;
+        loader->querySharingMethods(hints);
+    });
+
+    SharingContentHints hints;
+    loader->querySharingMethods(hints);
+    return true;
+#else
+    return false;
+#endif
 }
 
 QString BrowserSettings::resolveUserAgent() const

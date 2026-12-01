@@ -28,6 +28,8 @@ public:
 
     Q_INVOKABLE int sitePermission(const QString& origin, int feature) const;
     Q_INVOKABLE void setSitePermission(const QString& origin, int feature, bool allowed);
+    Q_INVOKABLE void copyToClipboard(const QString& text) const;
+    Q_INVOKABLE bool share(const QString& url, const QString& title = QString());
 
 signals:
     void userAgentModeChanged();

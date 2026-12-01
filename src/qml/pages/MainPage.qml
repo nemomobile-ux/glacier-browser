@@ -2,7 +2,6 @@ import QtQuick
 import QtWebEngine
 import Nemo
 import Nemo.Controls
-import Nemo.Notifications
 
 import "../components"
 
@@ -57,36 +56,12 @@ Page {
                 }
             },
             ToolButton {
-                iconSource: "image://theme/share"
-                onClicked: {
-                    var shareUrl = addressLine.addressLineText
-                    shareClipboard.text = shareUrl
-                    shareClipboard.selectAll()
-                    shareClipboard.copy()
-                    shareNotification.summary = qsTr("Page link copied")
-                    shareNotification.body = shareUrl
-                    shareNotification.publish()
-                }
-            },
-            ToolButton {
                 iconSource: "image://theme/cog"
                 onClicked: {
                     pageStack.push(Qt.resolvedUrl("Settings.qml"))
                 }
             }
         ]
-    }
-
-    TextEdit {
-        id: shareClipboard
-        visible: false
-        width: 0
-        height: 0
-    }
-
-    Notification {
-        id: shareNotification
-        appName: qsTr("Browser")
     }
 
     AddressLine{
@@ -100,6 +75,11 @@ Page {
         onAddressLineTextChanged: {
             mainPage.suggestionQuery = addressLine.addressLineText
             mainPage.updateTabSuggestions(addressLine.addressLineText)
+        }
+
+        onBackRequested: {
+            var ldr = tabRepeater.itemAt(tabModel.currentIndex)
+            if (ldr && ldr.item && ldr.item.goBackPage) ldr.item.goBackPage()
         }
     }
 

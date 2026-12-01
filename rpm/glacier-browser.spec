@@ -20,7 +20,9 @@ BuildRequires:  pkgconfig(Qt6Qml)
 BuildRequires:  pkgconfig(Qt6Quick)
 BuildRequires:  pkgconfig(Qt6Network)
 BuildRequires:  pkgconfig(Qt6Sql)
+BuildRequires:  pkgconfig(Qt6DBus)
 BuildRequires:  pkgconfig(Qt6WebEngineQuick)
+BuildRequires:  pkgconfig(nemotransferengine-qt6)
 BuildRequires:  qt6-linguist
 
 %description

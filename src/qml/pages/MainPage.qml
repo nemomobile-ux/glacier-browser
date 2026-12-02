@@ -21,9 +21,9 @@ Page {
         var results = []
         for (var i = 0; i < tabModel.rowCount; i++) {
             var idx = tabModel.index(i, 0)
-            var url = tabModel.data(idx, 256) || ""
+            var url = String(tabModel.data(idx, 256) || "")
             var title = tabModel.data(idx, 258) || ""
-            if (url.toLower().indexOf(q) !== -1 || title.toLower().indexOf(q) !== -1) {
+            if (url.toLowerCase().indexOf(q) !== -1 || title.toLowerCase().indexOf(q) !== -1) {
                 results.push({ tabIndex: i, title: title.length > 0 ? title : url, url: url })
             }
             if (results.length >= 5) break

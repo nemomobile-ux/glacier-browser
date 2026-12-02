@@ -1,6 +1,7 @@
 <RCC>
     <qresource prefix="/">
         <file>components/AddressLine.qml</file>
+        <file>components/BrowserMpris.qml</file>
         <file>components/WebContentView.qml</file>
         <file>pages/Bookmarks.qml</file>
         <file>pages/ClearDataPage.qml</file>

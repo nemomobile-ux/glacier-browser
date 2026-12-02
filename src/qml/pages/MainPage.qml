@@ -458,6 +458,30 @@ Page {
         }
     }
 
+    Loader {
+        id: mprisLoader
+        active: true
+        source: Qt.resolvedUrl("../components/BrowserMpris.qml")
+        onStatusChanged: if (status === Loader.Error) console.log("BrowserMpris not available")
+    }
+
+    Binding {
+        target: mprisLoader.item
+        property: "browserWindow"
+        value: mainPage.Window.window
+        when: mprisLoader.status === Loader.Ready
+    }
+
+    Binding {
+        target: mprisLoader.item
+        property: "activeWebView"
+        value: {
+            var ldr = tabRepeater.itemAt(tabModel.currentIndex)
+            return (ldr && ldr.item) ? ldr.item.webView : null
+        }
+        when: mprisLoader.status === Loader.Ready
+    }
+
     Component.onCompleted: updateCanGoBack()
 
 

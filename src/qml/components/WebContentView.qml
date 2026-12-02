@@ -27,6 +27,8 @@ Item {
     property string certErrorText: ""
     property alias title: realWeb.title
     property alias canGoBack: realWeb.canGoBack
+    property alias webView: realWeb
+    readonly property bool recentlyAudible: (typeof realWeb.recentlyAudible !== "undefined") ? realWeb.recentlyAudible : false
 
     signal findRequested()
     signal bookmarkRequested(string url, string title, var icon)

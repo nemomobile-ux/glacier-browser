@@ -67,10 +67,6 @@ Item {
         placeholderText: qsTr("Search")
 
         onTextChanged: {
-            if(urlLine.length>0) {
-                urlLine.forceActiveFocus()
-            }
-
             if(!urlLine.text.startsWith("http")) {
                 /*Need something another*/
                 var cleanedString = urlLine.text.replace(/http?s?:?\/{0,2}/gm,'');
@@ -110,7 +106,7 @@ Item {
     Connections {
         target: tabModel
         function onTabChanged(idx, url) {
-            if(idx === tabModel.currentIndex) {
+            if(idx === tabModel.currentIndex && !urlLine.activeFocus) {
                 urlLine.text = url
             }
         }

@@ -348,6 +348,8 @@ Page {
 
     Binding {
         target: addressLine; property: "addressLineText";
+        when: !addressLine.inputActive
+        restoreMode: Binding.RestoreNone
         value: {
             var ldr = tabRepeater.itemAt(tabModel.currentIndex)
             if (ldr && ldr.item) return ldr.item.url

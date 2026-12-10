@@ -121,18 +121,18 @@ Page {
         }
     }
 
+    Rectangle {
+        anchors.fill: suggestionsColumn
+        visible: suggestionsColumn.height > 0
+        color: Theme.backgroundColor
+        z: suggestionsColumn.z - 1
+    }
+
     Column {
         id: suggestionsColumn
         anchors.top: findBar.bottom
         z: 1000
         width: parent.width
-        visible: searchSuggestion.visible || tabSuggestionsList.visible || historySearch.count > 0 || (bookmarksSearch.count > 0 && bookmarksModel.filter.length > 0)
-
-        Rectangle {
-            anchors.fill: parent
-            color: Theme.backgroundColor
-            z: -1
-        }
 
         ListViewItemWithActions {
             id: searchSuggestion
@@ -185,7 +185,7 @@ Page {
             width: parent.width
             height: Math.min(contentHeight, (parent.parent.height - addressLine.height - findBar.height) * 0.35)
             interactive: contentHeight > height
-            visible: count > 0
+            visible: count > 0 && historyModel.historySearch.length > 2
 
             delegate: ListViewItemWithActions {
                 label: title

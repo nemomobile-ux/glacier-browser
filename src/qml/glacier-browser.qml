@@ -9,7 +9,6 @@ import "pages"
 ApplicationWindow{
     id: main
     initialPage: MainPage{}
-    contentOrientation: Screen.orientation
 //    allowedOrientations:  Qt.PortraitOrientation | Qt.LandscapeOrientation | Qt.InvertedLandscapeOrientation | Qt.InvertedPortraitOrientation
 
 

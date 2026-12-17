@@ -10,6 +10,8 @@ jobs:
     uses: nemomobile-ux/.github/.github/workflows/build-test.yml@v2
     with:
       package: glacier-browser
+      # The tests of the history and the bookmarks need the SQLite driver; the package requires it only at run time.
+      extra-packages: qt6-sql-sqlite
       # CI runs as root: Qt WebEngine (ut_browsersettings) starts only without its Chromium sandbox.
       plain: |
         cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Debug

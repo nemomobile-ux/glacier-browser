@@ -7,3 +7,15 @@
    Memcheck:Addr16
    obj:*/libQt6Core.so*
 }
+
+# Qt WebEngine uses RE2. Its SparseArray reads uninitialised memory by design (re2/sparse_array.h).
+{
+   re2-sparse-array-cond
+   Memcheck:Cond
+   obj:*/libre2.so*
+}
+{
+   re2-sparse-array-value
+   Memcheck:Value8
+   obj:*/libre2.so*
+}

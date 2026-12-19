@@ -162,34 +162,49 @@ Page {
                     }
                 }
 
-                Image {
-                    id: menuIcon
+                // The icons stand on a round background of their own, so that they show over any page
+                Rectangle {
+                    id: menuButton
                     anchors {
                         top: parent.top
                         left: parent.left
                         margins: Theme.itemSpacingSmall
                     }
-                    width: Theme.itemHeightExtraSmall
-                    height: Theme.itemHeightExtraSmall
-                    source: "image://theme/menu"
+                    width: Theme.itemHeightMedium
+                    height: Theme.itemHeightMedium
+                    radius: width / 2
+                    color: Qt.rgba(Theme.backgroundColor.r, Theme.backgroundColor.g, Theme.backgroundColor.b, 0.7)
                     z: 2
+                    Image {
+                        anchors.centerIn: parent
+                        width: Theme.itemHeightExtraSmall
+                        height: Theme.itemHeightExtraSmall
+                        source: "image://theme/bars"
+                    }
                     MouseArea {
                         anchors.fill: parent
                         onClicked: tabActionMenu.open(index)
                     }
                 }
 
-                Image {
-                    id: closeIcon
+                Rectangle {
+                    id: closeButton
                     anchors {
                         top: parent.top
                         right: parent.right
                         margins: Theme.itemSpacingSmall
                     }
-                    width: Theme.itemHeightExtraSmall
-                    height: Theme.itemHeightExtraSmall
-                    source: "image://theme/times"
+                    width: Theme.itemHeightMedium
+                    height: Theme.itemHeightMedium
+                    radius: width / 2
+                    color: menuButton.color
                     z: 2
+                    Image {
+                        anchors.centerIn: parent
+                        width: Theme.itemHeightExtraSmall
+                        height: Theme.itemHeightExtraSmall
+                        source: "image://theme/times"
+                    }
                     MouseArea {
                         anchors.fill: parent
                         onClicked: tabModel.removeTab(index)

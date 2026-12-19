@@ -117,10 +117,10 @@ Page {
             height: Theme.itemHeightLarge
 
             onClicked: {
-                tabModel.addTab(url)
-                if (pageStack) {
-                    pageStack.pop()
-                }
+                // The new tab clears the history search, which destroys this delegate: leave the page first
+                var pageUrl = url
+                pageStack.pop(null)
+                tabModel.addTab(pageUrl)
             }
 
             actions: [

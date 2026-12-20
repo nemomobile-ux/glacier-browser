@@ -12,6 +12,8 @@ waitfor pageStack.depth === 1 && !pageStack.busy
 waitfor tabModel.data(tabModel.index(0, 0), 258) === "Start page" 15000
 wait 1000
 shot 01-main
+# The header shows the title of the page
+waitfor pageStack.currentItem.headerTools.title === "Start page"
 
 # A link to the second page, then the back button of the address line
 tap 175 267
@@ -126,6 +128,7 @@ wait 1000
 shot 15-bookmarks-empty
 tap 32 31
 waitfor bookmarksModel.rowCount() === 1
+expect bookmarksModel.data(bookmarksModel.index(0, 0), 256) === "Search results"
 wait 500
 shot 16-bookmark-added
 tap 640 31

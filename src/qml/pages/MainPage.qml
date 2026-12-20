@@ -11,6 +11,8 @@ Page {
     property bool findVisible: false
     property string suggestionQuery: ""
     property var tabSuggestions: []
+    // The Loader of the shown tab; a binding, so that the header follows the title of its page
+    property Item currentTab: tabRepeater.count > 0 ? tabRepeater.itemAt(tabModel.currentIndex) : null
 
     function updateTabSuggestions(query) {
         var q = (query || "").toLowerCase().trim()
@@ -33,7 +35,7 @@ Page {
 
     headerTools: HeaderToolsLayout {
         id: tools
-        title: (tabRepeater.itemAt(tabModel.currentIndex) !== null) ? tabRepeater.itemAt(tabModel.currentIndex).title : qsTr("Browser")
+        title: (currentTab && currentTab.item && currentTab.item.title) ? currentTab.item.title : qsTr("Browser")
 
         tools: [
             ToolButton {
@@ -51,7 +53,7 @@ Page {
                         bookmarksModel: bookmarksModel,
                         addUrl: addressLine.addressLineText,
                         addTitle: tools.title,
-                        addIcon: (tabRepeater.itemAt(tabModel.currentIndex) !== null) ? tabRepeater.itemAt(tabModel.currentIndex).icon : ""
+                        addIcon: (currentTab && currentTab.item) ? String(currentTab.item.icon) : ""
                     })
                 }
             },
@@ -102,8 +104,7 @@ Page {
                 width: parent.width - closeFindButton.width - Theme.itemSpacingSmall * 3
                 placeholderText: qsTr("Find on page")
                 onTextChanged: {
-                    var item = tabRepeater.itemAt(tabModel.currentIndex)
-                    if (item) item.findInPage(text, false)
+                    if (currentTab && currentTab.item) currentTab.item.findInPage(text, false)
                 }
             }
 
@@ -114,8 +115,7 @@ Page {
                 onClicked: {
                     mainPage.findVisible = false
                     findField.text = ""
-                    var item = tabRepeater.itemAt(tabModel.currentIndex)
-                    if (item) item.stopFind()
+                    if (currentTab && currentTab.item) currentTab.item.stopFind()
                 }
             }
         }

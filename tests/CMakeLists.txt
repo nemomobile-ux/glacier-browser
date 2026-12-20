@@ -8,6 +8,8 @@ add_subdirectory(ut_searchenginemodel)
 add_subdirectory(ut_downloadmodel)
 add_subdirectory(ut_browsersettings)
 
+add_test(NAME desktop_file COMMAND ${CMAKE_CURRENT_SOURCE_DIR}/desktop-file.sh ${CMAKE_SOURCE_DIR}/glacier-browser.desktop)
+
 # UI steps: steps/glacier-browser.steps runs in the application (libglacierapp 1.2.11 runs GLACIER_TEST_STEPS) in a
 # home folder with local web pages. Screenshots go to build/screenshots, which the CI uploads.
 find_package(Glacier 1.2.11 COMPONENTS App REQUIRED)

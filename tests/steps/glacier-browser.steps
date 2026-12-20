@@ -56,6 +56,8 @@ shot 06-tabs
 # The menu and the close icons of the tiles come from the theme
 expect (function f(i) { return String(i.source) === "image://theme/bars" && i.status === Image.Ready || Array.prototype.some.call(i.children, f) })(pageStack.currentItem)
 expect (function f(i) { return String(i.source) === "image://theme/times" && i.status === Image.Ready || Array.prototype.some.call(i.children, f) })(pageStack.currentItem)
+# No text of a tile has the color of the tile
+expect !(function f(i) { return i.text !== undefined && i.parent.parent && i.parent.parent.border !== undefined && Qt.colorEqual(i.color, i.parent.parent.color) || Array.prototype.some.call(i.children, f) })(pageStack.currentItem)
 
 # A tap on the second tile shows that tab
 tap 969 190

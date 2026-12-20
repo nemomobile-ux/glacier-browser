@@ -41,7 +41,8 @@ Page {
                 anchors.fill: parent
                 anchors.margins: Theme.itemSpacingSmall
                 radius: Theme.dp(4)
-                color: Theme.backgroundAccentColor
+                // A dark tile: its labels use the text color of the theme
+                color: Theme.fillDarkColor
                 border.color: index === tabModel.currentIndex ? Theme.accentColor : "transparent"
                 border.width: Theme.dp(2)
                 opacity: dragArea.drag.active ? 0.7 : 1.0

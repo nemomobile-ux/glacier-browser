@@ -67,7 +67,8 @@ Item {
         placeholderText: qsTr("Search")
 
         onTextChanged: {
-            if(!urlLine.text.startsWith("http")) {
+            // Only text typed by the user searches; the address of a shown page does not
+            if (urlLine.activeFocus && !urlLine.text.startsWith("http")) {
                 /*Need something another*/
                 var cleanedString = urlLine.text.replace(/http?s?:?\/{0,2}/gm,'');
 

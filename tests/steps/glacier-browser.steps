@@ -1,0 +1,254 @@
+# glacier-browser: local pages of tests/ui-steps-home.sh in two tabs; a link and the back button, a search typed in
+# the address line, suggestions, the tabs page (switch, close, reopen, menu, duplicate, new tab, new private tab,
+# close all), bookmarks (empty, add, open), settings (view mode roller, switches), search engines (choose, add),
+# history (filter, search, clear), downloads (empty), clear browsing data; landscape 1280x800, then portrait 480x800.
+# No objectNames: the steps tap window coordinates. Landscape: header strip on the left, tools from the top, the
+# back button at the bottom. Tab data: tabModel.data(index, 256) is the URL, 258 the title.
+# Not covered: the actions of a list row (edit and remove a bookmark, remove a history entry, engine order) open with
+# press and hold; the page context menu with a long press; import and export of bookmarks open a file dialog.
+js __window.width = 1280
+js __window.height = 800
+waitfor pageStack.depth === 1 && !pageStack.busy
+waitfor tabModel.data(tabModel.index(0, 0), 258) === "Start page" 15000
+wait 1000
+shot 01-main
+
+# A link to the second page, then the back button of the address line
+tap 175 267
+waitfor tabModel.data(tabModel.index(0, 0), 258) === "Second page" 10000
+wait 1000
+shot 02-link-followed
+tap 103 44
+waitfor tabModel.data(tabModel.index(0, 0), 258) === "Start page" 10000
+
+# Address line: a search with the keyword l of the local search engine. The text is cleared through the address
+# line (the first item of the page content), as select-all would do.
+js pageStack.currentItem.children[0].children[0].addressLineText = ""
+tap 640 44
+type l hello
+wait 500
+shot 03-address-typed
+key Return
+waitfor String(tabModel.data(tabModel.index(0, 0), 256)).endsWith("search.html?q=hello") 10000
+waitfor tabModel.data(tabModel.index(0, 0), 258) === "Search results" 10000
+wait 1000
+shot 04-search-results
+
+# Typing a part of a visited title suggests the history and the open tabs
+js pageStack.currentItem.children[0].children[0].addressLineText = ""
+tap 640 44
+type second
+wait 1000
+shot 05-suggestions
+# The history suggestion opens in a new tab
+tap 640 176
+waitfor tabModel.rowCount === 3 && tabModel.currentIndex === 2
+waitfor tabModel.data(tabModel.index(2, 0), 258) === "Second page" 10000
+wait 1000
+
+# Tabs page: three tabs, the current one framed
+tap 32 157
+waitfor pageStack.depth === 2 && !pageStack.busy
+wait 1500
+shot 06-tabs
+
+# A tap on the second tile shows that tab
+tap 969 190
+waitfor pageStack.depth === 1 && !pageStack.busy && tabModel.currentIndex === 1
+waitfor tabModel.data(tabModel.index(1, 0), 258) === "Third page" 10000
+wait 1000
+shot 07-second-tab
+
+# The close icon of the third tile closes that tab; Reopen closed tab brings it back
+tap 32 157
+waitfor pageStack.depth === 2 && !pageStack.busy
+wait 1000
+tap 627 285
+waitfor tabModel.rowCount === 2
+wait 500
+shot 08-tab-closed
+tap 373 687
+waitfor pageStack.depth === 1 && !pageStack.busy && tabModel.rowCount === 3
+waitfor tabModel.data(tabModel.index(2, 0), 258) === "Second page" 10000
+
+# The menu of the first tile: duplicate the tab
+tap 32 157
+waitfor pageStack.depth === 2 && !pageStack.busy
+wait 1000
+tap 121 58
+wait 500
+shot 09-tab-menu
+tap 200 470
+waitfor tabModel.rowCount === 4
+wait 500
+shot 10-tab-duplicated
+
+# A new tab opens the home page of the default search engine (http://localhost: refused, no network needed)
+tap 373 751
+waitfor pageStack.depth === 1 && !pageStack.busy && tabModel.rowCount === 5 && tabModel.currentIndex === 4
+waitfor String(tabModel.data(tabModel.index(4, 0), 256)).indexOf("http://localhost") === 0
+wait 3000
+shot 11-new-tab
+
+# A new private tab
+tap 32 157
+waitfor pageStack.depth === 2 && !pageStack.busy
+wait 500
+tap 969 751
+waitfor pageStack.depth === 1 && !pageStack.busy && tabModel.rowCount === 6
+wait 2000
+tap 32 157
+waitfor pageStack.depth === 2 && !pageStack.busy
+wait 1000
+shot 12-tabs-with-private
+
+# Close all tabs: the tabs page closes, one new tab with the home page stays
+tap 969 687
+waitfor pageStack.depth === 1 && !pageStack.busy && tabModel.rowCount === 1
+expect String(tabModel.data(tabModel.index(0, 0), 256)).indexOf("http://localhost") === 0
+wait 2000
+shot 13-all-tabs-closed
+
+# Reopen closed tab brings back the last of the closed tabs
+tap 32 157
+waitfor pageStack.depth === 2 && !pageStack.busy
+wait 500
+tap 373 687
+waitfor pageStack.depth === 1 && !pageStack.busy && tabModel.rowCount === 2
+waitfor tabModel.data(tabModel.index(1, 0), 258) !== "" 10000
+wait 1000
+shot 14-tab-reopened
+
+# Bookmarks: empty, then the plus tool adds the shown page; a tap on it opens it in a new tab
+tap 32 94
+waitfor pageStack.depth === 2 && !pageStack.busy
+wait 1000
+shot 15-bookmarks-empty
+tap 32 31
+waitfor bookmarksModel.rowCount() === 1
+wait 500
+shot 16-bookmark-added
+tap 640 31
+waitfor pageStack.depth === 1 && !pageStack.busy && tabModel.rowCount === 3 && tabModel.currentIndex === 2
+waitfor tabModel.data(tabModel.index(2, 0), 258) === "Search results" 10000
+
+# Settings
+tap 32 31
+waitfor pageStack.depth === 2 && !pageStack.busy
+wait 1000
+shot 17-settings
+# The view mode roller: open it
+tap 180 76
+wait 1000
+shot 18-view-mode-roller
+tap 120 307
+waitfor browserSettings.userAgentMode === "mobile"
+wait 1000
+shot 19-view-mode-mobile
+# Back to the automatic mode, so that the next pages look the same in every run
+tap 180 76
+wait 1000
+tap 180 97
+waitfor browserSettings.userAgentMode === "auto"
+wait 1000
+
+# The switches
+tap 1192 425
+waitfor browserSettings.askDownloadLocation
+tap 1192 338
+waitfor browserSettings.openAfterDownload
+wait 500
+shot 20-switches-on
+tap 1192 425
+waitfor !browserSettings.askDownloadLocation
+tap 1192 338
+waitfor !browserSettings.openAfterDownload
+
+# Search engines: the default one is selected; a tap makes another the default
+tap 640 163
+waitfor pageStack.depth === 3 && !pageStack.busy
+wait 1000
+shot 21-search-engines
+tap 640 37
+waitfor searchEngineModel.defaultIndex === 0
+wait 500
+shot 22-search-engine-chosen
+tap 640 112
+waitfor searchEngineModel.defaultIndex === 1
+
+# The plus tool adds an engine
+tap 32 31
+wait 1000
+shot 23-add-search-engine
+tap 640 96
+type Test engine
+tap 640 160
+type http://localhost/test?q=%s
+tap 640 224
+type t
+wait 300
+shot 24-search-engine-typed
+tap 540 472
+waitfor searchEngineModel.rowCount() === 3
+wait 500
+shot 25-search-engine-added
+expect searchEngineModel.resolveInput("t abc") === "http://localhost/test?q=abc"
+tap 32 768
+waitfor pageStack.depth === 2 && !pageStack.busy
+
+# History: the visited pages, the period filter, the search field; the trash tool clears it
+tap 640 250
+waitfor pageStack.depth === 3 && !pageStack.busy
+wait 1000
+shot 26-history
+tap 523 104
+waitfor historyModel.periodFilter === "today"
+tap 640 44
+type third
+waitfor historyModel.historySearch === "third"
+wait 1000
+shot 27-history-search
+
+# The trash tool clears the history
+tap 32 31
+waitfor historyModel.rowCount() === 0
+wait 500
+shot 28-history-empty
+tap 32 768
+waitfor pageStack.depth === 2 && !pageStack.busy
+
+# Downloads: none
+tap 640 511
+waitfor pageStack.depth === 3 && !pageStack.busy
+wait 500
+shot 29-downloads-empty
+tap 32 768
+waitfor pageStack.depth === 2 && !pageStack.busy
+
+# Clear browsing data
+tap 640 598
+waitfor pageStack.depth === 3 && !pageStack.busy
+wait 500
+shot 30-clear-data
+tap 672 256
+waitfor pageStack.depth === 2 && !pageStack.busy
+tap 32 768
+waitfor pageStack.depth === 1 && !pageStack.busy
+
+# Portrait: the main page, the tabs page and the settings
+js __window.width = 480
+js __window.height = 800
+wait 2000
+shot 31-portrait-main
+js pageStack.push(Qt.resolvedUrl("pages/TabPage.qml"), {repeaterObject: null})
+waitfor pageStack.depth === 2 && !pageStack.busy
+wait 1000
+shot 32-portrait-tabs
+js pageStack.pop()
+waitfor pageStack.depth === 1 && !pageStack.busy
+js pageStack.push(Qt.resolvedUrl("pages/Settings.qml"))
+waitfor pageStack.depth === 2 && !pageStack.busy
+wait 1000
+shot 33-portrait-settings
+js pageStack.pop()
+waitfor pageStack.depth === 1 && !pageStack.busy

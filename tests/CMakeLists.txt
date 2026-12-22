@@ -10,6 +10,17 @@ add_subdirectory(ut_browsersettings)
 
 add_test(NAME desktop_file COMMAND ${CMAKE_CURRENT_SOURCE_DIR}/desktop-file.sh ${CMAKE_SOURCE_DIR}/glacier-browser.desktop)
 
+# A second start with a link: dbus-run-session gives the two starts a session bus of their own
+add_test(NAME second_start COMMAND dbus-run-session -- ${CMAKE_CURRENT_SOURCE_DIR}/second-start.sh
+    ${CMAKE_CURRENT_BINARY_DIR}/second-start-home $<TARGET_FILE:glacier-browser>)
+set(SECOND_START_ENVIRONMENT
+    QT_QPA_PLATFORM=offscreen
+    QTWEBENGINE_DISABLE_SANDBOX=1
+    GLACIER_TEST_STEPS=${CMAKE_CURRENT_SOURCE_DIR}/steps/second-start.steps)
+set_tests_properties(second_start PROPERTIES
+    TIMEOUT 120
+    ENVIRONMENT "${SECOND_START_ENVIRONMENT}")
+
 # UI steps: steps/glacier-browser.steps runs in the application (libglacierapp 1.2.11 runs GLACIER_TEST_STEPS) in a
 # home folder with local web pages. Screenshots go to build/screenshots, which the CI uploads.
 find_package(Glacier 1.2.11 COMPONENTS App REQUIRED)

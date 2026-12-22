@@ -20,4 +20,7 @@ check "Exec passes the URL" '^Exec=.* %[uU]$'
 check "handles http links" '^MimeType=(.*;)?x-scheme-handler/http;'
 check "handles https links" '^MimeType=(.*;)?x-scheme-handler/https;'
 check "handles HTML files" '^MimeType=(.*;)?text/html;'
+# GIO gives the activation token of a link (XDG_ACTIVATION_TOKEN) only to an app with StartupNotify; the running
+# browser needs it to come to the front
+check "gets the activation token" '^StartupNotify=true$'
 exit $FAILED

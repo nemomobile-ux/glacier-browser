@@ -1,0 +1,6 @@
+# glacier-browser: second-start.sh starts the browser a second time with the link of the second page; the running
+# browser opens it in a new tab (two tabs of ui-steps-home.sh before).
+waitfor tabModel.data(tabModel.index(0, 0), 258) === "Start page" 15000
+waitfor tabModel.rowCount === 3 30000
+waitfor String(tabModel.data(tabModel.index(2, 0), 256)).endsWith("/pages/second.html") 10000
+waitfor tabModel.currentIndex === 2

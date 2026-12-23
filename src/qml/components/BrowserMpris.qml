@@ -42,7 +42,9 @@ Item {
         hasLoopStatus: false
         hasShuffle: false
         playbackStatus: root.hasActiveMedia ? Mpris.Playing : Mpris.Stopped
-        metaData.trackId: activeWebView ? "/org/glacier/browser/track/" + encodeURIComponent(activeWebView.url.toString()) : ""
+        // A D-Bus object path, so the URL goes in as a hex hash; MPRIS has NoTrack for no track
+        metaData.trackId: activeWebView ? "/org/glacier/browser/track/" + Qt.md5(activeWebView.url.toString())
+                                        : "/org/mpris/MediaPlayer2/TrackList/NoTrack"
         metaData.title: activeWebView ? activeWebView.title : ""
         metaData.url: activeWebView ? activeWebView.url.toString() : ""
 

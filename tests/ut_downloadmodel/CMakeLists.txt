@@ -24,3 +24,5 @@ if(NEMOTRANSFERENGINE_FOUND)
 endif()
 
 add_test(NAME ut_${TESTNAME} COMMAND ut_${TESTNAME})
+# A QGuiApplication: without a display it needs the offscreen platform
+set_tests_properties(ut_${TESTNAME} PROPERTIES ENVIRONMENT "QT_QPA_PLATFORM=offscreen")

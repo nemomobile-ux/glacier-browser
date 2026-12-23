@@ -25,3 +25,6 @@ if(NEMOTRANSFERENGINE_FOUND)
 endif()
 
 add_test(NAME ut_${TESTNAME} COMMAND ut_${TESTNAME})
+# A QGuiApplication: without a display it needs the offscreen platform. The test starts Qt WebEngine, whose sandbox
+# does not run in a container
+set_tests_properties(ut_${TESTNAME} PROPERTIES ENVIRONMENT "QT_QPA_PLATFORM=offscreen;QTWEBENGINE_DISABLE_SANDBOX=1")

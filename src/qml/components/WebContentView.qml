@@ -134,6 +134,10 @@ Item {
                  ? webWrapper.webProfile
                  : ((typeof WebEngineProfile !== "undefined" && WebEngineProfile.defaultProfile) ? WebEngineProfile.defaultProfile : null)
 
+        // The built-in PDF viewer is a plugin: without plugins a PDF link only downloads the file. Set after the
+        // profile binding: a settings binding here would set up the profile first and setProfile(null) crashes.
+        Component.onCompleted: settings.pluginsEnabled = true
+
         onUrlChanged: {
             var currentUrl = realWeb.url.toString()
             if (currentUrl.length === 0) {

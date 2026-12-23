@@ -53,6 +53,15 @@ BrowserSettings::BrowserSettings(QObject* parent)
     }
 }
 
+void BrowserSettings::setUpDefaultProfile()
+{
+    // The default profile of Qt 6 is off the record. Keep the cookies, local storage and cache of normal tabs on disk,
+    // under the storage name that Qt 5 used for it.
+    QQuickWebEngineProfile* profile = QQuickWebEngineProfile::defaultProfile();
+    profile->setStorageName(QStringLiteral("Default"));
+    profile->setOffTheRecord(false);
+}
+
 void BrowserSettings::setUserAgentMode(const QString& mode)
 {
     QString normalized = mode.trimmed().toLower();

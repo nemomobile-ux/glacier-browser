@@ -26,6 +26,7 @@ Q_DECL_EXPORT int main(int argc, char* argv[])
 
     QGuiApplication* app = GlacierApp::app(argc, argv);
     app->setOrganizationName(QStringLiteral("NemoMobile"));
+    BrowserSettings::setUpDefaultProfile();
 
     qmlRegisterType<BookmarksModel>("org.glacier.browser", 1, 0, "BookmarksModel");
     qmlRegisterType<BrowserSettings>("org.glacier.browser", 1, 0, "BrowserSettings");

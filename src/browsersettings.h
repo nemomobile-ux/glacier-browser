@@ -18,6 +18,8 @@ class BrowserSettings : public QObject {
 public:
     explicit BrowserSettings(QObject* parent = nullptr);
 
+    static void setUpDefaultProfile();
+
     QString userAgentMode() const { return m_userAgentMode; }
     Q_INVOKABLE void setUserAgentMode(const QString& mode);
     Q_INVOKABLE void applyUserAgent();

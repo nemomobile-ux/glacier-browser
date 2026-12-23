@@ -12,7 +12,7 @@ Item {
     property string _lastRequestedUrl: ""
     property bool tabCrashed: false
     property bool isPrivate: false
-    property var webProfile: (typeof WebEngineProfile !== "undefined" && WebEngineProfile.defaultProfile) ? WebEngineProfile.defaultProfile : null
+    property WebEngineProfile webProfile: WebEngine.defaultProfile
     property bool contextMenuVisible: false
     property string contextLinkUrl: ""
     property string contextSelectedText: ""
@@ -130,12 +130,9 @@ Item {
     WebEngineView {
         id: realWeb
         anchors.fill: parent
-        profile: (webWrapper.webProfile !== undefined && webWrapper.webProfile !== null)
-                 ? webWrapper.webProfile
-                 : ((typeof WebEngineProfile !== "undefined" && WebEngineProfile.defaultProfile) ? WebEngineProfile.defaultProfile : null)
+        profile: webWrapper.webProfile
 
-        // The built-in PDF viewer is a plugin: without plugins a PDF link only downloads the file. Set after the
-        // profile binding: a settings binding here would set up the profile first and setProfile(null) crashes.
+        // The built-in PDF viewer is a plugin: without plugins a PDF link only downloads the file.
         Component.onCompleted: settings.pluginsEnabled = true
 
         onUrlChanged: {

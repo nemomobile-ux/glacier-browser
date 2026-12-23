@@ -270,7 +270,7 @@ Page {
                 url: model.url
                 tabIndex: index
                 isPrivate: model.isPrivate
-                webProfile: model.isPrivate && typeof privateProfile !== "undefined" ? privateProfile : WebEngineProfile.defaultProfile
+                webProfile: model.isPrivate && typeof privateProfile !== "undefined" ? privateProfile : WebEngine.defaultProfile
                 onCanGoBackChanged: if (index === tabModel.currentIndex) mainPage.updateCanGoBack()
                 Component.onCompleted: if (index === tabModel.currentIndex) mainPage.updateCanGoBack()
                 onFindRequested: {

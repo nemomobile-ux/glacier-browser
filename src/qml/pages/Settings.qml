@@ -23,6 +23,9 @@ Page {
 
             ListModel {
                 id: viewModeModel
+                ListElement { name: qsTr("Auto (by screen size)"); mode: "auto" }
+                ListElement { name: qsTr("Mobile view"); mode: "mobile" }
+                ListElement { name: qsTr("Desktop view"); mode: "desktop" }
             }
 
             GlacierRoller {
@@ -30,6 +33,9 @@ Page {
                 width: parent.width
                 clip: true
                 model: viewModeModel
+                // Set when the roller is made: GlacierRoller 6.6.5 to 6.6.7 shows the next item when the index is
+                // set after its items are created
+                currentIndex: ["auto", "mobile", "desktop"].indexOf(browserSettings.userAgentMode)
                 label: qsTr("Browser view")
                 delegate: GlacierRollerItem {
                     Text {
@@ -44,18 +50,6 @@ Page {
                 onCurrentIndexChanged: {
                     if (viewModeModel.count > 0 && currentIndex >= 0 && currentIndex < viewModeModel.count) {
                         browserSettings.userAgentMode = viewModeModel.get(currentIndex).mode
-                    }
-                }
-
-                Component.onCompleted: {
-                    viewModeModel.append({ "name": qsTr("Auto (by screen size)"), "mode": "auto" })
-                    viewModeModel.append({ "name": qsTr("Mobile view"), "mode": "mobile" })
-                    viewModeModel.append({ "name": qsTr("Desktop view"), "mode": "desktop" })
-                    for (var i = 0; i < viewModeModel.count; i++) {
-                        if (viewModeModel.get(i).mode === browserSettings.userAgentMode) {
-                            viewModeRoller.currentIndex = i
-                            break
-                        }
                     }
                 }
             }

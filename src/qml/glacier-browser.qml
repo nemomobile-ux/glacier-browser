@@ -75,6 +75,9 @@ ApplicationWindow{
         id: privateProfile
         offTheRecord: true
         storageName: "glacier-browser-private"
+        // BrowserSettings sets these on the default profile
+        httpUserAgent: WebEngine.defaultProfile.httpUserAgent
+        downloadPath: WebEngine.defaultProfile.downloadPath
         onDownloadRequested: function(download) {
             downloadModel.addDownload(download)
         }

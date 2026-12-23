@@ -1,0 +1,13 @@
+# glacier-browser: a private tab gets the user agent of the view mode and the download folder, like a normal tab.
+# pages/user-agent.html of tests/ui-steps-home.sh shows the user agent that the page got as its title.
+waitfor tabModel.data(tabModel.index(0, 0), 258) === "Start page" 15000
+expect privateProfile.downloadPath === WebEngine.defaultProfile.downloadPath
+js browserSettings.setUserAgentMode("mobile")
+js tabModel.addTab(String(tabModel.data(tabModel.index(0, 0), 256)).replace("index.html", "user-agent.html"), true)
+waitfor String(tabModel.data(tabModel.index(2, 0), 258)).startsWith("Mozilla/") 10000
+expect tabModel.data(tabModel.index(2, 0), 258) === WebEngine.defaultProfile.httpUserAgent
+expect tabModel.data(tabModel.index(2, 0), 258).indexOf("Mobile") >= 0
+# The view mode changes the user agent of the private profile too
+js browserSettings.setUserAgentMode("desktop")
+expect privateProfile.httpUserAgent === WebEngine.defaultProfile.httpUserAgent
+expect privateProfile.httpUserAgent.indexOf("Mobile") < 0

@@ -27,6 +27,7 @@ page second.html "Second page" "#8ce99a" '<p>A page reached by a link.</p>'
 page third.html "Third page" "#ffffff" '<p>A white page.</p>'
 page search.html "Search results" "#a5d8ff" '<p id="query"></p><script>
 document.getElementById("query").textContent = new URLSearchParams(location.search).get("q");</script>'
+page user-agent.html "User agent" "#ffffff" '<script>document.title = navigator.userAgent;</script>'
 
 # Two tabs, the first one shown; two search engines, the default one on localhost
 cat > "$TEST_HOME/.config/NemoMobile/glacier-browser.conf" <<CONF

@@ -24,5 +24,16 @@ set(UI_STEPS_ENVIRONMENT
 set_tests_properties(ui_steps PROPERTIES
     TIMEOUT 300
     ENVIRONMENT "${UI_STEPS_ENVIRONMENT}")
+
+# A private tab gets the user agent and the download folder of the settings
+add_test(NAME private_profile COMMAND ${CMAKE_CURRENT_SOURCE_DIR}/ui-steps-home.sh
+    ${CMAKE_CURRENT_BINARY_DIR}/private-profile-home $<TARGET_FILE:glacier-browser>)
+set(PRIVATE_PROFILE_ENVIRONMENT
+    QT_QPA_PLATFORM=offscreen
+    QTWEBENGINE_DISABLE_SANDBOX=1
+    GLACIER_TEST_STEPS=${CMAKE_CURRENT_SOURCE_DIR}/steps/private-profile.steps)
+set_tests_properties(private_profile PROPERTIES
+    TIMEOUT 120
+    ENVIRONMENT "${PRIVATE_PROFILE_ENVIRONMENT}")
 add_subdirectory(tst_pdfviewer)
 add_subdirectory(tst_webprofile)

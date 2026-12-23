@@ -163,7 +163,8 @@ Page {
                     }
                 }
 
-                // The icons stand on a round background of their own, so that they show over any page
+                // The icons have the text color of the theme on a round background of the theme color, so that they
+                // show over any page, in a dark and a light theme
                 Rectangle {
                     id: menuButton
                     anchors {
@@ -174,13 +175,13 @@ Page {
                     width: Theme.itemHeightMedium
                     height: Theme.itemHeightMedium
                     radius: width / 2
-                    color: Qt.rgba(Theme.backgroundColor.r, Theme.backgroundColor.g, Theme.backgroundColor.b, 0.7)
+                    color: Qt.alpha(Theme.backgroundColor, 0.7)
                     z: 2
                     Image {
                         anchors.centerIn: parent
                         width: Theme.itemHeightExtraSmall
                         height: Theme.itemHeightExtraSmall
-                        source: "image://theme/bars"
+                        source: "image://theme/bars?" + Theme.textColor
                     }
                     MouseArea {
                         anchors.fill: parent
@@ -204,7 +205,7 @@ Page {
                         anchors.centerIn: parent
                         width: Theme.itemHeightExtraSmall
                         height: Theme.itemHeightExtraSmall
-                        source: "image://theme/times"
+                        source: "image://theme/times?" + Theme.textColor
                     }
                     MouseArea {
                         anchors.fill: parent

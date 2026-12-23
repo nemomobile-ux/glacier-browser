@@ -7,6 +7,7 @@ add_subdirectory(ut_bookmarksmodel)
 add_subdirectory(ut_searchenginemodel)
 add_subdirectory(ut_downloadmodel)
 add_subdirectory(ut_browsersettings)
+add_subdirectory(ut_browsermpris)
 
 add_test(NAME desktop_file COMMAND ${CMAKE_CURRENT_SOURCE_DIR}/desktop-file.sh ${CMAKE_SOURCE_DIR}/glacier-browser.desktop)
 

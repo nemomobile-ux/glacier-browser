@@ -1,0 +1,4 @@
+module Amber.Mpris
+Mpris 1.0 Mpris.qml
+MprisPlayer 1.0 MprisPlayer.qml
+MprisMetaData 1.0 MprisMetaData.qml

@@ -12,10 +12,11 @@ jobs:
       package: glacier-browser
       # The tests of the history and the bookmarks need the SQLite driver; the package requires it only at run time.
       # The UI steps test needs the QML modules, the font and the icons of the theme too; glacier-settings has
-      # Glacier.Controls.Settings.
+      # Glacier.Controls.Settings. tst_pdfviewer is a Qt Quick Test.
       extra-packages: >-
         qt6-sql-sqlite qt6-declarative-imports qt6-webengine-imports qtquickcontrols-nemo
         nemo-qml-plugin-notifications-qt6 glacier-settings google-opensans-fonts nemo-theme-glacier
+        qt6-quicktest-devel
       # CI runs as root: Qt WebEngine (ut_browsersettings) starts only without its Chromium sandbox.
       plain: |
         cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Debug

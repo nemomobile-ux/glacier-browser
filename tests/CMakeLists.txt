@@ -24,3 +24,4 @@ set(UI_STEPS_ENVIRONMENT
 set_tests_properties(ui_steps PROPERTIES
     TIMEOUT 300
     ENVIRONMENT "${UI_STEPS_ENVIRONMENT}")
+add_subdirectory(tst_pdfviewer)

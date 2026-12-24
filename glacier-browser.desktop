@@ -3,6 +3,7 @@ Type=Application
 Icon=/usr/share/glacier-browser/icons/glacier-browser.png
 Exec=/usr/bin/glacier-browser %U
 MimeType=text/html;application/xhtml+xml;x-scheme-handler/http;x-scheme-handler/https;
+StartupNotify=true
 Name=Browser
 Name[ar]=المتصفح
 Name[cs]=Prohlížeč

@@ -54,6 +54,15 @@ Q_DECL_EXPORT int main(int argc, char* argv[])
             window->raise();
             window->requestActivate();
         });
+        // A second start with a link (libglacierapp gives its arguments to this one) opens it here
+        QObject::connect(GlacierApp::instance(), &GlacierApp::argumentsReceived, window,
+            [window](const QStringList& arguments) {
+                for (const QString& arg : arguments) {
+                    if (!arg.startsWith(QLatin1Char('-')) && !arg.isEmpty()) {
+                        QMetaObject::invokeMethod(window, "openUrl", Q_ARG(QVariant, arg));
+                    }
+                }
+            });
 
         const QStringList args = app->arguments();
         for (int i = 1; i < args.count(); ++i) {

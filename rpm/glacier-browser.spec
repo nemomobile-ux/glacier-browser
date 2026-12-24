@@ -7,13 +7,13 @@ License:    GPLv2
 URL:        https://github.com/nemomobile-ux/glacier-browser
 Source0:    %{name}-%{version}.tar.bz2
 
-Requires:   libglacierapp
+Requires:   libglacierapp >= 1.2.14
 Requires:   qt6-qtquickcontrols-nemo
 Requires:   qt6-qtwebengine
 
 BuildRequires:  cmake
 BuildRequires:  desktop-file-utils
-BuildRequires:  pkgconfig(glacierapp)
+BuildRequires:  pkgconfig(glacierapp) >= 1.2.14
 BuildRequires:  pkgconfig(Qt6Core)
 BuildRequires:  pkgconfig(Qt6Gui)
 BuildRequires:  pkgconfig(Qt6Qml)

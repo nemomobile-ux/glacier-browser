@@ -1,7 +1,6 @@
 import QtQuick
 import Nemo
 import Nemo.Controls
-import Glacier.Controls.Settings 1.0
 
 Page {
     id: clearDataPage
@@ -21,21 +20,24 @@ Page {
             width: parent.width
             spacing: Theme.itemSpacingSmall
 
-            RightCheckBox {
+            CheckDelegate {
                 id: historyCheck
-                label: qsTr("Browsing history")
+                width: parent.width
+                text: qsTr("Browsing history")
                 checked: true
             }
 
-            RightCheckBox {
+            CheckDelegate {
                 id: cookiesCheck
-                label: qsTr("Cookies")
+                width: parent.width
+                text: qsTr("Cookies")
                 checked: true
             }
 
-            RightCheckBox {
+            CheckDelegate {
                 id: cacheCheck
-                label: qsTr("Cache")
+                width: parent.width
+                text: qsTr("Cache")
                 checked: true
             }
 

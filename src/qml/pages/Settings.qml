@@ -1,7 +1,6 @@
 import QtQuick
 import Nemo
 import Nemo.Controls
-import Glacier.Controls.Settings 1.0
 
 Page {
     id: settingsPage
@@ -74,16 +73,18 @@ Page {
                 onClicked: pageStack.push(Qt.resolvedUrl("HistoryPage.qml"))
             }
 
-            RightCheckBox {
-                label: qsTr("Open downloads automatically")
+            CheckDelegate {
+                width: parent.width
+                text: qsTr("Open downloads automatically")
                 checked: typeof browserSettings !== "undefined" && browserSettings.openAfterDownload
                 onCheckedChanged: {
                     if (typeof browserSettings !== "undefined") browserSettings.openAfterDownload = checked
                 }
             }
 
-            RightCheckBox {
-                label: qsTr("Ask where to save downloads")
+            CheckDelegate {
+                width: parent.width
+                text: qsTr("Ask where to save downloads")
                 checked: typeof browserSettings !== "undefined" && browserSettings.askDownloadLocation
                 onCheckedChanged: {
                     if (typeof browserSettings !== "undefined") browserSettings.askDownloadLocation = checked

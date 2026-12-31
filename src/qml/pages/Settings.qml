@@ -17,6 +17,7 @@ Page {
 
         Column {
             id: contentColumn
+            y: Theme.itemSpacingLarge
             width: parent.width
             spacing: Theme.itemSpacingLarge
 
@@ -30,6 +31,7 @@ Page {
             GlacierRoller {
                 id: viewModeRoller
                 width: parent.width
+                labelLeftMargin: Theme.itemSpacingLarge
                 clip: true
                 model: viewModeModel
                 // Set when the roller is made: GlacierRoller 6.6.5 to 6.6.7 shows the next item when the index is

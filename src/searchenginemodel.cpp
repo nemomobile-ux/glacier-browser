@@ -329,7 +329,11 @@ QString SearchEngineModel::defaultHomeUrl() const
     const QString tpl = m_engines.at(qBound(0, m_defaultIndex, m_engines.count() - 1)).urlTemplate;
     const QUrl url(tpl);
     if (url.isValid() && !url.scheme().isEmpty() && !url.host().isEmpty()) {
-        return url.scheme() + QStringLiteral("://") + url.host();
+        QUrl home;
+        home.setScheme(url.scheme());
+        home.setHost(url.host());
+        home.setPort(url.port());
+        return home.toString();
     }
     return QStringLiteral("https://duckduckgo.com");
 }

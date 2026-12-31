@@ -134,8 +134,11 @@ tap 32 94
 waitfor pageStack.depth === 2 && !pageStack.busy
 wait 1000
 shot 15-bookmarks-empty
+# An empty list says so
+expect __steps.item("noBookmarksLabel") !== null
 tap 32 31
 waitfor bookmarksModel.rowCount() === 1
+waitfor __steps.item("noBookmarksLabel") === null
 expect bookmarksModel.data(bookmarksModel.index(0, 0), 256) === "Search results"
 wait 500
 shot 16-bookmark-added

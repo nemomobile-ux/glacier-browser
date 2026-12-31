@@ -97,6 +97,15 @@ Page {
             ]
 
         }
+
+        Label {
+            id: noBookmarksLabel
+            anchors.centerIn: parent
+            visible: bookmarksView.count === 0
+            text: qsTr("No bookmarks")
+            font.pixelSize: Theme.fontSizeLarge
+            color: Theme.textColor
+        }
     }
 
     Rectangle {

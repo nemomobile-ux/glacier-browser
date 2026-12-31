@@ -18,7 +18,7 @@ Item {
 
     Image {
         id: backButton
-        source: "image://theme/angle-left"
+        source: "image://theme/angle-left?" + Theme.textColor
         width: Theme.itemHeightExtraSmall
         height: Theme.itemHeightExtraSmall
         visible: addressLine.canGoBack
@@ -37,7 +37,7 @@ Item {
 
     Image {
         id: lockIcon
-        source: "image://theme/lock"
+        source: "image://theme/lock?" + Theme.textColor
         width: Theme.itemHeightExtraSmall
         height: Theme.itemHeightExtraSmall
         visible: addressLine.secure

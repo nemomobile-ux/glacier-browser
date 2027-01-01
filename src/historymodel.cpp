@@ -154,7 +154,14 @@ void HistoryModel::insertToHistory(QString url, QString title)
         return;
     }
 
+    // A page visited again keeps one row, with the title and the time of the last visit
     QSqlQuery query(DbAdapter::instance().database());
+    query.prepare(QStringLiteral("DELETE FROM history WHERE `url` = :url"));
+    query.bindValue(QStringLiteral(":url"), url);
+    if (!query.exec()) {
+        qWarning() << "Failed to remove the old history entry:" << query.lastError().text();
+    }
+
     query.prepare(QStringLiteral("INSERT INTO history (`title`, `url`, `timestamp`) "
                                  "VALUES (:title, :url, :timestamp)"));
     query.bindValue(QStringLiteral(":title"), title);

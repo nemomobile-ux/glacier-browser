@@ -17,6 +17,7 @@ private slots:
     void initTestCase();
     void init();
     void testInsertAndReload();
+    void testVisitAgain();
     void testSearch();
     void testRemove();
     void testClear();
@@ -49,6 +50,20 @@ void Ut_HistoryModel::testInsertAndReload()
     QCOMPARE(model.data(model.index(0), Qt::UserRole).toString(), QStringLiteral("Example"));
     QCOMPARE(model.data(model.index(0), Qt::UserRole + 1).toString(), QStringLiteral("https://example.com"));
     QVERIFY(model.data(model.index(0), Qt::UserRole + 2).toLongLong() > 0);
+}
+
+void Ut_HistoryModel::testVisitAgain()
+{
+    // A page visited again is listed once, with the title and the time of the last visit
+    HistoryModel model;
+    model.insertToHistory(QStringLiteral("https://example.com"), QStringLiteral("Old title"));
+    model.insertToHistory(QStringLiteral("https://nemomobile.net"), QStringLiteral("Nemo"));
+    model.insertToHistory(QStringLiteral("https://example.com"), QStringLiteral("Example"));
+    model.reload();
+    QCOMPARE(model.rowCount(), 2);
+    QCOMPARE(model.data(model.index(0), Qt::UserRole + 1).toString(), QStringLiteral("https://example.com"));
+    QCOMPARE(model.data(model.index(0), Qt::UserRole).toString(), QStringLiteral("Example"));
+    QCOMPARE(model.data(model.index(1), Qt::UserRole + 1).toString(), QStringLiteral("https://nemomobile.net"));
 }
 
 void Ut_HistoryModel::testSearch()

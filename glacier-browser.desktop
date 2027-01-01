@@ -25,3 +25,6 @@ Name[tr]=Tarayıcı
 Name[uk]=Браузер
 Name[vi]=Trình duyệt
 Name[zh_CN]=浏览器
+
+[X-Sailjail]
+Sandboxing=Disabled

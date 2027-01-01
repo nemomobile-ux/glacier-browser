@@ -49,3 +49,4 @@ set_tests_properties(private_profile PROPERTIES
     ENVIRONMENT "${PRIVATE_PROFILE_ENVIRONMENT}")
 add_subdirectory(tst_pdfviewer)
 add_subdirectory(tst_webprofile)
+add_subdirectory(tst_addressline)

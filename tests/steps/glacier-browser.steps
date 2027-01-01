@@ -148,6 +148,9 @@ tap 32 31
 waitfor pageStack.depth === 2 && !pageStack.busy
 wait 1000
 shot 17-settings
+# The roller starts at the left edge of the text of the rows below it, below the top of the page
+expect __steps.item("viewModeRoller").mapToItem(pageStack.currentItem, 0, 0).y > 0
+expect Math.round(__steps.item("viewModeRoller").children[0].mapToItem(null, 0, 0).x) === Math.round(__steps.item("labelItem").mapToItem(null, 0, 0).x)
 # The view mode roller: open it
 tap 180 76
 wait 1000

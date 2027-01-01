@@ -87,6 +87,11 @@ void Ut_SearchEngineModel::testDefaultHomeUrl()
 {
     SearchEngineModel model;
     QCOMPARE(model.defaultHomeUrl(), QStringLiteral("https://duckduckgo.com"));
+
+    // An engine on another port keeps its port
+    model.addEngine(QStringLiteral("Local"), QStringLiteral("http://localhost:8080/search?q=%s"));
+    model.setDefaultIndex(model.rowCount() - 1);
+    QCOMPARE(model.defaultHomeUrl(), QStringLiteral("http://localhost:8080"));
 }
 
 void Ut_SearchEngineModel::testAddFromOpenSearchXml()
